@@ -71,8 +71,6 @@ jobs:
           name: content-file
       - name: Install cosign
         uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
-        with:
-          cosign-release: "v2.6.1" # use latest 2.x release until Kyverno supports 3.x
       - run: ./docker.sh --build content
       - run: ./docker.sh --push content
       - run: ./docker.sh --build prod
