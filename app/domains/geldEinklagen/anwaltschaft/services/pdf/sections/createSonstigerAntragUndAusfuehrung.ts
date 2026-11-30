@@ -46,7 +46,6 @@ export const createSonstigerAntragUndAusfuehrung = (
   );
   doc.moveDown(0.5);
 
-
   const negotiationTexts: string[] = [];
   if (userData.muendlicheVerhandlung === "on") {
     negotiationTexts.push(

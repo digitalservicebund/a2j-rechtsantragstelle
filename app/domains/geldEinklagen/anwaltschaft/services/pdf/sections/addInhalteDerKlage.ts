@@ -16,7 +16,7 @@ export const addInhalteDerKlage = (
       doc
         .fontSize(12)
         .font(FONTS_BUNDESSANS_BOLD)
-        .text(`Wegen: Zahlungsklage ${subjectLine}`)
+        .text(`Wegen: Zahlungsklage ${subjectLine}`);
       if (userData.zahlungsklageGesamtstreitwert?.trim()) {
         doc.text(
           `Streitwert: ${userData.zahlungsklageGesamtstreitwert} ${translations.currency.euro.de}`,

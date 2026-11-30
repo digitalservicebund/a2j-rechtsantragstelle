@@ -53,7 +53,7 @@ describe("createBegruendung", () => {
     expect(getPrintedText(doc)).toContain("Rechnung");
     expect(getPrintedText(doc)).not.toContain("Fehlende Angaben: Sachverhalt");
     expect(doc.text).toHaveBeenCalledWith(
-      "Beweis (K1): ",
+      "Beweis K1: ",
       PDF_MARGIN_HORIZONTAL + 16,
       undefined,
       { continued: true },
@@ -146,16 +146,16 @@ describe("createBegruendung", () => {
       "I. Sachverhalt",
       "zu Antrag 1)",
       "Erster Absatz",
-      "Beweis (K1): ",
+      "Beweis K1: ",
       "Erste Urkunde",
       "Zweiter Absatz",
       "zu Antrag 2)",
       "Zweiter Antrag",
-      "Beweis (K2): ",
+      "Beweis K2: ",
       "Zweite Urkunde",
       "zu Antrag 2) – Mahnkosten",
       "Mahnkosten",
-      "Beweis (K3): ",
+      "Beweis K3: ",
       "Mahnung",
       "Weitere Mahnkosten",
       "zu Antrag 2) – Annahmeverzug",
