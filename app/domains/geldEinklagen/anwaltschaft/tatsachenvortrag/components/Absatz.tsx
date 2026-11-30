@@ -29,6 +29,7 @@ export const Absatz = ({
     focusOnItem("absatz-"),
   );
   const hasBeweise = absatz.beweise && absatz.beweise.length > 0;
+  const deletionTitle = `${absatzTitle} ${hasBeweise ? translations.geldEinklagenAnwaltschaft.undBeweisangebote.de : ""} ${translations.arraySummary.arrayDeleteButtonLabel.de.toLocaleLowerCase()}`;
   return (
     <ArrayItemCard
       dataTestId="absatz"
@@ -49,8 +50,8 @@ export const Absatz = ({
       }}
       deleteButton={
         <DeleteButton
-          label={`${absatzTitle} ${hasBeweise ? translations.geldEinklagenAnwaltschaft.undDazugehoerigeBeweisangebote.de : ""} ${translations.arraySummary.arrayDeleteButtonLabel.de.toLocaleLowerCase()}`}
-          title={`${absatzTitle} ${hasBeweise ? translations.geldEinklagenAnwaltschaft.undBeweisangebote.de : ""} ${translations.arraySummary.arrayDeleteButtonLabel.de.toLocaleLowerCase()}?`}
+          label={deletionTitle}
+          title={`${deletionTitle}?`}
           onDelete={() => deleteArrayItem(index)}
         />
       }
