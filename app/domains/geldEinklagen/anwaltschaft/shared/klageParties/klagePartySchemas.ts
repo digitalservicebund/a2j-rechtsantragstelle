@@ -48,6 +48,7 @@ export const vertretungFields = {
 export const naturalPersonGesetzlicheVertretungArt = z.enum([
   "betreuer-betreuerin",
   "elternteil",
+  "erziehungsberechtigte",
   "pfleger-pflegerin",
   "vormund-vormundin",
   "vorlaeufiger-betreuer-vorlaeufige-betreuerin",

@@ -11,6 +11,7 @@ describe("gesetzliche Vertretung art", () => {
       labels: [
         "Betreuer / Betreuerin",
         "Elternteil",
+        "Erziehungsberechtigter / Erziehungsberechtigte",
         "Pfleger / Pflegerin",
         "Vormund / Vormundin",
         "Vorläufiger Betreuer / Vorläufige Betreuerin",

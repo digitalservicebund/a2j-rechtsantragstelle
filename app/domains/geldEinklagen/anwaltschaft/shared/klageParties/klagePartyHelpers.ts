@@ -70,6 +70,7 @@ const gesetzlicheVertretungArtLabels: Record<GesetzlicheVertretungArt, string> =
   {
     "betreuer-betreuerin": "Betreuer / Betreuerin",
     elternteil: "Elternteil",
+    erziehungsberechtigte: "Erziehungsberechtigter / Erziehungsberechtigte",
     "pfleger-pflegerin": "Pfleger / Pflegerin",
     "vormund-vormundin": "Vormund / Vormundin",
     "vorlaeufiger-betreuer-vorlaeufige-betreuerin":
