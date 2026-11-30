@@ -28,6 +28,7 @@ const MAX_NEBENANTRAG_ITEMS = 6;
 const nebenantragArtDeleteDialogLabels = {
   ...nebenantragArtLabels,
   vorgerichtlicheAnwaltskosten: "Vorgerichtliche Anwaltskosten",
+  pauschale: "eine Pauschale (§ 288 Absatz 5 Satz 1 BGB)",
 };
 
 export const BezifferterZahlungsUndNebenantragItem = ({
