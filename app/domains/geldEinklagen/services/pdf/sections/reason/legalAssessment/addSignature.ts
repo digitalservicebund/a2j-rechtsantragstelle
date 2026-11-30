@@ -20,7 +20,7 @@ export const addSignature = (
     userData.klagendePersonNachname,
   );
 
-  const textHeight = getHeightOfString([signatureText], doc, PDF_WIDTH_SEIZE);
+  const textHeight = getHeightOfString(signatureText, doc, PDF_WIDTH_SEIZE);
 
   addNewPageInCaseMissingVerticalSpace(doc, {
     extraYPosition: textHeight,

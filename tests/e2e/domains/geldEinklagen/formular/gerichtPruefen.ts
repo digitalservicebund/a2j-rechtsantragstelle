@@ -3,6 +3,7 @@ import { type GeldEinklagenFormular } from "./GeldEinklagenFormular";
 
 export async function startGerichtPruefen(formular: GeldEinklagenFormular) {
   // /geld-einklagen/formular/gericht-pruefen/intro/voraussetzungen
+  await expectPageToBeAccessible(formular);
   await formular.clickNext();
 
   // /geld-einklagen/formular/gericht-pruefen/intro/start
