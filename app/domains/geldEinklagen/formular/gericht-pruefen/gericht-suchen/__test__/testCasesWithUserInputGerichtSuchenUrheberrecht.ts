@@ -5,7 +5,6 @@ const ZIP_CODE_PILOT_COURT = "60313"; // AG Frankfurt am Main zip code
 const ZIP_CODE_EDGE_CASE_SECONDARY = "04103"; // Leipzig zip code
 
 const baseContext: GeldEinklagenFormularUserData = {
-  anwaltschaft: "no",
   forderung: "maximal10000",
   ausgeschlossen: "no",
   fuerWenKlagen: "selbst",

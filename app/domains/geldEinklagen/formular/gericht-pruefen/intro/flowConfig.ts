@@ -1,21 +1,7 @@
 import { type TransitionConfigMap } from "~/services/flow/flowEngine/types";
-import { objectKeysNonEmpty } from "~/util/objectKeysNonEmpty";
 import { type GeldEinklagenGerichtPruefenPages } from "../pages";
 
 export const gerichtPruefenIntroFlowConfig = {
-  introAnwaltschaft: [
-    {
-      guard: (context) => context.anwaltschaft === "yes",
-      target: "introVoraussetzungenAnwaltschaft",
-    },
-    { target: "introVoraussetzungen" },
-  ],
-  introVoraussetzungenAnwaltschaft: "introStart",
   introVoraussetzungen: "introStart",
-  introStart: [
-    {
-      guard: (context) => objectKeysNonEmpty(context, ["anwaltschaft"]),
-      target: "forderungWas",
-    },
-  ],
+  introStart: "forderungWas",
 } satisfies Partial<TransitionConfigMap<GeldEinklagenGerichtPruefenPages>>;

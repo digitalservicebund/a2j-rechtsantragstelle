@@ -4,7 +4,6 @@ import { type GeldEinklagenFormularUserData } from "../../../userData";
 const ZIP_CODE_PILOT_COURT = "10823";
 
 const baseContext: GeldEinklagenFormularUserData = {
-  anwaltschaft: "no",
   forderung: "maximal10000",
   ausgeschlossen: "no",
   fuerWenKlagen: "selbst",
@@ -58,7 +57,7 @@ const baseContext: GeldEinklagenFormularUserData = {
 
 export const testCasesWithUserInputKlagenErstellenRechtlicherZusatz: FlowTestCases<GeldEinklagenFormularUserData> =
   {
-    klageErstellenRechtlicherZusatzWithAnwaltschaftNo: [
+    klageErstellenRechtlicherZusatz: [
       {
         stepId: "/klage-erstellen/rechtlicher-zusatz/weitere-antraege",
         userInput: {
@@ -81,47 +80,6 @@ export const testCasesWithUserInputKlagenErstellenRechtlicherZusatz: FlowTestCas
       },
       {
         stepId: "/versand-vorbereiten/klage-versenden/anleitung",
-      },
-    ],
-    klageErstellenRechtlicherZusatzWithAnwaltschaftYes: [
-      {
-        stepId: "/klage-erstellen/rechtlicher-zusatz/weitere-antraege",
-        userInput: {
-          ...baseContext,
-          anwaltschaft: "yes",
-          weitereAntraege: "Ich habe noch weitere Anträge.",
-          klagendePersonAnwaltschaftWerProzessBevollmaechtigt:
-            "berufsausuebungsgesellschaft",
-          klagendePersonAnwaltschaftStrasse:
-            "klagendePersonAnwaltschaftStrasse",
-          klagendePersonAnwaltschaftHausnummer: "1",
-          klagendePersonAnwaltschaftPlz: ZIP_CODE_PILOT_COURT,
-          klagendePersonAnwaltschaftOrt: "klagendePersonAnwaltschaftOrt",
-          klagendePersonAnwaltschaftAnrede: "none",
-          klagendePersonAnwaltschaftVorname:
-            "klagendePersonAnwaltschaftVorname",
-          klagendePersonAnwaltschaftNachname:
-            "klagendePersonAnwaltschaftNachname",
-          klagendePersonAnwaltschaftTitle: "none",
-          klagendePersonAnwaltschaftEmail: "",
-          klagendePersonAnwaltschaftTelefonnummer: "",
-        },
-        skipPageSchemaValidation: true,
-      },
-      {
-        stepId: "/klage-erstellen/rechtlicher-zusatz/rechtliche-wuerdigung",
-        userInput: {
-          rechtlicheWuerdigung: "Hiermit begründe ich meine Klage wie folgt...",
-        },
-      },
-      {
-        stepId: "/klage-erstellen/zusammenfassung/uebersicht",
-      },
-      {
-        stepId: "/versand-vorbereiten/klage-herunterladen/start",
-      },
-      {
-        stepId: "/versand-vorbereiten/klage-versenden/anleitung-anwaltschaft",
       },
     ],
   };
