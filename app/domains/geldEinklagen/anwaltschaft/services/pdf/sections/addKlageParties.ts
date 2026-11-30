@@ -10,7 +10,6 @@ import { getFullPlaintiffName } from "~/domains/shared/services/pdf/getFullPlain
 import {
   FONTS_BUNDESSANS_BOLD,
   FONTS_BUNDESSANS_REGULAR,
-  PDF_HEIGHT_SEIZE,
 } from "~/services/pdf/createPdfKitDocument";
 import { addMissingData } from "./addMissingData";
 
@@ -19,7 +18,6 @@ type KlagePartei = KlageParteien[number];
 const representativeIndent = { indent: 8, indentAllLines: true };
 
 const LINE_HEIGHT = 12;
-const MAX_BODY_Y = PDF_HEIGHT_SEIZE - 10;
 
 const getPartyHeight = (party: KlagePartei) => {
   const additionalRepresentatives =
@@ -86,7 +84,7 @@ const addNaturalPerson = (
       doc.text(formatAddress(representative), representativeIndent);
     }
   }
-  doc.text(`– ${label} zu ${number} –`, { align: "right" });
+  doc.text(`– ${label} zu ${number}) –`, { align: "right" }).moveDown(1);
 };
 
 const addOrganization = (
@@ -127,7 +125,7 @@ const addOrganization = (
       .text(formatRepresentativeName(representative))
       .text(formatAddress(representative), representativeIndent);
   }
-  doc.text(`– ${label} zu ${number} –`, { align: "right" });
+  doc.text(`– ${label} zu ${number}) –`, { align: "right" }).moveDown(1);
 };
 
 export const addKlageParties = (
@@ -152,7 +150,12 @@ export const addKlageParties = (
     addMissingData(doc, claimantSection, label);
   }
   parties.forEach(({ partei, displayIndex }) => {
-    if (doc.y + getPartyHeight(partei) > MAX_BODY_Y) doc.addPage();
+    if (
+      doc.y + getPartyHeight(partei) >
+      doc.page.height - doc.page.margins.bottom
+    ) {
+      doc.addPage();
+    }
     const partyParagraph = doc.struct("P", {}, () => {
       doc.fontSize(10);
       if (partei.type === "natuerliche-person") {

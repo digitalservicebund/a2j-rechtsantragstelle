@@ -4,6 +4,7 @@ import { getFullPlaintiffName } from "~/domains/shared/services/pdf/getFullPlain
 import {
   FONTS_BUNDESSANS_BOLD,
   FONTS_BUNDESSANS_REGULAR,
+  LINE_GAP_GLOBAL,
   PDF_MARGIN_HORIZONTAL,
 } from "~/services/pdf/createPdfKitDocument";
 import { addMissingData } from "./addMissingData";
@@ -21,7 +22,7 @@ export const createRechtlicheWuerdigungUndSignatur = (
   section.add(
     doc.struct("H3", {}, () => {
       doc
-        .fontSize(12)
+        .fontSize(14)
         .font(FONTS_BUNDESSANS_BOLD)
         .text("II. Rechtliche Würdigung", PDF_MARGIN_HORIZONTAL);
       doc.moveDown();
@@ -35,7 +36,7 @@ export const createRechtlicheWuerdigungUndSignatur = (
           .fontSize(10)
           .font(FONTS_BUNDESSANS_REGULAR)
           .text(rechtlicheWuerdigung, PDF_MARGIN_HORIZONTAL);
-        doc.moveDown(2);
+        doc.moveDown(1);
       }),
     );
   }
@@ -67,21 +68,40 @@ export const createRechtlicheWuerdigungUndSignatur = (
         continue;
       }
       hasSignature = true;
+      const name = getFullPlaintiffName(
+        anrede,
+        person.titel,
+        person.vorname,
+        person.nachname,
+      );
+      const profession = person.berufsbezeichnung
+        ? `(${person.berufsbezeichnung})`
+        : undefined;
+      const width =
+        doc.page.width - PDF_MARGIN_HORIZONTAL - doc.page.margins.right;
+      doc.fontSize(10).font(FONTS_BUNDESSANS_BOLD);
+      let signatureHeight = doc.heightOfString(name, { width });
+      doc.font(FONTS_BUNDESSANS_REGULAR);
+      if (profession) {
+        signatureHeight += doc.heightOfString(profession, { width });
+      }
+      signatureHeight -= LINE_GAP_GLOBAL;
+      const pageBottom = doc.page.height - doc.page.margins.bottom;
+      if (
+        signatureHeight <= pageBottom - doc.page.margins.top &&
+        doc.y + signatureHeight > pageBottom
+      ) {
+        doc.addPage();
+      }
       section.add(
         doc.struct("P", {}, () => {
-          const name = getFullPlaintiffName(
-            anrede,
-            person.titel,
-            person.vorname,
-            person.nachname,
-          );
           doc
             .fontSize(10)
             .font(FONTS_BUNDESSANS_BOLD)
             .text(name, PDF_MARGIN_HORIZONTAL)
             .font(FONTS_BUNDESSANS_REGULAR);
-          if (person.berufsbezeichnung) {
-            doc.text(`(${person.berufsbezeichnung})`, PDF_MARGIN_HORIZONTAL);
+          if (profession) {
+            doc.text(profession, PDF_MARGIN_HORIZONTAL);
           }
           doc.moveDown();
         }),

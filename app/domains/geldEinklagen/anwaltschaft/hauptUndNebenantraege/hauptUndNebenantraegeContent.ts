@@ -53,7 +53,7 @@ export const nebenantragArtLabels: Record<
   inkassokosten: "Inkassokosten",
   adressermittlungskosten: "Adressermittlungkosten",
   ruecklastschriftgebühren: "Rücklastschriftgebühren",
-  pauschale: "Pauschale (§ 288 Absatz 5 Satz 1 BGB)",
+  pauschale: "eine Pauschale (§ 288 Absatz 5 Satz 1 BGB)",
 };
 
 export const getNebenantragItemText = ({
@@ -109,6 +109,9 @@ export const getNebenantragItemText = ({
     const hasInterest =
       nebenantrag.nebenantragZinssatzInProzent !== undefined &&
       nebenantrag.nebenantragZinsmethode !== undefined;
+    const label = nebenantragArtLabels[nebenantrag.nebenantragArt];
+    const labelPrefix =
+      nebenantrag.nebenantragArt === "pauschale" ? "eine " : "";
 
     const interestText = hasInterest
       ? getInterestText({
@@ -146,11 +149,8 @@ export const getNebenantragItemText = ({
         formatPartyNumbers(klagendeNumbers),
       ),
       " ",
-      createElement(
-        "strong",
-        null,
-        nebenantragArtLabels[nebenantrag.nebenantragArt],
-      ),
+      labelPrefix,
+      createElement("strong", null, label.slice(labelPrefix.length)),
       " in Höhe von ",
       createElement(
         "strong",
