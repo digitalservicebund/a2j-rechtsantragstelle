@@ -16,6 +16,12 @@ import { translations } from "~/services/translations/translations";
 export const getBaseKlagePartyUrl = (relationship: KlageParteiVerhaeltnis) =>
   `/geld-einklagen/anwaltschaft/${relationship}-partei/${getPluralOfKlageParteiRelationship(relationship)}`;
 
+export const getKlageParteiTitleWithNumber = (
+  relationship: KlageParteiVerhaeltnis,
+  displayIndex: number,
+) =>
+  `${translations.geldEinklagenAnwaltschaft[relationship === "klagende" ? "klagendeParteiHeadline" : "beklagteParteiHeadline"].de} ${displayIndex + 1})`;
+
 export const KLAGE_PARTY_DELETION_URL_ENDPOINT =
   "/action/geld-einklagen/anwaltschaft/delete-klage-partei";
 
