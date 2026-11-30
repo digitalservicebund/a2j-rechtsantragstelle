@@ -234,4 +234,5 @@ export const createBegruendung = (
     }
     doc.moveDown(0.5);
   }
+  doc.moveDown(2);
 };

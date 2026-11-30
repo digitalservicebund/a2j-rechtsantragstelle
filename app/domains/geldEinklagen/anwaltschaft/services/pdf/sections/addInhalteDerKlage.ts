@@ -24,10 +24,11 @@ export const addInhalteDerKlage = (
       } else {
         doc
           .text("Streitwert: ", { continued: true })
-          .text(`${userData.zahlungsklageGesamtstreitwert}`, {
-            continued: true,
-          })
-          .text(" Euro");
+          .text(
+            userData.zahlungsklageGesamtstreitwert
+              ? `Streitwert: ${userData.zahlungsklageGesamtstreitwert} ${translations.currency.euro.de}`
+              : "Fehlende Angaben",
+          );
       }
     }),
   );

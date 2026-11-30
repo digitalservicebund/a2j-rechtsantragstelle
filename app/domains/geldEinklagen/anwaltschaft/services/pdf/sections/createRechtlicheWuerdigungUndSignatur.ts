@@ -35,7 +35,7 @@ export const createRechtlicheWuerdigungUndSignatur = (
           .fontSize(10)
           .font(FONTS_BUNDESSANS_REGULAR)
           .text(rechtlicheWuerdigung, PDF_MARGIN_HORIZONTAL);
-        doc.moveDown(2);
+        doc.moveDown(1);
       }),
     );
   }

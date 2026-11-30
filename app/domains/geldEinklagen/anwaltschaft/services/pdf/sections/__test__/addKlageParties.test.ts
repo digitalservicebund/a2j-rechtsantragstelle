@@ -10,6 +10,36 @@ import {
 import { addKlageParties } from "../addKlageParties";
 
 describe("addKlageParties", () => {
+  it("moves a party block to the next page before the reserved footer area", () => {
+    const { doc, documentStruct } = createPdfTestContext();
+    doc.page.height = 842;
+    doc.page.margins.bottom = 92;
+    doc.y = 720;
+
+    addKlageParties(
+      doc,
+      documentStruct,
+      {
+        klagenden: [
+          {
+            type: "natuerliche-person",
+            anrede: "frau",
+            vorname: "Erika",
+            nachname: "Musterfrau",
+            strasse: "Musterstrasse",
+            hausnummer: "1",
+            plz: "12345",
+            ort: "Musterstadt",
+            land: "Deutschland",
+          },
+        ],
+      },
+      "klagende",
+    );
+
+    expect(doc.addPage).toHaveBeenCalledOnce();
+  });
+
   it("should print an ordered klagende natural person party with their address and party number", () => {
     const { doc, documentStruct } = createPdfTestContext();
 
@@ -42,7 +72,7 @@ describe("addKlageParties", () => {
     expect(getPrintedText(doc)).toContain(
       "Musterstraße 1, 12345 Musterstadt, Deutschland",
     );
-    expect(getPrintedText(doc)).toContain("– Kläger zu 1 –");
+    expect(getPrintedText(doc)).toContain("– Kläger zu 1) –");
   });
 
   it("should mark an absent party as missing", () => {

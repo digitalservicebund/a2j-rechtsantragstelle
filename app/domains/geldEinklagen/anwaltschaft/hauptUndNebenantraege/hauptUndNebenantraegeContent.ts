@@ -109,6 +109,9 @@ export const getNebenantragItemText = ({
     const hasInterest =
       nebenantrag.nebenantragZinssatzInProzent !== undefined &&
       nebenantrag.nebenantragZinsmethode !== undefined;
+    const label = nebenantragArtLabels[nebenantrag.nebenantragArt];
+    const labelPrefix =
+      nebenantrag.nebenantragArt === "pauschale" ? "eine " : "";
 
     const interestText = hasInterest
       ? getInterestText({
@@ -146,11 +149,8 @@ export const getNebenantragItemText = ({
         formatPartyNumbers(klagendeNumbers),
       ),
       " ",
-      createElement(
-        "strong",
-        null,
-        nebenantragArtLabels[nebenantrag.nebenantragArt],
-      ),
+      labelPrefix,
+      createElement("strong", null, label.slice(labelPrefix.length)),
       " in Höhe von ",
       createElement(
         "strong",

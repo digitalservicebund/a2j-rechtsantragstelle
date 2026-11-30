@@ -67,6 +67,39 @@ const textContent = (node: ReactNode) => {
 };
 
 describe("hauptUndNebenantraegeContent", () => {
+  it.each(["hauptantrag", "schmerzengeldantrag"] as const)(
+    "keeps eine outside the bold Pauschale label for %s",
+    (antragType) => {
+      const userData = createUserData();
+      const node =
+        antragType === "hauptantrag"
+          ? getNebenantragItemText({
+              item: {
+                type: "nebenantrag",
+                nebenantragArt: "pauschale",
+                nebenantragBetrag: "40",
+              },
+              userData,
+              hauptantragIndex: 0,
+            })
+          : getNebenantragItemText({
+              item: {
+                schmerzengeldNebenantragArt: "pauschale",
+                schmerzengeldNebenantragBetrag: "40",
+              },
+              userData,
+              schmerzengeldantragIndex: 0,
+            });
+
+      expect(renderToStaticMarkup(node)).toContain(
+        "eine <strong>Pauschale (§ 288 Absatz 5 Satz 1 BGB)</strong>",
+      );
+      expect(textContent(node)).toContain(
+        "eine Pauschale (§ 288 Absatz 5 Satz 1 BGB) in Höhe von 40 Euro",
+      );
+    },
+  );
+
   it("should use the singular and plural Beklagte labels", () => {
     expect(getBeklagteText(1)).toBe("Der Beklagte");
     expect(getBeklagteText(2)).toBe("Die Beklagten");

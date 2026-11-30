@@ -28,6 +28,22 @@ const representative = {
 };
 
 describe("addProzessbevollmaechtigte", () => {
+  it("moves a representative block to the next page before the reserved footer area", () => {
+    const { doc, documentStruct } = createPdfTestContext();
+    doc.page.height = 842;
+    doc.page.margins.bottom = 92;
+    doc.y = 680;
+
+    addProzessbevollmaechtigte(
+      doc,
+      documentStruct,
+      { klagendeProzessbevollmaechtigte: [representative] },
+      "klagende",
+    );
+
+    expect(doc.addPage).toHaveBeenCalledOnce();
+  });
+
   it.each(["einzelkanzlei", "berufsausuebungsgesellschaft"] as const)(
     "should use the requested fonts for %s",
     (type) => {
