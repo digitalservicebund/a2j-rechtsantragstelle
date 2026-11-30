@@ -67,6 +67,39 @@ const textContent = (node: ReactNode) => {
 };
 
 describe("hauptUndNebenantraegeContent", () => {
+  it.each(["hauptantrag", "schmerzengeldantrag"] as const)(
+    "keeps eine outside the bold Pauschale label for %s",
+    (antragType) => {
+      const userData = createUserData();
+      const node =
+        antragType === "hauptantrag"
+          ? getNebenantragItemText({
+              item: {
+                type: "nebenantrag",
+                nebenantragArt: "pauschale",
+                nebenantragBetrag: "40",
+              },
+              userData,
+              hauptantragIndex: 0,
+            })
+          : getNebenantragItemText({
+              item: {
+                schmerzengeldNebenantragArt: "pauschale",
+                schmerzengeldNebenantragBetrag: "40",
+              },
+              userData,
+              schmerzengeldantragIndex: 0,
+            });
+
+      expect(renderToStaticMarkup(node)).toContain(
+        "eine <strong>Pauschale (§ 288 Absatz 5 Satz 1 BGB)</strong>",
+      );
+      expect(textContent(node)).toContain(
+        "eine Pauschale (§ 288 Absatz 5 Satz 1 BGB) in Höhe von 40 Euro",
+      );
+    },
+  );
+
   it("should use the singular and plural Beklagte labels", () => {
     expect(getBeklagteText(1)).toBe("Der Beklagte");
     expect(getBeklagteText(2)).toBe("Die Beklagten");
@@ -229,6 +262,48 @@ describe("hauptUndNebenantraegeContent", () => {
     );
   });
 
+  it.each(["hauptantrag", "schmerzengeldantrag"] as const)(
+    "includes Gesamtgläubiger for multiple selected claimants in a %s Nebenantrag",
+    (antragType) => {
+      const parties = {
+        beklagte: { [beklagten[0].id]: "on" as const },
+        klagende: {
+          [klagenden[0].id]: "on" as const,
+          [klagenden[1].id]: "on" as const,
+        },
+        zinsbeginn: { day: "", month: "", year: "" },
+        zinsende: { day: "", month: "", year: "" },
+      };
+      const userData = createUserData({
+        hauptantrag: [{ ...parties, betragForderung: "100" }],
+        schmerzengeldantrag: [{ ...parties, mindestBetrag: "500" }],
+      });
+      const node =
+        antragType === "hauptantrag"
+          ? getNebenantragItemText({
+              item: {
+                type: "nebenantrag",
+                nebenantragArt: "mahnkosten",
+                nebenantragBetrag: "25",
+              },
+              userData,
+              hauptantragIndex: 0,
+            })
+          : getNebenantragItemText({
+              item: {
+                schmerzengeldNebenantragArt: "mahnkosten",
+                schmerzengeldNebenantragBetrag: "25",
+              },
+              userData,
+              schmerzengeldantragIndex: 0,
+            });
+
+      expect(textContent(node)).toBe(
+        "Der Beklagte zu 1) wird verurteilt, an die Kläger zu 1) und zu 2) als Gesamtgläubiger Mahnkosten in Höhe von 25 Euro zu zahlen.",
+      );
+    },
+  );
+
   it("uses Rechtshängigkeit when a Hauptantrag has no interest start date", () => {
     const userData = createUserData({
       hauptantrag: [
@@ -340,6 +415,7 @@ describe("hauptUndNebenantraegeContent", () => {
     );
     expect(markup).toContain("<strong>Die Beklagten zu 1) und zu 2)</strong>");
     expect(markup).toContain("<strong>die Kläger zu 1) und zu 2)</strong>");
+    expect(markup).toContain("als <strong>Gesamtgläubiger</strong>");
   });
 
   it("does not duplicate the prefix in a Schmerzensgeldantrag", () => {
@@ -363,6 +439,7 @@ describe("hauptUndNebenantraegeContent", () => {
     );
     expect(markup).toContain("<strong>Die Beklagten zu 1) und zu 2)</strong>");
     expect(markup).toContain("<strong>die Kläger zu 1) und zu 2)</strong>");
+    expect(markup).toContain("als <strong>Gesamtgläubiger</strong>");
   });
 
   it("uses the displayed party order in a Schmerzensgeldantrag", () => {

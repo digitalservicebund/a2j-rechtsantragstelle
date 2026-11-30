@@ -47,6 +47,7 @@ export const mockPdfKitDocument = (
     }),
     addPage: vi.fn().mockReturnThis(),
     heightOfString: vi.fn().mockReturnThis(),
+    currentLineHeight: vi.fn().mockReturnValue(12),
     widthOfString: vi.fn().mockReturnThis(),
     fill: vi.fn().mockReturnThis(),
   } as unknown as PDFKit.PDFDocument;

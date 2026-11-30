@@ -27,7 +27,7 @@ const isBeklagtePersonDone = (context: GeldEinklagenFormularUserData) => {
 
 export const geldEinklagenFlowConfig = compileFlow({
   pages: geldEinklagenFormularPages,
-  initialStep: "introAnwaltschaft",
+  initialStep: "introVoraussetzungen",
   transitions: {
     ...gerichtPruefenIntroFlowConfig,
     forderungWas: [
@@ -55,16 +55,7 @@ export const geldEinklagenFlowConfig = compileFlow({
     zustaendigesGerichtGerichtAbbruch: null,
     klageErstellenIntroStart: "streitWertKostenGerichtskostenvorschuss",
     streitWertKostenGerichtskostenvorschuss: "streitwertKostenWeitereKosten",
-    streitwertKostenWeitereKosten: [
-      {
-        guard: (context) => context.anwaltschaft === "yes",
-        target: "klagendePersonAnwaltschaft",
-      },
-      {
-        target: "klagendePersonKontaktdaten",
-      },
-    ],
-    klagendePersonAnwaltschaft: "klagendePersonKontaktdaten",
+    streitwertKostenWeitereKosten: "klagendePersonKontaktdaten",
     klagendePersonKontaktdaten: [
       {
         guard: (context) =>
@@ -108,17 +99,9 @@ export const geldEinklagenFlowConfig = compileFlow({
       },
     ],
     zusammenfassungUebersicht: "versandVorbereitenKlageHerunterladenStart",
-    versandVorbereitenKlageHerunterladenStart: [
-      {
-        guard: (context) => context.anwaltschaft === "yes",
-        target: "versandVorbereitenKlageVersendenAnleitungAnwaltschaft",
-      },
-      {
-        target: "versandVorbereitenKlageVersendenAnleitung",
-      },
-    ],
+    versandVorbereitenKlageHerunterladenStart:
+      "versandVorbereitenKlageVersendenAnleitung",
     versandVorbereitenKlageVersendenAnleitung: null,
-    versandVorbereitenKlageVersendenAnleitungAnwaltschaft: null,
   },
   pruningStrategy: "cascading",
 }) as CompiledFlow<PagesConfig>;

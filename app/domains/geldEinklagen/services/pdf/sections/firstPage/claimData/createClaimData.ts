@@ -10,7 +10,6 @@ import type {
   GeldEinklagenSachgebietType,
 } from "~/domains/geldEinklagen/formular/userData";
 import { addAccusedDetails } from "./addAccusedDetails";
-import { addLegalRepresentation } from "./addLegalRepresentation";
 
 const IN_THE_MATTER = "in der Sache";
 const AGAINST = "gegen";
@@ -57,10 +56,6 @@ export const createClaimData = (
   addPlaintiffDetails(doc, plaintiffDetailsParagraph, userData);
   moneyCompensationClaimSection.add(plaintiffDetailsParagraph);
   doc.moveDown();
-
-  const legalRepresentationParagraph = doc.struct("P");
-  addLegalRepresentation(doc, legalRepresentationParagraph, userData);
-  moneyCompensationClaimSection.add(legalRepresentationParagraph);
 
   moneyCompensationClaimSection.add(
     doc.struct("P", {}, () => {

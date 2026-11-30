@@ -7,14 +7,22 @@ import { createSonstigerAntragUndAusfuehrung } from "./sections/createSonstigerA
 import { createBegruendung } from "./sections/createBegruendung";
 import { createRechtlicheWuerdigungUndSignatur } from "./sections/createRechtlicheWuerdigungUndSignatur";
 import { createFooter } from "~/services/pdf/footer/createFooter";
+import { PDF_HEIGHT_SEIZE } from "~/services/pdf/createPdfKitDocument";
 
 const TITLE = "Klage Neueingang";
 const SUBJECT = "Klageschrift";
 const KEYWORDS = "Geld einklagen";
+const FOOTER_GAP = 30;
 
 const buildGeldEinklagenAnwaltschaftPDFDocument: PDFDocumentBuilder<
   GeldEinklagenAnwaltschaftUserData
 > = (doc, documentStruct, userData) => {
+  const reserveFooterSpace = () => {
+    doc.page.margins.bottom = doc.page.height - PDF_HEIGHT_SEIZE + FOOTER_GAP;
+  };
+  reserveFooterSpace();
+  doc.on("pageAdded", reserveFooterSpace);
+
   setPdfMetadata(doc, { title: TITLE, subject: SUBJECT, keywords: KEYWORDS });
   createInDerSache(doc, documentStruct, userData);
   createSonstigerAntragUndAusfuehrung(doc, documentStruct, userData);

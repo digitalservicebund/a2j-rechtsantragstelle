@@ -4,7 +4,6 @@ import { type GeldEinklagenFormularUserData } from "../../userData";
 const ZIP_CODE_PILOT_COURT = "10823";
 
 const baseContext: GeldEinklagenFormularUserData = {
-  anwaltschaft: "no",
   forderung: "maximal10000",
   ausgeschlossen: "no",
   fuerWenKlagen: "selbst",
@@ -63,7 +62,7 @@ const initialDefaultStep = (
 
 export const testCasesWithUserInputKlagenErstellen: FlowTestCases<GeldEinklagenFormularUserData> =
   {
-    klageErstelleBeklagteMenschenAndNoAnwaltschaft: [
+    klageErstelleBeklagteMenschen: [
       ...initialDefaultStep(),
       {
         stepId: "/klage-erstellen/klagende-person/kontaktdaten",
@@ -91,7 +90,7 @@ export const testCasesWithUserInputKlagenErstellen: FlowTestCases<GeldEinklagenF
         stepId: "/klage-erstellen/begruendung/einfuehrung/start",
       },
     ],
-    klageErstelleBeklagteOrganisationAndNoAnwaltschaft: [
+    klageErstelleBeklagteOrganisation: [
       ...initialDefaultStep({
         gegenWenBeklagen: "organisation",
       }),
@@ -124,7 +123,7 @@ export const testCasesWithUserInputKlagenErstellen: FlowTestCases<GeldEinklagenF
         stepId: "/klage-erstellen/begruendung/einfuehrung/start",
       },
     ],
-    klageErstelleBeklagteMenschenAndNoAnwaltschaftAndNoBeweiseAngebot: [
+    klageErstelleBeklagteMenschenAndNoBeweiseAngebot: [
       ...initialDefaultStep(),
       {
         stepId: "/klage-erstellen/klagende-person/kontaktdaten",
@@ -152,64 +151,10 @@ export const testCasesWithUserInputKlagenErstellen: FlowTestCases<GeldEinklagenF
         stepId: "/klage-erstellen/begruendung/einfuehrung/start",
       },
     ],
-    klageErstelleBeklagteOrganisationAndNoAnwaltschaftAndNoBeweiseAngebot: [
+    klageErstelleBeklagteOrganisationAndNoBeweiseAngebot: [
       ...initialDefaultStep({
         gegenWenBeklagen: "organisation",
       }),
-      {
-        stepId: "/klage-erstellen/klagende-person/kontaktdaten",
-        userInput: {
-          ...baseContextKlagendePerson,
-        },
-      },
-      {
-        stepId: "/klage-erstellen/beklagte-person/organisation",
-        userInput: {
-          beklagteNameOrganisation: "beklagteNameOrganisation",
-          beklagteGesetzlichenVertretungVorname:
-            "beklagteGesetzlichenVertretungVorname",
-          beklagteGesetzlichenVertretungNachname:
-            "beklagteGesetzlichenVertretungNachname",
-          beklagteGesetzlichenVertretungAnrede: "herr",
-          beklagteGesetzlichenVertretungTitle: "dr",
-          beklagteStrasse: "beklagteStrasse",
-          beklagteHausnummer: "1",
-          beklagtePlz: ZIP_CODE_PILOT_COURT,
-          beklagteOrt: "beklagteOrt",
-        },
-      },
-      {
-        stepId: "/klage-erstellen/forderung/gesamtbetrag",
-      },
-      {
-        stepId: "/klage-erstellen/begruendung/einfuehrung/start",
-      },
-    ],
-    klageErstelleBeklagteOrganisationAndAnwaltschaftYes: [
-      ...initialDefaultStep({
-        anwaltschaft: "yes",
-        gegenWenBeklagen: "organisation",
-      }),
-      {
-        stepId: "/klage-erstellen/klagende-person/kontaktdaten-anwaltschaft",
-        userInput: {
-          klagendePersonAnwaltschaftWerProzessBevollmaechtigt:
-            "berufsausuebungsgesellschaft",
-          klagendePersonAnwaltschaftStrasse:
-            "klagendePersonAnwaltschaftStrasse",
-          klagendePersonAnwaltschaftHausnummer: "1",
-          klagendePersonAnwaltschaftPlz: ZIP_CODE_PILOT_COURT,
-          klagendePersonAnwaltschaftOrt: "klagendePersonAnwaltschaftOrt",
-          klagendePersonAnwaltschaftAnrede: "none",
-          klagendePersonAnwaltschaftVorname:
-            "klagendePersonAnwaltschaftVorname",
-          klagendePersonAnwaltschaftNachname:
-            "klagendePersonAnwaltschaftNachname",
-          klagendePersonAnwaltschaftTitle: "none",
-          klagendePersonAnwaltschaftEmail: "",
-          klagendePersonAnwaltschaftTelefonnummer: "",
-        },
-      },
       {
         stepId: "/klage-erstellen/klagende-person/kontaktdaten",
         userInput: {

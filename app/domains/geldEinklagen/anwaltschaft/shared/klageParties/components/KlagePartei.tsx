@@ -8,6 +8,7 @@ import { GesetzlicheVertretung } from "~/domains/geldEinklagen/anwaltschaft/shar
 import {
   getBaseKlagePartyUrl,
   getGesetzlicheVertretungArtLabel,
+  getKlageParteiTitleWithNumber,
   KLAGE_PARTY_DELETION_URL_ENDPOINT,
 } from "~/domains/geldEinklagen/anwaltschaft/shared/klageParties/klagePartyHelpers";
 import { getFullPlaintiffName } from "~/domains/shared/services/pdf/getFullPlaintiffName";
@@ -86,7 +87,7 @@ const KlagePartei = ({
   displayIndex,
   relationship,
 }: KlageParteiProps) => {
-  const headingText = `${translations.geldEinklagenAnwaltschaft[relationship === "klagende" ? "klagendeParteiHeadline" : "beklagteParteiHeadline"].de} ${displayIndex + 1})`;
+  const headingText = getKlageParteiTitleWithNumber(relationship, displayIndex);
   const deletionText =
     relationship === "klagende"
       ? headingText

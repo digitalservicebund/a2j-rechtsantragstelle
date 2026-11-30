@@ -152,37 +152,6 @@ export const geldEinklagenKlageErstellenPages = {
         userData.klagendePersonStatePrefilled === "prefilled",
     },
   },
-  klagendePersonAnwaltschaft: {
-    stepId: "/klage-erstellen/klagende-person/kontaktdaten-anwaltschaft",
-    pageSchema: {
-      klagendePersonAnwaltschaftWerProzessBevollmaechtigt: z.enum([
-        "berufsausuebungsgesellschaft",
-        "einzelkanzlei",
-      ]),
-      klagendePersonAnwaltschaftKanzlei: stringOptionalSchema.check(datatypeD),
-      klagendePersonAnwaltschaftGeschaeftszeichen:
-        stringOptionalSchema.check(datatypeC),
-      klagendePersonAnwaltschaftStrasse: stringRequiredSchema.check(datatypeB),
-      klagendePersonAnwaltschaftHausnummer:
-        germanHouseNumberSchema.check(datatypeB),
-      klagendePersonAnwaltschaftPlz: stringRequiredSchema
-        .pipe(postcodeSchema)
-        .check(datatypeC),
-      klagendePersonAnwaltschaftOrt: stringRequiredSchema.check(datatypeB),
-      klagendePersonAnwaltschaftAnrede: schemaOrEmptyString(
-        z.enum(["herr", "frau", "none"]),
-      ),
-      klagendePersonAnwaltschaftTitle: stringOptionalSchema.check(datatypeC),
-      klagendePersonAnwaltschaftVorname: stringRequiredSchema.check(datatypeA),
-      klagendePersonAnwaltschaftNachname: stringRequiredSchema.check(datatypeA),
-      klagendePersonAnwaltschaftBerufsbezeichnung:
-        stringOptionalSchema.check(datatypeC),
-      klagendePersonAnwaltschaftTelefonnummer:
-        schemaOrEmptyString(phoneNumberSchema).check(datatypeC),
-      klagendePersonAnwaltschaftEmail:
-        schemaOrEmptyString(emailSchema).check(datatypeC),
-    },
-  },
   beklagtePersonMenschen: {
     stepId: "/klage-erstellen/beklagte-person/mensch",
     pageSchema: {

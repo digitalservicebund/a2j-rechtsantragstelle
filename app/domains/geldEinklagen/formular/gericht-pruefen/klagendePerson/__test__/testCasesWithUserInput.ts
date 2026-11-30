@@ -2,7 +2,6 @@ import type { ExpectedStep, FlowTestCases } from "~/domains/__test__/TestCases";
 import { type GeldEinklagenFormularUserData } from "../../../userData";
 
 const baseContext: GeldEinklagenFormularUserData = {
-  anwaltschaft: "no",
   forderung: "maximal10000",
   ausgeschlossen: "no",
   pageData: {

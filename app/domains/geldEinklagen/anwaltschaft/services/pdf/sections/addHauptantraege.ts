@@ -13,6 +13,7 @@ import type { GeldEinklagenAnwaltschaftUserData } from "~/domains/geldEinklagen/
 import {
   FONTS_BUNDESSANS_BOLD,
   FONTS_BUNDESSANS_REGULAR,
+  LINE_GAP_GLOBAL,
   PDF_MARGIN_HORIZONTAL,
 } from "~/services/pdf/createPdfKitDocument";
 import { addMissingData } from "./addMissingData";
@@ -31,19 +32,38 @@ export const addHauptantraege = (
   documentStruct: PDFKit.PDFStructureElement,
   userData: GeldEinklagenAnwaltschaftUserData,
 ) => {
+  const title = "Klageantrag";
+  const introduction = "Es werden folgende Anträge gestellt:";
+  const width = doc.page.width - PDF_MARGIN_HORIZONTAL - doc.page.margins.right;
+  doc.fontSize(18).font(FONTS_BUNDESSANS_BOLD);
+  const titleHeight =
+    doc.heightOfString(title, { width }) + doc.currentLineHeight(true);
+  doc.fontSize(10);
+  const introductionHeight = doc.heightOfString(introduction, { width });
+  doc.font(FONTS_BUNDESSANS_REGULAR);
+  const claimStartHeight = 2 * (doc.currentLineHeight(true) + LINE_GAP_GLOBAL);
+  if (
+    doc.y + titleHeight + introductionHeight + claimStartHeight >
+    doc.page.height - doc.page.margins.bottom
+  ) {
+    doc.addPage();
+  }
+
   documentStruct.add(
     doc.struct("H2", {}, () => {
-      doc.fontSize(18).font(FONTS_BUNDESSANS_BOLD).text("Klageantrag");
+      doc
+        .fontSize(18)
+        .font(FONTS_BUNDESSANS_BOLD)
+        .text(title, PDF_MARGIN_HORIZONTAL);
       doc.moveDown();
     }),
   );
   documentStruct.add(
     doc.struct("P", {}, () => {
       doc
-        .fontSize(12)
+        .fontSize(10)
         .font(FONTS_BUNDESSANS_BOLD)
-        .text("Es werden folgende Anträge gestellt:");
-      doc.moveDown(0.5);
+        .text(introduction, PDF_MARGIN_HORIZONTAL);
     }),
   );
 

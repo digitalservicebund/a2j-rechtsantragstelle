@@ -9,7 +9,6 @@ const STREET_EDGE_CASE_SECONDARY = "Altenescher Str.";
 const STREET_HOUSE_NUMBER_EDGE_CASE_SECONDARY = "12";
 
 const baseContext: GeldEinklagenFormularUserData = {
-  anwaltschaft: "no",
   forderung: "maximal10000",
   ausgeschlossen: "no",
   fuerWenKlagen: "selbst",

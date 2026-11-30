@@ -109,6 +109,9 @@ export const getNebenantragItemText = ({
     const hasInterest =
       nebenantrag.nebenantragZinssatzInProzent !== undefined &&
       nebenantrag.nebenantragZinsmethode !== undefined;
+    const label = nebenantragArtLabels[nebenantrag.nebenantragArt];
+    const labelPrefix =
+      nebenantrag.nebenantragArt === "pauschale" ? "eine " : "";
 
     const interestText = hasInterest
       ? getInterestText({
@@ -146,11 +149,9 @@ export const getNebenantragItemText = ({
         formatPartyNumbers(klagendeNumbers),
       ),
       " ",
-      createElement(
-        "strong",
-        null,
-        nebenantragArtLabels[nebenantrag.nebenantragArt],
-      ),
+      klagendeNumbers.length > 1 ? "als Gesamtgläubiger " : "",
+      labelPrefix,
+      createElement("strong", null, label),
       " in Höhe von ",
       createElement(
         "strong",
@@ -342,7 +343,15 @@ const getAntragText = ({
       formatNumbers(klagendeNumbers),
     ),
     " ",
-    klagendeNumbers.length > 1 ? "als Gesamtgläubiger " : "",
+    klagendeNumbers.length > 1
+      ? createElement(
+          Fragment,
+          null,
+          "als ",
+          createElement("strong", null, "Gesamtgläubiger"),
+          " ",
+        )
+      : "",
     isSchmerzensgeldantrag ? "" : " ",
     amountText,
     interestText

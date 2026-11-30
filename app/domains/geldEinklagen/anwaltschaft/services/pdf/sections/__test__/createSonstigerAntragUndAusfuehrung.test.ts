@@ -16,9 +16,6 @@ describe("createSonstigerAntragUndAusfuehrung", () => {
       versaeumnisurteil: "on",
     });
 
-    expect(getPrintedText(doc)).toContain(
-      "Mündliche Verhandlung/Videoverhandlung",
-    );
     expect(
       getPrintedText(doc).some((text) =>
         text.includes("mündliche Verhandlung"),

@@ -80,4 +80,7 @@ export const allowedWebsites = [
   "https://www.handelsregister.de",
   "https://ds-a2j-strapi-media-storage.object.storage.eu01.onstackit.cloud",
   "https://erbsth.bundesfinanzministerium.de",
+  "https://www.gerichts-dolmetscher.de",
+  "https://www.kapitalanlegermusterverfahren.de",
+  "https://neu.insolvenzbekanntmachungen.de",
 ];

@@ -880,7 +880,7 @@ export const translations = {
       de: "Organisation",
     },
     organisationDescription: {
-      de: "Darunter fallen alle, die keine natürlichen Personen sind. Dazu gehören zum Beispiel juristische Personen, Personengesellschaften oder Gebietskörperschaften. Aus technischen Gründen lässt sich die GmbH & CO KG derzeit nicht abbilden.",
+      de: "Darunter fallen alle, die keine natürlichen Personen sind. Dazu gehören zum Beispiel juristische Personen, Personengesellschaften oder Gebietskörperschaften. Aus technischen Gründen lässt sich die GmbH & Co. KG derzeit nicht abbilden.",
     },
     organisationenHeadline: {
       de: "Organisationen",
@@ -1112,9 +1112,6 @@ export const translations = {
     },
     undBeweisangebote: {
       de: "und Beweisangebote",
-    },
-    undDazugehoerigeBeweisangebote: {
-      de: "und dazugehörige Beweisangebote",
     },
     addAbsatzButton: {
       de: "Absatz hinzufügen",
