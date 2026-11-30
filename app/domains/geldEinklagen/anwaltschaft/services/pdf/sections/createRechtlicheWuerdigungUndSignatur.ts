@@ -21,7 +21,7 @@ export const createRechtlicheWuerdigungUndSignatur = (
   section.add(
     doc.struct("H3", {}, () => {
       doc
-        .fontSize(12)
+        .fontSize(14)
         .font(FONTS_BUNDESSANS_BOLD)
         .text("II. Rechtliche Würdigung", PDF_MARGIN_HORIZONTAL);
       doc.moveDown();

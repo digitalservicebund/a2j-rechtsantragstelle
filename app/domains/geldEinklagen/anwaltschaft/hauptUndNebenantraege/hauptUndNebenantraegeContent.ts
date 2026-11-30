@@ -53,7 +53,7 @@ export const nebenantragArtLabels: Record<
   inkassokosten: "Inkassokosten",
   adressermittlungskosten: "Adressermittlungkosten",
   ruecklastschriftgebühren: "Rücklastschriftgebühren",
-  pauschale: "Pauschale (§ 288 Absatz 5 Satz 1 BGB)",
+  pauschale: "eine Pauschale (§ 288 Absatz 5 Satz 1 BGB)",
 };
 
 export const getNebenantragItemText = ({

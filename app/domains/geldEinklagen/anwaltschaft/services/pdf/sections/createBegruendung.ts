@@ -102,7 +102,7 @@ export const createBegruendung = (
   section.add(
     doc.struct("H3", {}, () => {
       doc
-        .fontSize(12)
+        .fontSize(14)
         .font(FONTS_BUNDESSANS_BOLD)
         .text("I. Sachverhalt", PDF_MARGIN_HORIZONTAL);
       doc.moveDown(0.5);
@@ -222,7 +222,7 @@ export const createBegruendung = (
             doc
               .fontSize(10)
               .font(FONTS_BUNDESSANS_BOLD)
-              .text(`Beweis (K${documentNumber}): `, evidenceX, undefined, {
+              .text(`Beweis K${documentNumber}: `, evidenceX, undefined, {
                 continued: true,
               })
               .font(FONTS_BUNDESSANS_REGULAR)

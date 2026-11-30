@@ -20,10 +20,9 @@ export const createSonstigerAntragUndAusfuehrung = (
     section.add(
       doc.struct("H2", {}, () => {
         doc
-          .fontSize(12)
+          .fontSize(10)
           .font(FONTS_BUNDESSANS_BOLD)
-          .text(title, PDF_MARGIN_HORIZONTAL);
-        doc.moveDown(0.5);
+          .text(title + ":", PDF_MARGIN_HORIZONTAL);
       }),
     );
     for (const text of paragraphs) {
@@ -33,19 +32,20 @@ export const createSonstigerAntragUndAusfuehrung = (
             .fontSize(10)
             .font(FONTS_BUNDESSANS_REGULAR)
             .text(text, PDF_MARGIN_HORIZONTAL);
-          doc.moveDown(0.5);
         }),
       );
     }
   };
 
   addSection(
-    "Sonstige Anträge und Ausführungen",
+    "Weitere Anträge und prozessuale Ausführungen",
     (userData.sonstigeAntraege ?? []).map(
       (antrag, index) =>
         `${getAntragNumber(userData, "sonstigeAntraege", index)}. ${antrag.antrag}`,
     ),
   );
+  doc.moveDown(0.5);
+
 
   const negotiationTexts: string[] = [];
   if (userData.muendlicheVerhandlung === "on") {
@@ -63,6 +63,7 @@ export const createSonstigerAntragUndAusfuehrung = (
     );
   }
   addSection("Mündliche Verhandlung/Videoverhandlung", negotiationTexts);
+  doc.moveDown(0.5);
 
   addSection(
     "Versäumnisurteil",
@@ -72,5 +73,5 @@ export const createSonstigerAntragUndAusfuehrung = (
         ]
       : [],
   );
-  doc.moveDown(1);
+  doc.moveDown(4);
 };

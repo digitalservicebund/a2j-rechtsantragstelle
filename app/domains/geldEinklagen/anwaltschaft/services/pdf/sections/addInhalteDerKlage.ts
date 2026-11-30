@@ -9,14 +9,14 @@ export const addInhalteDerKlage = (
   userData: GeldEinklagenAnwaltschaftUserData,
 ) => {
   const subjectLine = userData.zahlungsklageSubjectLine
-    ? ` – ${userData.zahlungsklageSubjectLine}`
+    ? `– ${userData.zahlungsklageSubjectLine}`
     : "";
   documentStruct.add(
     doc.struct("P", {}, () => {
       doc
         .fontSize(12)
         .font(FONTS_BUNDESSANS_BOLD)
-        .text(`Wegen: Zahlungsklage ${subjectLine}`);
+        .text(`Wegen: Zahlungsklage ${subjectLine}`)
       if (userData.zahlungsklageGesamtstreitwert?.trim()) {
         doc.text(
           `Streitwert: ${userData.zahlungsklageGesamtstreitwert} ${translations.currency.euro.de}`,

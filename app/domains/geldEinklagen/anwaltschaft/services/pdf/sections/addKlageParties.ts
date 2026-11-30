@@ -86,7 +86,7 @@ const addNaturalPerson = (
       doc.text(formatAddress(representative), representativeIndent);
     }
   }
-  doc.text(`– ${label} zu ${number} –`, { align: "right" });
+  doc.text(`– ${label} zu ${number} –`, { align: "right" }).moveDown(1);
 };
 
 const addOrganization = (
@@ -127,7 +127,7 @@ const addOrganization = (
       .text(formatRepresentativeName(representative))
       .text(formatAddress(representative), representativeIndent);
   }
-  doc.text(`– ${label} zu ${number} –`, { align: "right" });
+  doc.text(`– ${label} zu ${number} –`, { align: "right" }).moveDown(1);
 };
 
 export const addKlageParties = (

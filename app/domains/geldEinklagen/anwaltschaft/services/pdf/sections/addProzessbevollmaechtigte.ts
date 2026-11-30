@@ -101,5 +101,6 @@ export const addProzessbevollmaechtigte = (
       doc.moveDown(2);
     });
     documentStruct.add(paragraph);
+    doc.moveDown();
   });
 };

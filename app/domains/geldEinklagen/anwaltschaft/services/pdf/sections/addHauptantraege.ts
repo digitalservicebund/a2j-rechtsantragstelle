@@ -40,10 +40,9 @@ export const addHauptantraege = (
   documentStruct.add(
     doc.struct("P", {}, () => {
       doc
-        .fontSize(12)
+        .fontSize(10)
         .font(FONTS_BUNDESSANS_BOLD)
         .text("Es werden folgende Anträge gestellt:");
-      doc.moveDown(0.5);
     }),
   );
 
