@@ -262,6 +262,48 @@ describe("hauptUndNebenantraegeContent", () => {
     );
   });
 
+  it.each(["hauptantrag", "schmerzengeldantrag"] as const)(
+    "includes Gesamtgläubiger for multiple selected claimants in a %s Nebenantrag",
+    (antragType) => {
+      const parties = {
+        beklagte: { [beklagten[0].id]: "on" as const },
+        klagende: {
+          [klagenden[0].id]: "on" as const,
+          [klagenden[1].id]: "on" as const,
+        },
+        zinsbeginn: { day: "", month: "", year: "" },
+        zinsende: { day: "", month: "", year: "" },
+      };
+      const userData = createUserData({
+        hauptantrag: [{ ...parties, betragForderung: "100" }],
+        schmerzengeldantrag: [{ ...parties, mindestBetrag: "500" }],
+      });
+      const node =
+        antragType === "hauptantrag"
+          ? getNebenantragItemText({
+              item: {
+                type: "nebenantrag",
+                nebenantragArt: "mahnkosten",
+                nebenantragBetrag: "25",
+              },
+              userData,
+              hauptantragIndex: 0,
+            })
+          : getNebenantragItemText({
+              item: {
+                schmerzengeldNebenantragArt: "mahnkosten",
+                schmerzengeldNebenantragBetrag: "25",
+              },
+              userData,
+              schmerzengeldantragIndex: 0,
+            });
+
+      expect(textContent(node)).toBe(
+        "Der Beklagte zu 1) wird verurteilt, an die Kläger zu 1) und zu 2) als Gesamtgläubiger Mahnkosten in Höhe von 25 Euro zu zahlen.",
+      );
+    },
+  );
+
   it("uses Rechtshängigkeit when a Hauptantrag has no interest start date", () => {
     const userData = createUserData({
       hauptantrag: [
@@ -373,6 +415,7 @@ describe("hauptUndNebenantraegeContent", () => {
     );
     expect(markup).toContain("<strong>Die Beklagten zu 1) und zu 2)</strong>");
     expect(markup).toContain("<strong>die Kläger zu 1) und zu 2)</strong>");
+    expect(markup).toContain("als <strong>Gesamtgläubiger</strong>");
   });
 
   it("does not duplicate the prefix in a Schmerzensgeldantrag", () => {
@@ -396,6 +439,7 @@ describe("hauptUndNebenantraegeContent", () => {
     );
     expect(markup).toContain("<strong>Die Beklagten zu 1) und zu 2)</strong>");
     expect(markup).toContain("<strong>die Kläger zu 1) und zu 2)</strong>");
+    expect(markup).toContain("als <strong>Gesamtgläubiger</strong>");
   });
 
   it("uses the displayed party order in a Schmerzensgeldantrag", () => {

@@ -149,6 +149,7 @@ export const getNebenantragItemText = ({
         formatPartyNumbers(klagendeNumbers),
       ),
       " ",
+      klagendeNumbers.length > 1 ? "als Gesamtgläubiger " : "",
       labelPrefix,
       createElement("strong", null, label),
       " in Höhe von ",
@@ -342,7 +343,15 @@ const getAntragText = ({
       formatNumbers(klagendeNumbers),
     ),
     " ",
-    klagendeNumbers.length > 1 ? "als Gesamtgläubiger " : "",
+    klagendeNumbers.length > 1
+      ? createElement(
+          Fragment,
+          null,
+          "als ",
+          createElement("strong", null, "Gesamtgläubiger"),
+          " ",
+        )
+      : "",
     isSchmerzensgeldantrag ? "" : " ",
     amountText,
     interestText
