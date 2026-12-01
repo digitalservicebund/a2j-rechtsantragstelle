@@ -107,6 +107,35 @@ describe("AutoSuggestFormatOptionLabel", () => {
     ).toBe(mockInputValue);
   });
 
+  it("should not render bare text nodes next to elements, to stay stable under browser translation", () => {
+    const dataListOption = [
+      {
+        label: "Paris Charles de Gaulle",
+        subDescription: "Paris, France",
+        value: " any value",
+      },
+    ];
+
+    const { getByTestId } = render(
+      AutoSuggestFormatOptionLabel(dataListOption[0], {
+        context: "menu",
+        inputValue: "Charles",
+        selectValue: dataListOption,
+      }),
+    );
+
+    const container = getByTestId("auto-suggest-input-menu-item");
+    const parents = [container, ...container.querySelectorAll("*")];
+    for (const parent of parents) {
+      const hasElementChild = parent.children.length > 0;
+      const hasTextChild = [...parent.childNodes].some(
+        (node) => node.nodeType === Node.TEXT_NODE,
+      );
+      expect(hasElementChild && hasTextChild).toBe(false);
+    }
+    expect(container.textContent).toBe("Paris Charles de GaulleParis, France");
+  });
+
   describe("handling special characters in search input", () => {
     const testCases = [
       { label: "Berlin (BER)", input: "Berlin (BER)" },
