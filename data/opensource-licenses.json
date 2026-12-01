@@ -28,8 +28,8 @@
     "licenses": "EUPL-1.2",
     "repository": "https://gitlab.opencode.de/kern-ux/kern-ux-plain",
     "publisher": "Kern-UX",
-    "path": "a2j-rechtsantragstelle/node_modules/.pnpm/@digitalservicebund+kern-ux-tailwind-theme@4.1.0_@kern-ux+native@2.8.2_tailwindcss@4.3.3/node_modules/@kern-ux/native",
-    "licenseFile": "a2j-rechtsantragstelle/node_modules/.pnpm/@digitalservicebund+kern-ux-tailwind-theme@4.1.0_@kern-ux+native@2.8.2_tailwindcss@4.3.3/node_modules/@kern-ux/native/LICENSE.md",
+    "path": "a2j-rechtsantragstelle/node_modules/.pnpm/@digitalservicebund+kern-ux-tailwind-theme@4.1.0_@kern-ux+native@2.9.0_tailwindcss@4.3.5/node_modules/@kern-ux/native",
+    "licenseFile": "a2j-rechtsantragstelle/node_modules/.pnpm/@digitalservicebund+kern-ux-tailwind-theme@4.1.0_@kern-ux+native@2.9.0_tailwindcss@4.3.5/node_modules/@kern-ux/native/LICENSE.md",
     "direct": true
   },
   "@node-saml/node-saml": {
@@ -68,8 +68,8 @@
   "@react-router/node": {
     "licenses": "MIT",
     "repository": "https://github.com/remix-run/react-router",
-    "path": "a2j-rechtsantragstelle/node_modules/.pnpm/@react-router+express@8.3.0_express@5.2.1_react-router@8.3.0_typescript@7.0.2/node_modules/@react-router/node",
-    "licenseFile": "a2j-rechtsantragstelle/node_modules/.pnpm/@react-router+express@8.3.0_express@5.2.1_react-router@8.3.0_typescript@7.0.2/node_modules/@react-router/node/LICENSE.md",
+    "path": "a2j-rechtsantragstelle/node_modules/.pnpm/@react-router+express@8.5.3_express@5.3.0_react-router@8.5.3_typescript@7.0.2/node_modules/@react-router/node",
+    "licenseFile": "a2j-rechtsantragstelle/node_modules/.pnpm/@react-router+express@8.5.3_express@5.3.0_react-router@8.5.3_typescript@7.0.2/node_modules/@react-router/node/LICENSE.md",
     "direct": true
   },
   "@remix-run/form-data-parser": {
@@ -89,19 +89,6 @@
     "licenseFile": "a2j-rechtsantragstelle/node_modules/@rvf/react-router/README.md",
     "direct": true
   },
-  "@sentry/cli-darwin": {
-    "licenses": "FSL-1.1-MIT",
-    "repository": "https://github.com/getsentry/sentry-cli",
-    "path": "a2j-rechtsantragstelle/node_modules/.pnpm/@sentry+cli@2.58.6_supports-color@8.1.1/node_modules/@sentry/cli-darwin",
-    "licenseFile": "a2j-rechtsantragstelle/node_modules/.pnpm/@sentry+cli@2.58.6_supports-color@8.1.1/node_modules/@sentry/cli-darwin/README.md"
-  },
-  "@sentry/cli": {
-    "licenses": "FSL-1.1-MIT",
-    "repository": "https://github.com/getsentry/sentry-cli",
-    "publisher": "Sentry",
-    "path": "a2j-rechtsantragstelle/node_modules/.pnpm/@sentry+bundler-plugins@10.76.0_supports-color@8.1.1/node_modules/@sentry/cli",
-    "licenseFile": "a2j-rechtsantragstelle/node_modules/.pnpm/@sentry+bundler-plugins@10.76.0_supports-color@8.1.1/node_modules/@sentry/cli/LICENSE"
-  },
   "@sentry/react-router": {
     "licenses": "MIT",
     "repository": "https://github.com/getsentry/sentry-javascript",
@@ -112,7 +99,7 @@
   },
   "@sentry/vite-plugin": {
     "licenses": "MIT",
-    "repository": "https://github.com/getsentry/sentry-javascript-bundler-plugins",
+    "repository": "https://github.com/getsentry/sentry-javascript",
     "publisher": "Sentry",
     "path": "a2j-rechtsantragstelle/node_modules/@sentry/vite-plugin",
     "licenseFile": "a2j-rechtsantragstelle/node_modules/@sentry/vite-plugin/LICENSE",
@@ -125,14 +112,6 @@
     "path": "a2j-rechtsantragstelle/node_modules/axios",
     "licenseFile": "a2j-rechtsantragstelle/node_modules/axios/LICENSE",
     "direct": true
-  },
-  "caniuse-lite": {
-    "licenses": "CC-BY-4.0",
-    "repository": "https://github.com/browserslist/caniuse-lite",
-    "publisher": "Ben Briggs",
-    "email": "beneb.info@gmail.com",
-    "path": "a2j-rechtsantragstelle/node_modules/.pnpm/browserslist@4.29.3/node_modules/caniuse-lite",
-    "licenseFile": "a2j-rechtsantragstelle/node_modules/.pnpm/browserslist@4.29.3/node_modules/caniuse-lite/LICENSE"
   },
   "classnames": {
     "licenses": "MIT",
@@ -163,8 +142,8 @@
     "repository": "https://github.com/cure53/DOMPurify",
     "publisher": "Dr.-Ing. Mario Heiderich, Cure53",
     "email": "mario@cure53.de",
-    "path": "a2j-rechtsantragstelle/node_modules/.pnpm/posthog-js@1.438.3_@types+react@19.3.0_react@19.3.0/node_modules/dompurify",
-    "licenseFile": "a2j-rechtsantragstelle/node_modules/.pnpm/posthog-js@1.438.3_@types+react@19.3.0_react@19.3.0/node_modules/dompurify/LICENSE"
+    "path": "a2j-rechtsantragstelle/node_modules/.pnpm/posthog-js@1.455.4_@types+react@19.3.3_react@19.3.1/node_modules/dompurify",
+    "licenseFile": "a2j-rechtsantragstelle/node_modules/.pnpm/posthog-js@1.455.4_@types+react@19.3.3_react@19.3.1/node_modules/dompurify/LICENSE"
   },
   "dotenv": {
     "licenses": "BSD-2-Clause",
@@ -392,9 +371,9 @@
   },
   "sentry": {
     "licenses": "Apache*",
-    "repository": "https://github.com/getsentry/cli",
-    "path": "a2j-rechtsantragstelle/node_modules/.pnpm/@sentry+bundler-plugins@11.6.0_@babel+core@7.29.7/node_modules/sentry",
-    "licenseFile": "a2j-rechtsantragstelle/node_modules/.pnpm/@sentry+bundler-plugins@11.6.0_@babel+core@7.29.7/node_modules/sentry/LICENSE.md"
+    "repository": "https://github.com/getsentry/toolkit",
+    "path": "a2j-rechtsantragstelle/node_modules/.pnpm/@sentry+bundler-plugins@11.20.0/node_modules/sentry",
+    "licenseFile": "a2j-rechtsantragstelle/node_modules/.pnpm/@sentry+bundler-plugins@11.20.0/node_modules/sentry/LICENSE.md"
   },
   "tiny-invariant": {
     "licenses": "MIT",
