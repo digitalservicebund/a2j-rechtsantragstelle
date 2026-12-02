@@ -32,15 +32,13 @@ const valkey = {
   del: vi.fn().mockResolvedValue(1),
 };
 
-describe("storage", () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-    vi.mocked(getRedisInstance).mockReturnValue(redis as any);
-    vi.mocked(getValkeyInstance).mockReturnValue(
-      Promise.resolve(valkey as any),
-    );
-  });
+beforeEach(() => {
+  vi.clearAllMocks();
+  vi.mocked(getRedisInstance).mockReturnValue(redis as any);
+  vi.mocked(getValkeyInstance).mockReturnValue(Promise.resolve(valkey as any));
+});
 
+describe("storage", () => {
   it("mirrors set with same payload and ttl", async () => {
     await expect(setDataForSession("uuid", { a: 1 }, 60)).resolves.toBe("OK");
 
@@ -83,7 +81,7 @@ describe("storage", () => {
     });
     await expect(setDataForSession("uuid", { a: 1 }, 60)).resolves.toBe("OK");
     await expect(deleteSessionData("uuid")).resolves.toBe(1);
-    expect(logError).toHaveBeenCalledTimes(2);
+    await vi.waitFor(() => expect(logError).toHaveBeenCalledTimes(2));
   });
 
   it("skips valkey when disabled", async () => {

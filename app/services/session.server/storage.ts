@@ -14,11 +14,14 @@ const logMirrorError = (error: unknown) =>
  * writes are copied to Valkey best-effort (never awaited, errors only logged).
  */
 function mirrorToValkey(operation: (client: GlideClient) => Promise<unknown>) {
-  try {
-    void getValkeyInstance()?.then(operation).catch(logMirrorError);
-  } catch (error) {
-    logMirrorError(error);
-  }
+  // Starting from a resolved promise turns synchronous throws (e.g. a malformed
+  // VALKEY_URI) into rejections, so a single .catch covers every failure
+  void Promise.resolve()
+    .then(async () => {
+      const client = await getValkeyInstance();
+      if (client) await operation(client);
+    })
+    .catch(logMirrorError);
 }
 
 export function setDataForSession(
