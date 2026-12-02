@@ -10,12 +10,9 @@ type ValkeyClientProps = {
   url: string;
 };
 
-/** Parses a redis-style uri: redis[s]://[[user]:password@]host[:port][/db] */
+/** Parses a redis-style uri: redis[s]://[[user]:password@]host[:port] */
 export function parseValkeyUri(uri: string) {
-  const { hostname, port, protocol, username, password, pathname } = new URL(
-    uri,
-  );
-  const databaseIndex = pathname.slice(1);
+  const { hostname, port, protocol, username, password } = new URL(uri);
   return {
     host: hostname,
     port: port ? Number(port) : 6379,
@@ -26,7 +23,6 @@ export function parseValkeyUri(uri: string) {
         password: decodeURIComponent(password),
       },
     }),
-    ...(databaseIndex && { databaseId: Number(databaseIndex) }),
   };
 }
 

@@ -57,13 +57,12 @@ describe("valkeyClient", () => {
       });
     });
 
-    it("parses url-encoded credentials and the database index", () => {
-      expect(parseValkeyUri("rediss://user:p%40ss@host:6390/2")).toEqual({
+    it("parses url-encoded credentials", () => {
+      expect(parseValkeyUri("rediss://user:p%40ss@host:6390")).toEqual({
         host: "host",
         port: 6390,
         useTLS: true,
         credentials: { username: "user", password: "p@ss" },
-        databaseId: 2,
       });
     });
 
