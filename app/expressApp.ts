@@ -9,11 +9,8 @@ import { shutdownPosthog } from "./services/analytics/posthogClient.server";
 import { config } from "./services/env/public";
 import { createPinoHttpLogger } from "./services/logging/createPinoHttpLogger";
 import { createRateLimitRequestHandler } from "./services/rateLimit";
-import {
-  getRedisInstance,
-  quitRedis,
-} from "./services/database/redis/redisClient";
-import { quitValkey } from "./services/database/valkey/valkeyClient";
+import { getRedisInstance, quitRedis } from "./services/database/redisClient";
+import { quitValkey } from "./services/database/valkeyClient";
 import { createPrometheusMetricsMiddleware } from "./services/logging/createPrometheusMetrics";
 
 // expressApp() itself is not hot reloaded

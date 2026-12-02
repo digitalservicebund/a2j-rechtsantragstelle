@@ -1,6 +1,6 @@
 import { TimeUnit } from "@valkey/valkey-glide";
-import { getRedisInstance } from "~/services/database/redis/redisClient";
-import { getValkeyClient } from "~/services/database/valkey/valkeyClient";
+import { getRedisInstance } from "~/services/database/redisClient";
+import { getValkeyClient } from "~/services/database/valkeyClient";
 import { logError } from "~/services/logging";
 import { pack } from "../encryption";
 import {
@@ -9,10 +9,10 @@ import {
   setDataForSession,
 } from "../storage";
 
-vi.mock("~/services/database/redis/redisClient", () => ({
+vi.mock("~/services/database/redisClient", () => ({
   getRedisInstance: vi.fn(),
 }));
-vi.mock("~/services/database/valkey/valkeyClient", () => ({
+vi.mock("~/services/database/valkeyClient", () => ({
   getValkeyClient: vi.fn(),
 }));
 vi.mock("~/services/logging", () => ({ logError: vi.fn() }));

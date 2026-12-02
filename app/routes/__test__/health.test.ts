@@ -1,12 +1,12 @@
 import axios from "axios";
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import { logError } from "~/services/logging";
-import { getValkeyStatus } from "~/services/database/valkey/valkeyClient";
+import { getValkeyStatus } from "~/services/database/valkeyClient";
 import { getRedisStatus } from "~/services/session.server/storage";
 import { loader } from "../health";
 
 vi.mock("axios");
-vi.mock("~/services/database/valkey/valkeyClient", () => ({
+vi.mock("~/services/database/valkeyClient", () => ({
   getValkeyStatus: vi.fn(),
 }));
 vi.mock("~/services/session.server/storage", () => {

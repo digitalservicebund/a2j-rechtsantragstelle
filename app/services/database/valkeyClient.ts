@@ -1,8 +1,8 @@
 /* oxlint-disable no-console */
 import { GlideClient, InfoOptions } from "@valkey/valkey-glide";
 import { singleton } from "~/util/singleton.server";
-import { config } from "../../env/env.server";
-import { logError } from "../../logging";
+import { config } from "../env/env.server";
+import { logError } from "../logging";
 
 const SINGLETON_KEY = "valkeyClient";
 

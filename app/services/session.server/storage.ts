@@ -1,7 +1,7 @@
 import { type GlideClient, TimeUnit } from "@valkey/valkey-glide";
 import { deriveCipherKey, pack, unpack } from "./encryption";
-import { getRedisInstance } from "../database/redis/redisClient";
-import { getValkeyClient } from "../database/valkey/valkeyClient";
+import { getRedisInstance } from "../database/redisClient";
+import { getValkeyClient } from "../database/valkeyClient";
 import { logError } from "../logging";
 
 type RedisData = Record<string, unknown>;

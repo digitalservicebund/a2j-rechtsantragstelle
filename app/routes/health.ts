@@ -1,5 +1,5 @@
 import axios from "axios";
-import { getValkeyStatus } from "~/services/database/valkey/valkeyClient";
+import { getValkeyStatus } from "~/services/database/valkeyClient";
 import { config } from "~/services/env/env.server";
 import { logError } from "~/services/logging";
 import { getRedisStatus } from "~/services/session.server/storage";
