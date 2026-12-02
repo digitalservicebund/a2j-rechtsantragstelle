@@ -72,8 +72,11 @@ export const addHauptantraege = (
     !userData.schmerzengeldantrag?.length &&
     !userData.sonstigeAntraege?.length
   ) {
-    addMissingData(doc, documentStruct, "Bezifferter Zahlungsantrag");
-    addMissingData(doc, documentStruct, "Unbezifferter Schmerzensgeldantrag");
+    addMissingData(
+      doc,
+      documentStruct,
+      "Zahlungsantrag und/oder Schmerzensgeldantrag",
+    );
     return;
   }
 
