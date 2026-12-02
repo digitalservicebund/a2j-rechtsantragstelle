@@ -33,13 +33,13 @@ const mockConfig = (VALKEY_URI: string) =>
     .mocked(config)
     .mockReturnValue({ VALKEY_URI } as ReturnType<typeof config>);
 
-describe("valkeyClient", () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-    delete (globalThis as any).__singletons?.valkeyClient;
-    mockConfig("rediss://localhost:6381");
-  });
+beforeEach(() => {
+  vi.clearAllMocks();
+  delete (globalThis as any).__singletons?.valkeyClient;
+  mockConfig("rediss://localhost:6381");
+});
 
+describe("valkeyClient", () => {
   describe("parseValkeyUri", () => {
     it("parses a TLS uri with port", () => {
       expect(parseValkeyUri("rediss://localhost:6381")).toEqual({
