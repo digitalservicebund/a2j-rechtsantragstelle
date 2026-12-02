@@ -1,8 +1,8 @@
 /* oxlint-disable no-console */
 import Redis from "ioredis";
 import { singleton } from "~/util/singleton.server";
-import { config } from "../env/env.server";
-import { logError } from "../logging";
+import { config } from "../../env/env.server";
+import { logError } from "../../logging";
 
 const { REDIS_URI } = config();
 
