@@ -86,12 +86,21 @@ export class Vorabcheck {
   }
 
   async fillAutoSuggestInputPage(field: string, value: string) {
+    const name = field.replace(/^input-/, "");
     await this.page.waitForSelector(`[data-testid=${field}-loaded]`);
     await this.page.locator(`input[id="${field}"]`).fill(value);
+    // Scope to this field's menu (react-select's listbox id is built from instanceId = name),
+    // so a menu of another auto-suggest field on the same page can never be picked
     const menuItem = this.page
+      .locator(`#react-select-${name}-listbox`)
       .getByTestId("auto-suggest-input-menu-item")
       .first();
+    await expect(menuItem).toBeVisible();
     await menuItem.dispatchEvent("click");
+    // Make sure the selection really landed in the form before continuing
+    await expect(
+      this.page.locator(`input[type="hidden"][name="${name}"]`),
+    ).not.toHaveValue("");
   }
 
   async fillMultipleAutoSuggestInputPage(
