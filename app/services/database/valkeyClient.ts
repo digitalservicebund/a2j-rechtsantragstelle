@@ -4,9 +4,11 @@ import { singleton } from "~/util/singleton.server";
 import { config } from "../env/env.server";
 import { logError } from "../logging";
 
-const SINGLETON_KEY = "valkeyClient";
-
 export type ValkeyStatus = "ready" | "unavailable" | "disabled";
+
+type ValkeyClientProps = {
+  url: string;
+};
 
 export function parseValkeyUri(uri: string) {
   const { hostname, port, protocol } = new URL(uri);
@@ -17,49 +19,42 @@ export function parseValkeyUri(uri: string) {
   };
 }
 
-async function createValkeyClient(uri: string) {
-  const { host, port, useTLS } = parseValkeyUri(uri);
-  const client = await GlideClient.createClient({
+export function createValkeyClient({ url }: ValkeyClientProps) {
+  const { host, port, useTLS } = parseValkeyUri(url);
+  // lazyConnect: creating the client never fails because Valkey is unreachable,
+  // glide connects (and reconnects) on the first command instead
+  const valkeyClient = GlideClient.createClient({
     addresses: [{ host, port }],
     useTLS,
+    lazyConnect: true,
     // Same as redis: self-signed certificates are accepted
     advancedConfiguration: { tlsAdvancedConfiguration: { insecure: true } },
   });
-  console.log("Valkey client ready");
-  void logValkeyVersion(client);
-  return client;
+
+  valkeyClient
+    .then(async (client) => {
+      console.log("Valkey client ready");
+      await checkValkeyVersion(client);
+    })
+    .catch((error: unknown) => {
+      logError({ message: "[*] Valkey", error });
+    });
+
+  return valkeyClient;
 }
 
-async function logValkeyVersion(client: GlideClient) {
+async function checkValkeyVersion(client: GlideClient) {
   try {
     const info = await client.info([InfoOptions.Server]);
     const match = /(?:valkey|redis)_version:(\d+\.\d+\.\d+)/.exec(info);
-    console.log("Valkey version:", match ? match[1] : "unknown");
-  } catch (error) {
-    console.error("Error fetching Valkey version:", error);
+    if (match) {
+      console.log("Valkey version:", match[1]);
+    } else {
+      console.log("Could not determine Valkey version");
+    }
+  } catch (err) {
+    console.error("Error fetching Valkey version:", err);
   }
-}
-
-function forgetValkeyClient() {
-  const singletons = (globalThis as any).__singletons;
-  if (singletons) delete singletons[SINGLETON_KEY];
-}
-
-/**
- * Returns the (connecting or connected) Valkey client, or null when VALKEY_URI is not set.
- * A failed connect is logged and forgotten, so the next call retries.
- */
-export function getValkeyClient(): Promise<GlideClient> | null {
-  const { VALKEY_URI } = config();
-  if (!VALKEY_URI) return null;
-
-  return singleton(SINGLETON_KEY, () =>
-    createValkeyClient(VALKEY_URI).catch((error: unknown) => {
-      logError({ message: "[*] Valkey", error });
-      forgetValkeyClient();
-      throw error;
-    }),
-  );
 }
 
 function withTimeout<T>(promise: Promise<T>, timeoutMs: number) {
@@ -71,11 +66,11 @@ function withTimeout<T>(promise: Promise<T>, timeoutMs: number) {
 }
 
 export async function getValkeyStatus(timeoutMs = 500): Promise<ValkeyStatus> {
-  const client = getValkeyClient();
-  if (!client) return "disabled";
+  const valkeyClient = getValkeyInstance();
+  if (!valkeyClient) return "disabled";
   try {
     await withTimeout(
-      client.then((c) => c.ping()),
+      valkeyClient.then((client) => client.ping()),
       timeoutMs,
     );
     return "ready";
@@ -85,17 +80,23 @@ export async function getValkeyStatus(timeoutMs = 500): Promise<ValkeyStatus> {
 }
 
 export async function quitValkey(
-  timeoutMs: number,
+  valkeyClient: Promise<GlideClient> | null,
+  timeout: number,
 ): Promise<"closed" | "timeout" | "disabled"> {
-  // Only close an existing client, never open a new connection on shutdown
-  const client: Promise<GlideClient> | undefined = (globalThis as any)
-    .__singletons?.[SINGLETON_KEY];
-  if (!client) return "disabled";
+  if (!valkeyClient) return "disabled";
   try {
-    (await withTimeout(client, timeoutMs)).close();
-    forgetValkeyClient();
+    (await withTimeout(valkeyClient, timeout)).close();
     return "closed";
   } catch {
     return "timeout";
   }
+}
+
+/** Returns null when VALKEY_URI is not set: Valkey is then disabled. */
+export function getValkeyInstance() {
+  const { VALKEY_URI } = config();
+  if (!VALKEY_URI) return null;
+  return singleton("valkeyClient", () =>
+    createValkeyClient({ url: VALKEY_URI }),
+  );
 }

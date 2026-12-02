@@ -1,7 +1,7 @@
 import { type GlideClient, TimeUnit } from "@valkey/valkey-glide";
 import { deriveCipherKey, pack, unpack } from "./encryption";
 import { getRedisInstance } from "../database/redisClient";
-import { getValkeyClient } from "../database/valkeyClient";
+import { getValkeyInstance } from "../database/valkeyClient";
 import { logError } from "../logging";
 
 type RedisData = Record<string, unknown>;
@@ -15,7 +15,7 @@ const logMirrorError = (error: unknown) =>
  */
 function mirrorToValkey(operation: (client: GlideClient) => Promise<unknown>) {
   try {
-    void getValkeyClient()?.then(operation).catch(logMirrorError);
+    void getValkeyInstance()?.then(operation).catch(logMirrorError);
   } catch (error) {
     logMirrorError(error);
   }

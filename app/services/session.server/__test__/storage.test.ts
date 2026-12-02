@@ -1,6 +1,6 @@
 import { TimeUnit } from "@valkey/valkey-glide";
 import { getRedisInstance } from "~/services/database/redisClient";
-import { getValkeyClient } from "~/services/database/valkeyClient";
+import { getValkeyInstance } from "~/services/database/valkeyClient";
 import { logError } from "~/services/logging";
 import { pack } from "../encryption";
 import {
@@ -13,7 +13,7 @@ vi.mock("~/services/database/redisClient", () => ({
   getRedisInstance: vi.fn(),
 }));
 vi.mock("~/services/database/valkeyClient", () => ({
-  getValkeyClient: vi.fn(),
+  getValkeyInstance: vi.fn(),
 }));
 vi.mock("~/services/logging", () => ({ logError: vi.fn() }));
 vi.mock("../encryption", () => ({
@@ -36,7 +36,9 @@ describe("storage", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.mocked(getRedisInstance).mockReturnValue(redis as any);
-    vi.mocked(getValkeyClient).mockReturnValue(Promise.resolve(valkey as any));
+    vi.mocked(getValkeyInstance).mockReturnValue(
+      Promise.resolve(valkey as any),
+    );
   });
 
   it("mirrors set with same payload and ttl", async () => {
@@ -59,7 +61,7 @@ describe("storage", () => {
   });
 
   it("does not wait for valkey", async () => {
-    vi.mocked(getValkeyClient).mockReturnValue(new Promise(() => {}));
+    vi.mocked(getValkeyInstance).mockReturnValue(new Promise(() => {}));
     await expect(setDataForSession("uuid", { a: 1 }, 60)).resolves.toBe("OK");
     await expect(deleteSessionData("uuid")).resolves.toBe(1);
   });
@@ -76,7 +78,7 @@ describe("storage", () => {
   });
 
   it("swallows synchronous valkey errors", async () => {
-    vi.mocked(getValkeyClient).mockImplementation(() => {
+    vi.mocked(getValkeyInstance).mockImplementation(() => {
       throw new Error("boom");
     });
     await expect(setDataForSession("uuid", { a: 1 }, 60)).resolves.toBe("OK");
@@ -85,7 +87,7 @@ describe("storage", () => {
   });
 
   it("skips valkey when disabled", async () => {
-    vi.mocked(getValkeyClient).mockReturnValue(null);
+    vi.mocked(getValkeyInstance).mockReturnValue(null);
     await setDataForSession("uuid", { a: 1 }, 60);
     await deleteSessionData("uuid");
     expect(valkey.set).not.toHaveBeenCalled();
@@ -96,6 +98,6 @@ describe("storage", () => {
   it("getDataForSession reads redis only", async () => {
     await expect(getDataForSession("uuid")).resolves.toEqual({ a: 1 });
     expect(redis.getBuffer).toHaveBeenCalledWith("uuid");
-    expect(getValkeyClient).not.toHaveBeenCalled();
+    expect(getValkeyInstance).not.toHaveBeenCalled();
   });
 });

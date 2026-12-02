@@ -3,7 +3,7 @@ import { GlideClient } from "@valkey/valkey-glide";
 import { config } from "~/services/env/env.server";
 import { logError } from "~/services/logging";
 import {
-  getValkeyClient,
+  getValkeyInstance,
   getValkeyStatus,
   parseValkeyUri,
   quitValkey,
@@ -58,22 +58,23 @@ describe("valkeyClient", () => {
     });
   });
 
-  describe("getValkeyClient", () => {
+  describe("getValkeyInstance", () => {
     it("returns null when VALKEY_URI is empty", () => {
       mockConfig("");
-      expect(getValkeyClient()).toBeNull();
+      expect(getValkeyInstance()).toBeNull();
       expect(createClient).not.toHaveBeenCalled();
     });
 
-    it("creates the client with TLS and insecure cert verification", async () => {
+    it("creates a lazy client with TLS and insecure cert verification", async () => {
       const fakeClient = makeFakeClient();
       createClient.mockResolvedValue(fakeClient as unknown as GlideClient);
 
-      await expect(getValkeyClient()).resolves.toBe(fakeClient);
+      await expect(getValkeyInstance()).resolves.toBe(fakeClient);
       expect(createClient).toHaveBeenCalledWith(
         expect.objectContaining({
           addresses: [{ host: "localhost", port: 6381 }],
           useTLS: true,
+          lazyConnect: true,
           advancedConfiguration: {
             tlsAdvancedConfiguration: { insecure: true },
           },
@@ -85,21 +86,19 @@ describe("valkeyClient", () => {
       createClient.mockResolvedValue(
         makeFakeClient() as unknown as GlideClient,
       );
-      await getValkeyClient();
-      await getValkeyClient();
+      await getValkeyInstance();
+      await getValkeyInstance();
       expect(createClient).toHaveBeenCalledTimes(1);
     });
 
-    it("retries after a failed connect", async () => {
-      const fakeClient = makeFakeClient();
-      createClient
-        .mockRejectedValueOnce(new Error("connection refused"))
-        .mockResolvedValueOnce(fakeClient as unknown as GlideClient);
+    it("logs a failed client creation", async () => {
+      createClient.mockRejectedValue(new Error("invalid config"));
 
-      await expect(getValkeyClient()).rejects.toThrow("connection refused");
-      await expect(getValkeyClient()).resolves.toBe(fakeClient);
-      expect(createClient).toHaveBeenCalledTimes(2);
-      expect(logError).toHaveBeenCalledTimes(1);
+      await expect(getValkeyInstance()).rejects.toThrow("invalid config");
+      expect(logError).toHaveBeenCalledWith({
+        message: "[*] Valkey",
+        error: expect.any(Error),
+      });
     });
   });
 
@@ -138,27 +137,22 @@ describe("valkeyClient", () => {
 
   describe("quitValkey", () => {
     it("returns disabled when there is no client", async () => {
-      mockConfig("");
-      expect(await quitValkey(100)).toBe("disabled");
-    });
-
-    it("does not open a connection when none exists yet", async () => {
-      expect(await quitValkey(100)).toBe("disabled");
-      expect(createClient).not.toHaveBeenCalled();
+      expect(await quitValkey(null, 100)).toBe("disabled");
     });
 
     it("closes the client", async () => {
       const fakeClient = makeFakeClient();
-      createClient.mockResolvedValue(fakeClient as unknown as GlideClient);
-      await getValkeyClient();
-      expect(await quitValkey(100)).toBe("closed");
+      expect(
+        await quitValkey(
+          Promise.resolve(fakeClient as unknown as GlideClient),
+          100,
+        ),
+      ).toBe("closed");
       expect(fakeClient.close).toHaveBeenCalledTimes(1);
     });
 
-    it("returns timeout when the client never connects", async () => {
-      createClient.mockReturnValue(new Promise(() => {}));
-      void getValkeyClient();
-      expect(await quitValkey(10)).toBe("timeout");
+    it("returns timeout when the client is never created", async () => {
+      expect(await quitValkey(new Promise(() => {}), 10)).toBe("timeout");
     });
   });
 });
