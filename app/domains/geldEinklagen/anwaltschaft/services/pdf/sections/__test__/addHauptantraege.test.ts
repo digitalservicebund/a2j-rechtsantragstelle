@@ -72,10 +72,7 @@ describe("addHauptantraege", () => {
 
     expect(getPrintedText(doc)).toContain("Klageantrag");
     expect(getPrintedText(doc)).toContain(
-      "Fehlende Angaben: Bezifferter Zahlungsantrag",
-    );
-    expect(getPrintedText(doc)).toContain(
-      "Fehlende Angaben: Unbezifferter Schmerzensgeldantrag",
+      "Fehlende Angaben: Zahlungsantrag und/oder Schmerzensgeldantrag",
     );
   });
 
