@@ -56,6 +56,25 @@ describe("valkeyClient", () => {
         useTLS: false,
       });
     });
+
+    it("parses url-encoded credentials and the database index", () => {
+      expect(parseValkeyUri("rediss://user:p%40ss@host:6390/2")).toEqual({
+        host: "host",
+        port: 6390,
+        useTLS: true,
+        credentials: { username: "user", password: "p@ss" },
+        databaseId: 2,
+      });
+    });
+
+    it("parses a password without username", () => {
+      expect(parseValkeyUri("rediss://:secret@host")).toEqual({
+        host: "host",
+        port: 6379,
+        useTLS: true,
+        credentials: { password: "secret" },
+      });
+    });
   });
 
   describe("getValkeyInstance", () => {
@@ -63,6 +82,32 @@ describe("valkeyClient", () => {
       mockConfig("");
       expect(getValkeyInstance()).toBeNull();
       expect(createClient).not.toHaveBeenCalled();
+    });
+
+    it("passes credentials from VALKEY_URI to the client", async () => {
+      mockConfig("rediss://user:secret@localhost:6381");
+      createClient.mockResolvedValue(
+        makeFakeClient() as unknown as GlideClient,
+      );
+
+      await getValkeyInstance();
+      expect(createClient).toHaveBeenCalledWith(
+        expect.objectContaining({
+          credentials: { username: "user", password: "secret" },
+        }),
+      );
+    });
+
+    it("does not throw on a malformed VALKEY_URI", async () => {
+      mockConfig("not a uri");
+
+      const instance = getValkeyInstance();
+      await expect(instance).rejects.toThrow("Invalid URL");
+      expect(createClient).not.toHaveBeenCalled();
+      expect(logError).toHaveBeenCalledWith({
+        message: "[*] Valkey",
+        error: expect.any(TypeError),
+      });
     });
 
     it("creates a lazy client with TLS and insecure cert verification", async () => {

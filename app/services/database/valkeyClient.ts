@@ -10,26 +10,43 @@ type ValkeyClientProps = {
   url: string;
 };
 
+/** Parses a redis-style uri: redis[s]://[[user]:password@]host[:port][/db] */
 export function parseValkeyUri(uri: string) {
-  const { hostname, port, protocol } = new URL(uri);
+  const { hostname, port, protocol, username, password, pathname } = new URL(
+    uri,
+  );
+  const databaseIndex = pathname.slice(1);
   return {
     host: hostname,
     port: port ? Number(port) : 6379,
     useTLS: protocol === "rediss:",
+    ...(password && {
+      credentials: {
+        ...(username && { username: decodeURIComponent(username) }),
+        password: decodeURIComponent(password),
+      },
+    }),
+    ...(databaseIndex && { databaseId: Number(databaseIndex) }),
   };
 }
 
 export function createValkeyClient({ url }: ValkeyClientProps) {
-  const { host, port, useTLS } = parseValkeyUri(url);
   // lazyConnect: creating the client never fails because Valkey is unreachable,
-  // glide connects (and reconnects) on the first command instead
-  const valkeyClient = GlideClient.createClient({
-    addresses: [{ host, port }],
-    useTLS,
-    lazyConnect: true,
-    // Same as redis: self-signed certificates are accepted
-    advancedConfiguration: { tlsAdvancedConfiguration: { insecure: true } },
-  });
+  // glide connects (and reconnects) on the first command instead.
+  // Parsing inside the chain turns a malformed url into a rejection instead of a crash at boot.
+  const valkeyClient = Promise.resolve()
+    .then(() => parseValkeyUri(url))
+    .then(({ host, port, ...connectionOptions }) =>
+      GlideClient.createClient({
+        addresses: [{ host, port }],
+        ...connectionOptions,
+        lazyConnect: true,
+        // Same as redis: self-signed certificates are accepted
+        advancedConfiguration: {
+          tlsAdvancedConfiguration: { insecure: true },
+        },
+      }),
+    );
 
   valkeyClient
     .then(async (client) => {

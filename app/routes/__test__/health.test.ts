@@ -103,34 +103,30 @@ describe("loader (using Axios)", () => {
   });
 });
 
-describe("loader valkey reporting", () => {
+describe("loader valkey logging", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.mocked(getRedisStatus).mockReturnValue("ready");
     mockConfigObject.CMS = "Wordpress";
   });
 
-  it("reports valkey unavailable without failing", async () => {
+  it("logs valkey unavailable without failing", async () => {
     vi.mocked(getValkeyStatus).mockResolvedValue("unavailable");
 
     const response = await loader();
     expect(response.status).toBe(200);
-    expect(await response.text()).toBe(
-      "I'm fine, thanks for asking :) (valkey: unavailable)",
-    );
+    expect(await response.text()).toBe("I'm fine, thanks for asking :)");
     expect(logError).toHaveBeenCalledWith({
       error: "Valkey connection not ready",
     });
   });
 
-  it("reports valkey disabled", async () => {
+  it("does not log when valkey is disabled", async () => {
     vi.mocked(getValkeyStatus).mockResolvedValue("disabled");
 
     const response = await loader();
     expect(response.status).toBe(200);
-    expect(await response.text()).toBe(
-      "I'm fine, thanks for asking :) (valkey: disabled)",
-    );
+    expect(await response.text()).toBe("I'm fine, thanks for asking :)");
     expect(logError).not.toHaveBeenCalled();
   });
 });
