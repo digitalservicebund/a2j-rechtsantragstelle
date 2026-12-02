@@ -12,6 +12,7 @@ export const loader = async (): Promise<Response> => {
     }
 
     // Valkey is only a bridge for now: report its state, never fail the health check
+    // TODO: After migration, add the response error here
     const valkeyStatus = await getValkeyStatus();
     if (valkeyStatus === "unavailable") {
       logError({ error: "Valkey connection not ready" });
@@ -24,9 +25,7 @@ export const loader = async (): Promise<Response> => {
       });
     }
 
-    return new Response(
-      `I'm fine, thanks for asking :) (valkey: ${valkeyStatus})`,
-    );
+    return new Response("I'm fine, thanks for asking :)");
   } catch (error: unknown) {
     logError({ message: "healthcheck ❌", error });
     return new Response("ERROR", { status: 503 });

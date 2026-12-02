@@ -88,7 +88,7 @@ describe("loader (using Axios)", () => {
     const response = await loader();
     expect(response.status).toBe(200);
     const text = await response.text();
-    expect(text).toBe("I'm fine, thanks for asking :) (valkey: ready)");
+    expect(text).toBe("I'm fine, thanks for asking :)");
   });
 
   it("skips Strapi check if CMS is something else", async () => {
@@ -99,7 +99,7 @@ describe("loader (using Axios)", () => {
     expect(axios.get).not.toHaveBeenCalled();
     expect(response.status).toBe(200);
     const text = await response.text();
-    expect(text).toBe("I'm fine, thanks for asking :) (valkey: ready)");
+    expect(text).toBe("I'm fine, thanks for asking :)");
   });
 });
 
