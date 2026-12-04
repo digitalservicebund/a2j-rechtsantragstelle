@@ -257,8 +257,8 @@ importers:
         specifier: ^6.1.0
         version: 6.1.0(supports-color@8.1.1)
       isbot:
-        specifier: ^5.2.4
-        version: 5.2.4
+        specifier: ^5.2.5
+        version: 5.2.5
       lodash:
         specifier: ^4.18.1
         version: 4.18.1
@@ -3446,8 +3446,8 @@ packages:
     resolution: {integrity: sha512-e6rvdUCiQCAuumZslxRJWR/Doq4VpPR82kqclvcS0efgt430SlGIk05vdCN58+VrzgtIcfNODjozVielycD4Sw==}
     engines: {node: '>=16'}
 
-  isbot@5.2.4:
-    resolution: {integrity: sha512-qFPSy82nnxEUrHdKpIQPVpYwsGJqL/+VGWYVYP5c8XMOyRRPDVb1C5ZMwmKs3nB4Evsw/ux0WqHBkf2UUawC1A==}
+  isbot@5.2.5:
+    resolution: {integrity: sha512-gspMa/NLiRYqjwiqbvtnUdqNTkeERrELY3L8ZmVmpqiX0k28zyu9mrMYNNQACbhUhIVaD4kVlTmoCIb0/9FUFA==}
     engines: {node: '>=18'}
 
   isexe@4.0.0:
@@ -6191,7 +6191,7 @@ snapshots:
       dedent: 1.7.2(babel-plugin-macros@3.1.0)
       es-module-lexer: 2.3.2
       exit-hook: 5.1.0
-      isbot: 5.2.4
+      isbot: 5.2.5
       jsesc: 3.1.0
       lodash: 4.18.1
       p-map: 7.1.1
@@ -7761,7 +7761,7 @@ snapshots:
     dependencies:
       is-inside-container: 1.0.0
 
-  isbot@5.2.4: {}
+  isbot@5.2.5: {}
 
   isexe@4.0.0: {}
 
