@@ -215,8 +215,8 @@ importers:
         specifier: ^11.20.0
         version: 11.20.0(@react-router/node@8.5.3)(react-router@8.5.3)(react@19.3.1)
       '@sentry/vite-plugin':
-        specifier: ^11.20.0
-        version: 11.20.0
+        specifier: ^11.21.0
+        version: 11.21.0
       axios:
         specifier: ^1.21.1
         version: 1.21.1(debug@4.4.3)(supports-color@8.1.1)
@@ -2048,12 +2048,28 @@ packages:
       webpack:
         optional: true
 
+  '@sentry/bundler-plugins@11.21.0':
+    resolution: {integrity: sha512-Jzsm/lV6rCtNv8y8a1b8qOa8+acVdNOh3mVYoLYwv7NmrCcNRVTswzS22AZo0OuWhPQck0ZTRQjXUvoiOaI0bA==}
+    engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
+    peerDependencies:
+      rollup: '>=3.2.0'
+      webpack: '>=5.1.0'
+    peerDependenciesMeta:
+      rollup:
+        optional: true
+      webpack:
+        optional: true
+
   '@sentry/conventions@0.36.0':
     resolution: {integrity: sha512-FedIjtJSiTZa3VARAds2ok7Q9Xt2LjrZJ1SeaxMvGhRgMw4V+eOaECGa/JbJWe30tw6yehE1W7T4HmgK5XJRTQ==}
     engines: {node: '>=14'}
 
   '@sentry/core@11.20.0':
     resolution: {integrity: sha512-ay0RpDFVsFzaRBeX8mGDygWkaNVoQbepz+pYu7t3aBP/E6+wFsQnP56bQjAonlHfPR/5zvgYCKUphLznnFiY+Q==}
+    engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
+
+  '@sentry/core@11.21.0':
+    resolution: {integrity: sha512-uF5NIMt/DASCC8aA/Ml2n3etoypEsQ2SHhwASieM1qkMeenEQgStRm+OCgyHniLgs3U8zeh2HBZGKFkfeXQ5Ow==}
     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
 
   '@sentry/feedback@11.20.0':
@@ -2104,8 +2120,8 @@ packages:
     resolution: {integrity: sha512-dYUlhCv7RbbeaU6XsQIB2Zce8DOqh7O/9+IYgD1cSRERFeQceDo0KTBO8MaGPtRDkoLDf+SgjXhE2JGEVaDzww==}
     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
 
-  '@sentry/vite-plugin@11.20.0':
-    resolution: {integrity: sha512-y85kqz/7pC1nz6idlVbz13WacmKeIANPT+ZZgdTcyIkkisiURccN78G6jVqEuj+TR99zlz1SySbZ8phGzRLC8g==}
+  '@sentry/vite-plugin@11.21.0':
+    resolution: {integrity: sha512-oqIVuZ7BmNKNJCUBxInP4ePr0gZk2dPGB2uWZbFEK/N5KoX+apHd4V84CWUJWA2i9ZlntiE5PKepjG/rBDzbpQ==}
     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
 
   '@sigstore/bundle@4.0.0':
@@ -6357,9 +6373,22 @@ snapshots:
       oxc-parser: 0.152.0
       sentry: 0.50.0
 
+  '@sentry/bundler-plugins@11.21.0':
+    dependencies:
+      '@sentry/core': 11.21.0
+      dotenv: 17.4.2
+      glob: 14.0.4
+      magic-string: 1.4.3
+      oxc-parser: 0.152.0
+      sentry: 0.50.0
+
   '@sentry/conventions@0.36.0': {}
 
   '@sentry/core@11.20.0':
+    dependencies:
+      '@sentry/conventions': 0.36.0
+
+  '@sentry/core@11.21.0':
     dependencies:
       '@sentry/conventions': 0.36.0
 
@@ -6435,9 +6464,9 @@ snapshots:
       '@sentry/conventions': 0.36.0
       '@sentry/core': 11.20.0
 
-  '@sentry/vite-plugin@11.20.0':
+  '@sentry/vite-plugin@11.21.0':
     dependencies:
-      '@sentry/bundler-plugins': 11.20.0
+      '@sentry/bundler-plugins': 11.21.0
     transitivePeerDependencies:
       - rollup
       - webpack
