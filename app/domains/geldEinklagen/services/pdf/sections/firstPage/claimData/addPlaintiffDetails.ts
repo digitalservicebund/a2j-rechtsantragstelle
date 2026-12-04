@@ -8,7 +8,7 @@ import {
 export const PLAINTIFF_TEXT = "- Klagende Partei -";
 export const SEPARATOR = " | ";
 
-export const formatAddress = (
+const formatAddress = (
   strasse?: string,
   hausnummer?: string,
   plz?: string,

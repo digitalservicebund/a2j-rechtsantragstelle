@@ -21,7 +21,7 @@ import { addMissingData } from "./addMissingData";
 const getPdfText = (node: ReactNode) =>
   decode(
     renderToStaticMarkup(node)
-      .replace(/<\/div>|<br\s*\/?>/g, " ")
+      .replace(/<\/div>|<br\/?>/g, " ")
       .replace(/<[^>]*>/g, ""),
   )
     .replace(/\s+/g, " ")

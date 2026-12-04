@@ -22,10 +22,9 @@ const LINE_HEIGHT = 12;
 const getPartyHeight = (party: KlagePartei) => {
   const additionalRepresentatives =
     party["gesetzliche-vertretung"]?.length ?? 0;
+  const representativeHeaderLines = additionalRepresentatives > 0 ? 1 : 0;
   const baseLines =
-    party.type === "natuerliche-person"
-      ? 3 + (additionalRepresentatives > 0 ? 1 : 0)
-      : 5;
+    party.type === "natuerliche-person" ? 3 + representativeHeaderLines : 5;
   return (baseLines + additionalRepresentatives * 2) * LINE_HEIGHT;
 };
 
