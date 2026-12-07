@@ -25,6 +25,16 @@ const RVFWrapper = ({ children }: { children: ReactNode }) => {
   return <RouterProvider router={router} />;
 };
 
+const textareaElement = (maxLength?: number) =>
+  StrapiFormComponentSchema.parse({
+    __component: "form-elements.textarea",
+    id: 1,
+    name: "field",
+    label: "Description",
+    maxLength,
+    errors: [],
+  });
+
 describe("renderZodString", () => {
   it("renders a text input with the field name as its fallback label", () => {
     render(renderZodString("field", false), { wrapper: RVFWrapper });
@@ -97,6 +107,47 @@ describe("renderZodString", () => {
     expect(textarea.tagName).toBe("TEXTAREA");
     expect(textarea).toHaveAttribute("name", "field");
     expect(textarea).toHaveAttribute("maxlength", "100");
+  });
+
+  describe("textarea maxLength from the schema", () => {
+    it("uses the schema max when no maxLength is configured in the CMS", () => {
+      render(
+        renderZodString(
+          "field",
+          false,
+          textareaElement(),
+          false,
+          z.string().max(500),
+        ),
+        { wrapper: RVFWrapper },
+      );
+
+      expect(screen.getByRole("textbox")).toHaveAttribute("maxlength", "500");
+    });
+
+    it("uses the stricter limit when both CMS and schema define one", () => {
+      render(
+        renderZodString(
+          "field",
+          false,
+          textareaElement(1000),
+          false,
+          z.string().max(500),
+        ),
+        { wrapper: RVFWrapper },
+      );
+
+      expect(screen.getByRole("textbox")).toHaveAttribute("maxlength", "500");
+    });
+
+    it("falls back to the default limit when neither defines one", () => {
+      render(
+        renderZodString("field", false, textareaElement(), false, z.string()),
+        { wrapper: RVFWrapper },
+      );
+
+      expect(screen.getByRole("textbox")).toHaveAttribute("maxlength", "5000");
+    });
   });
 
   it("overwrites the fallback field-name label with the matching component label", () => {

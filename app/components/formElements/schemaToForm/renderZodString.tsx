@@ -9,11 +9,26 @@ export const isZodString = (
   fieldSchema: z.ZodType,
 ): fieldSchema is z.ZodString => fieldSchema.def.type === "string";
 
+const getMaxLength = (
+  matchingElement?: StrapiFormComponent,
+  fieldSchema?: z.ZodString,
+) => {
+  const limits = [
+    matchingElement && "maxLength" in matchingElement
+      ? matchingElement.maxLength
+      : undefined,
+    fieldSchema?.maxLength,
+  ].filter((limit): limit is number => typeof limit === "number");
+
+  return limits.length > 0 ? Math.min(...limits) : undefined;
+};
+
 export const renderZodString = (
   fieldName: string,
   isFieldReadOnly: boolean,
   matchingElement?: StrapiFormComponent,
   isControlled: boolean = false,
+  fieldSchema?: z.ZodString,
 ) => {
   const sharedProps = {
     name: fieldName,
@@ -38,8 +53,8 @@ export const renderZodString = (
           "details",
           "description",
           "helperText",
-          "maxLength",
         ])}
+        maxLength={getMaxLength(matchingElement, fieldSchema)}
       />
     );
 
