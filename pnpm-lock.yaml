@@ -186,10 +186,10 @@ importers:
         version: 0.12.1
       '@digitalservicebund/kern-ux-tailwind-theme':
         specifier: ^4.1.0
-        version: 4.1.0(@kern-ux/native@2.9.0)(tailwindcss@4.3.5)
+        version: 4.1.0(@kern-ux/native@2.10.0)(tailwindcss@4.3.5)
       '@kern-ux/native':
-        specifier: ^2.9.0
-        version: 2.9.0
+        specifier: ^2.10.0
+        version: 2.10.0
       '@node-saml/node-saml':
         specifier: ^5.2.0
         version: 5.2.0
@@ -959,8 +959,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@kern-ux/native@2.9.0':
-    resolution: {integrity: sha512-IFIwY/bp9oxAELzYy+duQXWKSPg4TPXWDZlga4JHzVySPKrGU6mboVnpyxVvTikq3BM+SPEenSMStWFzdt1jwg==}
+  '@kern-ux/native@2.10.0':
+    resolution: {integrity: sha512-tFqOMdL6U/8slu6o5pNugZYm9Mt/QTzaZs9zr5x0oH177qtU5hljHEkEB+O6FmFojFYOBNLJxMunGSLBP9E8Dw==}
 
   '@mdx-js/react@3.1.1':
     resolution: {integrity: sha512-f++rKLQgUVYDAtECQ6fn/is15GkEH9+nZPM3MS0RcxVqoTfawHvDlSCH7JbMhAM6uJ32v3eXLvLmLvjGu7PTQw==}
@@ -4879,9 +4879,9 @@ snapshots:
       '@standard-schema/spec': 1.1.0
       ky: 2.2.0
 
-  '@digitalservicebund/kern-ux-tailwind-theme@4.1.0(@kern-ux/native@2.9.0)(tailwindcss@4.3.5)':
+  '@digitalservicebund/kern-ux-tailwind-theme@4.1.0(@kern-ux/native@2.10.0)(tailwindcss@4.3.5)':
     dependencies:
-      '@kern-ux/native': 2.9.0
+      '@kern-ux/native': 2.10.0
       tailwindcss: 4.3.5
 
   '@emnapi/core@1.11.0':
@@ -5126,7 +5126,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@kern-ux/native@2.9.0': {}
+  '@kern-ux/native@2.10.0': {}
 
   '@mdx-js/react@3.1.1(@types/react@19.3.3)(react@19.3.1)':
     dependencies:
