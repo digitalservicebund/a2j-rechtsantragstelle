@@ -117,6 +117,7 @@ export const SchemaComponents = ({
             isFieldReadOnly,
             matchingElement,
             hasControlledField,
+            nestedSchema,
           );
       })}
     </div>

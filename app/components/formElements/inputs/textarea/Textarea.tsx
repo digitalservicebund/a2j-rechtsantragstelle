@@ -44,9 +44,22 @@ const Textarea = ({
   const helperId = `${name}-helper`;
 
   const [detailsId, setDetailsId] = useState<string | undefined>();
+  const fieldValue = field.value();
+  const isCharLimitReached =
+    typeof fieldValue === "string" && fieldValue.length >= maxLength;
+
+  const validationError =
+    errorMessages?.find((err) => err.code === field.error())?.text ??
+    field.error();
+
+  const charLimitMessage = isCharLimitReached
+    ? (errorMessages?.find((err) => err.code === "max")?.text ?? null)
+    : null;
+
+  const displayedError = validationError ?? charLimitMessage;
 
   const describedByIds = [
-    field.error() ? errorId : null,
+    displayedError ? errorId : null,
     helperText ? helperId : null,
     detailsId,
   ]
@@ -56,7 +69,7 @@ const Textarea = ({
   return (
     <div
       className={classNames("kern-form-input gap-kern-space-small!", {
-        "kern-form-input--error": field.error(),
+        "kern-form-input--error": displayedError,
       })}
     >
       {(label || helperText) && (
@@ -81,21 +94,18 @@ const Textarea = ({
         className={classNames(
           "kern-form-input__input ph-no-capture",
           {
-            "kern-form-input__input--error": field.error(),
+            "kern-form-input__input--error": displayedError,
             "bg-white!": !backgroundClass,
           },
           backgroundClass,
         )}
         ref={innerRef}
-        aria-invalid={field.error() !== null}
+        aria-invalid={!!displayedError}
         aria-describedby={describedByIds || undefined}
-        aria-errormessage={field.error() ? errorId : undefined}
+        aria-errormessage={displayedError ? errorId : undefined}
         aria-required={!!errorMessages?.find((err) => err.code === "required")}
       />
-      <InputError id={errorId}>
-        {errorMessages?.find((err) => err.code === field.error())?.text ??
-          field.error()}
-      </InputError>
+      <InputError id={errorId}>{displayedError}</InputError>
     </div>
   );
 };
