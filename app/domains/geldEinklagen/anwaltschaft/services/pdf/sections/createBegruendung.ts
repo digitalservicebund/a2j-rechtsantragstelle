@@ -16,8 +16,31 @@ import {
 } from "~/services/pdf/createPdfKitDocument";
 import { addMissingData } from "./addMissingData";
 
+type PersonBeweis = Extract<Beweis, { type: "zeuge" | "parteivernehmung" }>;
+type BeweisPerson = ReturnType<typeof getBeweisPersonen>[number];
+type OrderedAbsatz = ReturnType<typeof getOrderedAbsaetze>[number];
+
+const EVIDENCE_X = PDF_MARGIN_HORIZONTAL + 16;
+const BULLET_X = EVIDENCE_X + 8;
+
+const PERSON_BEWEIS_TITLES: Record<PersonBeweis["type"], string> = {
+  zeuge:
+    "Beweis angeboten durch Vernehmung der folgenden Personen als Zeugen oder Zeuginnen:",
+  parteivernehmung:
+    "Beweis angeboten durch Parteivernehmung der folgenden Personen:",
+};
+
+const isPersonBeweis = (beweis: Beweis): beweis is PersonBeweis =>
+  beweis.type === "zeuge" || beweis.type === "parteivernehmung";
+
+// Grammatical case differs: "Gesetzliche Vertretung von Beklagtem" vs. "Beklagter"
+const getPartyRoleLabel = (relationship: string, isRepresentative: boolean) => {
+  if (relationship === "klagende") return "Kläger";
+  return isRepresentative ? "Beklagtem" : "Beklagter";
+};
+
 const getBeweisPersonen = (
-  beweis: Extract<Beweis, { type: "zeuge" | "parteivernehmung" }>,
+  beweis: PersonBeweis,
   userData: GeldEinklagenAnwaltschaftUserData,
 ): Array<
   | { name: string; address: string }
@@ -58,7 +81,7 @@ const getBeweisPersonen = (
         .filter(({ id }) => beweis.personen[id] === "on")
         .map(({ index, party, relationship, representative }) => ({
           partyLabel: [
-            `${relationship === "klagende" ? "Kläger" : representative ? "Beklagtem" : "Beklagter"} zu ${index + 1})`,
+            `${getPartyRoleLabel(relationship, Boolean(representative))} zu ${index + 1})`,
             !representative && getKlagePartyCheckboxLabel(party),
           ]
             .filter(Boolean)
@@ -77,6 +100,125 @@ const getBeweisPersonen = (
                 .join(", ")
             : undefined,
         }));
+  }
+};
+
+const getAntragHeading = (antrag: OrderedAbsatz["antrag"]) => {
+  if (antrag.antragNumber !== undefined) {
+    const suffix = antrag.nebenantragLabel
+      ? ` – ${antrag.nebenantragLabel}`
+      : "";
+    return `zu Antrag ${antrag.antragNumber})${suffix}`;
+  }
+  if (antrag.kind !== "prozessantrag") return antrag.title;
+  if (antrag.antragId === "bedenkenVideoverhandlung") {
+    return "zu prozessualer Ausführung – Bedenken gegen Videoverhandlung";
+  }
+  if (antrag.antragId === "videoverhandlung") {
+    return "zu Prozessantrag – Videoverhandlung";
+  }
+  return `zu ${antrag.title}`;
+};
+
+const addBullet = (doc: typeof PDFDocument) =>
+  doc
+    .text("• ", BULLET_X, undefined, { continued: true })
+    .font(FONTS_BUNDESSANS_BOLD);
+
+const addBeweisPerson = (doc: typeof PDFDocument, person: BeweisPerson) => {
+  doc.font(FONTS_BUNDESSANS_REGULAR);
+  if ("partyLabel" in person) {
+    if (person.representative === undefined) {
+      addBullet(doc).text(person.partyLabel);
+      return;
+    }
+    doc
+      .text(`• Gesetzliche Vertretung von ${person.partyLabel}`, BULLET_X)
+      .font(FONTS_BUNDESSANS_BOLD)
+      .text(person.representative, EVIDENCE_X + 16);
+    return;
+  }
+  if (!person.name) {
+    doc.text(`• ${person.address}`, BULLET_X);
+    return;
+  }
+  if (!person.address) {
+    addBullet(doc).text(person.name);
+    return;
+  }
+  addBullet(doc)
+    .text(person.name, { continued: true })
+    .font(FONTS_BUNDESSANS_REGULAR)
+    .text(`, ${person.address}`);
+};
+
+/**
+ * All persons of the same Beweis type are listed together under the first Beweis of that type.
+ */
+const addPersonBeweise = (
+  doc: typeof PDFDocument,
+  section: PDFKit.PDFStructureElement,
+  type: PersonBeweis["type"],
+  beweise: OrderedAbsatz["beweise"],
+  userData: GeldEinklagenAnwaltschaftUserData,
+) => {
+  const personen = beweise.flatMap(({ beweis }) =>
+    isPersonBeweis(beweis) && beweis.type === type
+      ? getBeweisPersonen(beweis, userData)
+      : [],
+  );
+  section.add(
+    doc.struct("P", {}, () => {
+      doc
+        .fontSize(10)
+        .font(FONTS_BUNDESSANS_BOLD)
+        .text(PERSON_BEWEIS_TITLES[type], EVIDENCE_X);
+      for (const person of personen) {
+        addBeweisPerson(doc, person);
+      }
+      doc.moveDown(0.5);
+    }),
+  );
+};
+
+const addDocumentBeweis = (
+  doc: typeof PDFDocument,
+  section: PDFKit.PDFStructureElement,
+  beschreibung: string,
+  documentNumber: number | undefined,
+) => {
+  if (documentNumber === undefined) {
+    throw new Error("Missing document number for document evidence");
+  }
+  section.add(
+    doc.struct("P", {}, () => {
+      doc
+        .fontSize(10)
+        .font(FONTS_BUNDESSANS_BOLD)
+        .text(`Beweis K${documentNumber}: `, EVIDENCE_X, undefined, {
+          continued: true,
+        })
+        .font(FONTS_BUNDESSANS_REGULAR)
+        .text(beschreibung);
+      doc.moveDown(0.5);
+    }),
+  );
+};
+
+const addBeweise = (
+  doc: typeof PDFDocument,
+  section: PDFKit.PDFStructureElement,
+  beweise: OrderedAbsatz["beweise"],
+  userData: GeldEinklagenAnwaltschaftUserData,
+) => {
+  const printedPersonTypes = new Set<PersonBeweis["type"]>();
+  for (const { beweis, documentNumber } of beweise) {
+    if (!isPersonBeweis(beweis)) {
+      addDocumentBeweis(doc, section, beweis.beschreibung, documentNumber);
+    } else if (!printedPersonTypes.has(beweis.type)) {
+      printedPersonTypes.add(beweis.type);
+      addPersonBeweise(doc, section, beweis.type, beweise, userData);
+    }
   }
 };
 
@@ -120,26 +262,10 @@ export const createBegruendung = (
     if (antragKey !== previousAntragKey) {
       section.add(
         doc.struct("H3", {}, () => {
-          let title = antrag.title;
-          if (antrag.antragNumber !== undefined) {
-            title = `zu Antrag ${antrag.antragNumber})`;
-            if (antrag.nebenantragLabel) {
-              title += ` – ${antrag.nebenantragLabel}`;
-            }
-          } else if (antrag.kind === "prozessantrag") {
-            if (antrag.antragId === "bedenkenVideoverhandlung") {
-              title =
-                "zu prozessualer Ausführung – Bedenken gegen Videoverhandlung";
-            } else if (antrag.antragId === "videoverhandlung") {
-              title = "zu Prozessantrag – Videoverhandlung";
-            } else {
-              title = `zu ${antrag.title}`;
-            }
-          }
           doc
             .fontSize(10)
             .font(FONTS_BUNDESSANS_BOLD)
-            .text(title, PDF_MARGIN_HORIZONTAL);
+            .text(getAntragHeading(antrag), PDF_MARGIN_HORIZONTAL);
           doc.moveDown(0.5);
         }),
       );
@@ -154,84 +280,7 @@ export const createBegruendung = (
         doc.moveDown(0.5);
       }),
     );
-    const printedPersonTypes = new Set<"zeuge" | "parteivernehmung">();
-    for (const { beweis, documentNumber } of beweise) {
-      const evidenceX = PDF_MARGIN_HORIZONTAL + 16;
-      if (beweis.type === "zeuge" || beweis.type === "parteivernehmung") {
-        if (printedPersonTypes.has(beweis.type)) continue;
-        printedPersonTypes.add(beweis.type);
-        const personen = beweise.flatMap(({ beweis: item }) =>
-          (item.type === "zeuge" || item.type === "parteivernehmung") &&
-          item.type === beweis.type
-            ? getBeweisPersonen(item, userData)
-            : [],
-        );
-        const title =
-          beweis.type === "zeuge"
-            ? "Beweis angeboten durch Vernehmung der folgenden Personen als Zeugen oder Zeuginnen:"
-            : "Beweis angeboten durch Parteivernehmung der folgenden Personen:";
-        section.add(
-          doc.struct("P", {}, () => {
-            doc.fontSize(10).font(FONTS_BUNDESSANS_BOLD).text(title, evidenceX);
-            for (const person of personen) {
-              doc.font(FONTS_BUNDESSANS_REGULAR);
-              if ("partyLabel" in person) {
-                if (person.representative !== undefined) {
-                  doc
-                    .text(
-                      `\u2022 Gesetzliche Vertretung von ${person.partyLabel}`,
-                      evidenceX + 8,
-                    )
-                    .font(FONTS_BUNDESSANS_BOLD)
-                    .text(person.representative, evidenceX + 16);
-                } else {
-                  doc
-                    .text("\u2022 ", evidenceX + 8, undefined, {
-                      continued: true,
-                    })
-                    .font(FONTS_BUNDESSANS_BOLD)
-                    .text(person.partyLabel);
-                }
-              } else if (!person.name) {
-                doc.text(`\u2022 ${person.address}`, evidenceX + 8);
-              } else {
-                doc
-                  .text("\u2022 ", evidenceX + 8, undefined, {
-                    continued: true,
-                  })
-                  .font(FONTS_BUNDESSANS_BOLD);
-                if (person.address) {
-                  doc
-                    .text(person.name, { continued: true })
-                    .font(FONTS_BUNDESSANS_REGULAR)
-                    .text(`, ${person.address}`);
-                } else {
-                  doc.text(person.name);
-                }
-              }
-            }
-            doc.moveDown(0.5);
-          }),
-        );
-      } else {
-        if (documentNumber === undefined) {
-          throw new Error("Missing document number for document evidence");
-        }
-        section.add(
-          doc.struct("P", {}, () => {
-            doc
-              .fontSize(10)
-              .font(FONTS_BUNDESSANS_BOLD)
-              .text(`Beweis K${documentNumber}: `, evidenceX, undefined, {
-                continued: true,
-              })
-              .font(FONTS_BUNDESSANS_REGULAR)
-              .text(beweis.beschreibung);
-            doc.moveDown(0.5);
-          }),
-        );
-      }
-    }
+    addBeweise(doc, section, beweise, userData);
     doc.moveDown(0.5);
   }
   doc.moveDown(2);
