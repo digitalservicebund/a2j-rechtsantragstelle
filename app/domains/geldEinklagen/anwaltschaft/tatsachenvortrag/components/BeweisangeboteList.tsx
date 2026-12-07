@@ -200,7 +200,7 @@ export const BeweisangeboteList = ({
           </div>
         ),
         editButton: {
-          ariaLabel: `${translations.geldEinklagenAnwaltschaft.beweis.de} ${translations.arraySummary.arrayEditButtonLabel.de}`, // TODO: fix label
+          ariaLabel: `${translations.geldEinklagenAnwaltschaft.beweis.de} ${translations.arraySummary.arrayEditButtonLabel.de}`,
           href: `${beweiseBaseUrl}/${sourceIndex}/${beweis.type}-daten`,
           onClick: () =>
             saveAbsaetzeFocusInSession(

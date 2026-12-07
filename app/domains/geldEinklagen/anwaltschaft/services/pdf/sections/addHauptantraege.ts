@@ -21,7 +21,7 @@ import { addMissingData } from "./addMissingData";
 const getPdfText = (node: ReactNode) =>
   decode(
     renderToStaticMarkup(node)
-      .replace(/<\/div>|<br\s*\/?>/g, " ")
+      .replace(/<\/div>|<br\/?>/g, " ")
       .replace(/<[^>]*>/g, ""),
   )
     .replace(/\s+/g, " ")
@@ -72,8 +72,11 @@ export const addHauptantraege = (
     !userData.schmerzengeldantrag?.length &&
     !userData.sonstigeAntraege?.length
   ) {
-    addMissingData(doc, documentStruct, "Bezifferter Zahlungsantrag");
-    addMissingData(doc, documentStruct, "Unbezifferter Schmerzensgeldantrag");
+    addMissingData(
+      doc,
+      documentStruct,
+      "Zahlungsantrag und/oder Schmerzensgeldantrag",
+    );
     return;
   }
 

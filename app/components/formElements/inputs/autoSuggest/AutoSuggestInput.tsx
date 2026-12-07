@@ -278,8 +278,14 @@ const AutoSuggestInput = ({
           onChange={(newValue, { action }) => {
             // remix remove the focus on the input when clicks with the keyboard to clear the value, so we need to force the focus again
             setOptionWasSelected(action === "select-option");
-            if (action === "clear" || action === "select-option") {
+
+            // Only on "clear": after "select-option" react-select keeps the focus itself, and the delayed refocus
+            // would steal the focus back if the user already moved on to another field (closing that field's menu).
+            if (action === "clear") {
               focusOnInput(inputId);
+            }
+
+            if (action === "clear" || action === "select-option") {
               // TODO: check later why the field.validate() is validating all the fields in the form
               if (hasError) {
                 field.validate();

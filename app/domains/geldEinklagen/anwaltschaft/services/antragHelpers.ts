@@ -147,6 +147,28 @@ export const deleteAntrag = (
   return new Response("success", { status: 200 });
 };
 
+export const formatBetragSuffix = (betrag?: string) =>
+  betrag ? `, ${betrag} ${translations.currency.euro.de}` : "";
+
+/**
+ * Builds a label like "Zahlungsantrag 1 (Schlagwort), 100 €".
+ * Schlagwort and Betrag are only appended when present.
+ */
+export const getAntragItemLabel = ({
+  title,
+  antragNumber,
+  schlagwort,
+  betrag,
+}: {
+  title: string;
+  antragNumber: number;
+  schlagwort?: string;
+  betrag?: string;
+}) => {
+  const schlagwortSuffix = schlagwort ? ` (${schlagwort})` : "";
+  return `${title} ${antragNumber}${schlagwortSuffix}${formatBetragSuffix(betrag)}`;
+};
+
 /**
  * Builds the DeletionDialog props for an Antrag. The warning is only shown when
  * deleting the Antrag would also delete connected Vorträge.

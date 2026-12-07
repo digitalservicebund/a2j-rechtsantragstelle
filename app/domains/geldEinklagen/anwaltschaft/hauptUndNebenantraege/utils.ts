@@ -37,25 +37,14 @@ export const getInterestText = ({
   const description = methods[method];
   if (!description) return "";
 
-  const rateText = `${rate} ${
-    sinceRechtshaengigkeit ? description.replace("p. a.", "p.a.") : description
-  }`;
+  const rateDescription = sinceRechtshaengigkeit
+    ? description.replace("p. a.", "p.a.")
+    : description;
   const startDate = formatSplitDate(start);
   const endDate = formatSplitDate(end);
 
-  let period = "";
+  const sinceText = startDate ? `dem ${startDate}` : "Rechtshängigkeit";
+  const untilText = endDate ? ` bis zum ${endDate}` : "";
 
-  if (sinceRechtshaengigkeit) {
-    period = ` seit ${startDate ? `dem ${startDate}` : "Rechtshängigkeit"}${
-      endDate ? ` bis zum ${endDate}` : ""
-    }`;
-  } else if (startDate && endDate) {
-    period = ` seit dem ${startDate} bis zum ${endDate}`;
-  } else if (startDate) {
-    period = ` seit dem ${startDate}`;
-  } else {
-    period = ` seit Rechtshängigkeit ${endDate ? ` bis zum ${endDate}` : ""}`;
-  }
-
-  return ` nebst Zinsen in Höhe von ${rateText}${period}`;
+  return ` nebst Zinsen in Höhe von ${rate} ${rateDescription} seit ${sinceText}${untilText}`;
 };

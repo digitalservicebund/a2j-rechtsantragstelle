@@ -164,7 +164,7 @@ jobs:
       - id: prod_image_tag
         run: echo "prod_image_tag=$(./docker.sh --prodImageTag)" >> $GITHUB_OUTPUT
       - name: Create SBOM
-        uses: digitalservicebund/create-sbom@230fa356de826ac2a55dcc3ecc296abdd0ebff7a # main branch, HEAD as of 2026-04-07
+        uses: digitalservicebund/create-sbom@fce902a46a923c71d9dd138e6030f5427a038a0f # main branch, HEAD as of 2026-04-07
         with:
           image_name: ${{ github.repository }}-app
     outputs:

@@ -2,7 +2,10 @@ import { ArrayItemCard } from "~/components/content/arrayItemList/ArrayItemCard"
 import { DeleteButton } from "~/components/common/DeleteButton";
 import { translations } from "~/services/translations/translations";
 import { applyStringReplacement } from "~/util/applyStringReplacement";
-import { getAntragDeletionDialogProps } from "~/domains/geldEinklagen/anwaltschaft/services/antragHelpers";
+import {
+  getAntragDeletionDialogProps,
+  getAntragItemLabel,
+} from "~/domains/geldEinklagen/anwaltschaft/services/antragHelpers";
 import { DeletionDialog } from "~/domains/geldEinklagen/anwaltschaft/shared/components/DeletionDialog";
 import type { GeldEinklagenAnwaltschaftUserData } from "../../userData";
 import { getUnbezifferterSchmerzensgeldantragText } from "../hauptUndNebenantraegeContent";
@@ -31,6 +34,14 @@ export const UnbezifferteSchmerzensgeldantrag = ({
   onEdit,
 }: UnbezifferteSchmerzensgeldantragProps) => {
   const replacements = { antragNumber: antragNumber.toString() };
+  const itemLabel = getAntragItemLabel({
+    title: translations.geldEinklagenAnwaltschaft.schmerzensgeldantrag.de,
+    antragNumber,
+    schlagwort: item.internesSchlagwortForderung,
+    betrag: item.mindestBetrag,
+  });
+  const nebenantraegeText =
+    (item.nebenantraege?.length ?? 0) > 0 ? " und Nebenanträge" : "";
   return (
     <ArrayItemCard
       id={`schmerzengeldantrag-${itemIndex}`}
@@ -52,14 +63,14 @@ export const UnbezifferteSchmerzensgeldantrag = ({
       }}
       deleteButton={
         <DeleteButton
-          label={`Schmerzensgeldantrag ${antragNumber}${(item.nebenantraege?.length ?? 0) > 0 ? " und Nebenanträge" : ""} löschen`}
+          label={`Schmerzensgeldantrag ${antragNumber}${nebenantraegeText} löschen`}
           title={`Schmerzensgeldantrag ${antragNumber} löschen?`}
           description={
             <DeletionDialog
               {...getAntragDeletionDialogProps({
                 antrag: item,
                 userData,
-                itemLabel: `${translations.geldEinklagenAnwaltschaft.schmerzensgeldantrag.de} ${antragNumber}${item.internesSchlagwortForderung ? ` (${item.internesSchlagwortForderung})` : ""}${item.mindestBetrag ? `, ${item.mindestBetrag} ${translations.currency.euro.de}` : ""}`,
+                itemLabel,
                 description:
                   translations.geldEinklagenAnwaltschaft
                     .schmerzensgeldantragItemsToDelete.de,

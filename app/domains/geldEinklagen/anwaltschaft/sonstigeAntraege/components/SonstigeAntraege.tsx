@@ -5,7 +5,10 @@ import { DeleteButton } from "~/components/common/DeleteButton";
 import { translations } from "~/services/translations/translations";
 import { useFormFlow } from "~/components/hooks/formFlowContext";
 import { DeletionDialog } from "~/domains/geldEinklagen/anwaltschaft/shared/components/DeletionDialog";
-import { getAntragDeletionDialogProps } from "~/domains/geldEinklagen/anwaltschaft/services/antragHelpers";
+import {
+  getAntragDeletionDialogProps,
+  getAntragItemLabel,
+} from "~/domains/geldEinklagen/anwaltschaft/services/antragHelpers";
 
 type SonstigeAntraegeProps = {
   readonly itemIndex: number;
@@ -28,6 +31,11 @@ const SonstigeAntraege = ({
   const deletionTitle = `${
     translations.geldEinklagenAnwaltschaft.soenstigeProzessantragItem.de
   } ${antragNumber} ${translations.arraySummary.arrayDeleteButtonLabel.de.toLocaleLowerCase()}`;
+  const itemLabel = getAntragItemLabel({
+    title: translations.geldEinklagenAnwaltschaft.soenstigeProzessantragItem.de,
+    antragNumber,
+    schlagwort: item.internesSchlagwort,
+  });
   return (
     <ArrayItemCard
       id={`sonstigeAntraege-${itemIndex}`}
@@ -50,7 +58,7 @@ const SonstigeAntraege = ({
               {...getAntragDeletionDialogProps({
                 antrag: item,
                 userData,
-                itemLabel: `${translations.geldEinklagenAnwaltschaft.soenstigeProzessantragItem.de} ${antragNumber}${item.internesSchlagwort ? ` (${item.internesSchlagwort})` : ""}`,
+                itemLabel,
                 warningTexts: {
                   auswirkungenText:
                     translations.geldEinklagenAnwaltschaft

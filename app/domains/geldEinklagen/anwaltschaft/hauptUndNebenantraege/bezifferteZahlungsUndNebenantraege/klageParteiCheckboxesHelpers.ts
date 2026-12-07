@@ -40,6 +40,73 @@ export const getKlagePartyCheckboxLabel = (party: KlageParteien[number]) => {
   return party.orgName;
 };
 
+type RepresentativeOption = {
+  id: string;
+  representative: CheckboxRepresentative;
+};
+
+const getOrganisationDefaultRepresentative = (
+  party: KlageParteien[number],
+): RepresentativeOption[] =>
+  party.type === "organisation" && party.orgVertretungId
+    ? [
+        {
+          id: party.orgVertretungId,
+          representative: {
+            anrede: party.orgVertretungAnrede,
+            titel: party.orgVertretungTitel,
+            vorname: party.orgVertretungVorname,
+            nachname: party.orgVertretungNachname,
+            art: party.orgVertretungArt,
+            source: "organisation-default",
+          },
+        },
+      ]
+    : [];
+
+const getAdditionalRepresentatives = (
+  party: KlageParteien[number],
+): RepresentativeOption[] => {
+  const source: CheckboxRepresentative["source"] =
+    party.type === "organisation" ? "additional" : undefined;
+  return (party["gesetzliche-vertretung"] ?? []).flatMap((representative) =>
+    representative.id
+      ? [
+          {
+            id: representative.id,
+            representative: { ...representative, source },
+          },
+        ]
+      : [],
+  );
+};
+
+const getSelectableOptions = (
+  partyId: string,
+  party: KlageParteien[number],
+  index: number,
+  relationship: KlageParteiVerhaeltnis,
+  includeGesetzlicheVertretung: boolean,
+): SelectableParty[] => {
+  const partyOption = { id: partyId, index, party, relationship };
+  if (!includeGesetzlicheVertretung) return [partyOption];
+
+  const representativeOptions = [
+    ...getOrganisationDefaultRepresentative(party),
+    ...getAdditionalRepresentatives(party),
+  ].map(({ id, representative }) => ({
+    id,
+    index,
+    party,
+    relationship,
+    representative,
+  }));
+
+  return party.type === "organisation"
+    ? representativeOptions
+    : [partyOption, ...representativeOptions];
+};
+
 export const getSelectableKlageParties = (
   parties: KlagePartyWithArrayIndex[],
   relationship: KlageParteiVerhaeltnis,
@@ -47,44 +114,14 @@ export const getSelectableKlageParties = (
 ) =>
   [...parties]
     .sort((a, b) => a.displayIndex - b.displayIndex)
-    .flatMap(({ partei: party, displayIndex: index }) => {
-      if (!party.id) return [];
-      const options: SelectableParty[] =
-        includeGesetzlicheVertretung && party.type === "organisation"
-          ? []
-          : [{ id: party.id, index, party, relationship }];
-      if (includeGesetzlicheVertretung) {
-        if (party.type === "organisation" && party.orgVertretungId) {
-          options.push({
-            id: party.orgVertretungId,
-            index,
+    .flatMap(({ partei: party, displayIndex: index }) =>
+      party.id
+        ? getSelectableOptions(
+            party.id,
             party,
+            index,
             relationship,
-            representative: {
-              anrede: party.orgVertretungAnrede,
-              titel: party.orgVertretungTitel,
-              vorname: party.orgVertretungVorname,
-              nachname: party.orgVertretungNachname,
-              art: party.orgVertretungArt,
-              source: "organisation-default",
-            },
-          });
-        }
-        for (const representative of party["gesetzliche-vertretung"] ?? []) {
-          if (representative.id) {
-            options.push({
-              id: representative.id,
-              index,
-              party,
-              relationship,
-              representative: {
-                ...representative,
-                source:
-                  party.type === "organisation" ? "additional" : undefined,
-              },
-            });
-          }
-        }
-      }
-      return options;
-    });
+            includeGesetzlicheVertretung,
+          )
+        : [],
+    );

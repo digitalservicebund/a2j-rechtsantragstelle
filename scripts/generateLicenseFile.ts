@@ -1,14 +1,26 @@
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
-import { runLicenseCheck } from "@lizenz/checker";
-import type { ModuleInfos } from "@lizenz/checker";
 
-type Dependency = ModuleInfos[0] & { direct?: boolean };
+type PnpmLicenseEntry = {
+  name: string;
+  versions: string[];
+  paths: string[];
+  license: string;
+  author?: string;
+  homepage?: string;
+};
+
+type Dependency = {
+  licenses: string;
+  repository?: string;
+  publisher?: string;
+  direct?: boolean;
+};
 
 const filepath = path.resolve(
   path.join(process.cwd(), "data", "opensource-licenses.json"),
 );
-const packageName = "a2j-rechtsantragstelle";
 const notMentionableLicenses = new Set([
   "MIT",
   "MIT*",
@@ -27,65 +39,65 @@ const notMentionableLicenses = new Set([
   "(MIT OR CC0-1.0)",
 ]);
 
-async function licensesFromPackageJson(direct = false): Promise<ModuleInfos> {
-  const opts = {
-    start: "./",
-    production: true,
-    direct: direct ? 0 : undefined,
-  };
-
-  return runLicenseCheck(opts);
+function readJson(file: string) {
+  return JSON.parse(fs.readFileSync(file, "utf8"));
 }
 
-const licenseMentionable = (dependency: Dependency) =>
-  dependency.direct ??
-  !(
-    typeof dependency.licenses === "string" &&
-    notMentionableLicenses.has(dependency.licenses)
-  );
+function productionLicenses(): PnpmLicenseEntry[] {
+  // Output: { [license]: PnpmLicenseEntry[] }
+  const output = execFileSync("pnpm", ["licenses", "ls", "--prod", "--json"], {
+    encoding: "utf8",
+    maxBuffer: 64 * 1024 * 1024,
+  });
+  return Object.values(
+    JSON.parse(output) as Record<string, PnpmLicenseEntry[]>,
+  ).flat();
+}
 
-const stripLocalPath = (path: string) =>
-  path.substring(path.lastIndexOf(packageName));
+// pnpm only reports the homepage, so the repository is read from the package itself
+function repositoryUrl(packagePath: string | undefined) {
+  if (!packagePath) return undefined;
+  const { repository } = readJson(path.join(packagePath, "package.json"));
+  const url: string | undefined =
+    typeof repository === "string" ? repository : repository?.url;
+  if (!url) return undefined;
 
-const dropVersion = (dependency: string) =>
-  dependency.substring(0, dependency.lastIndexOf("@"));
-
-async function allRelevantLicenses() {
-  // 1. Get license info for all and direct dependencies
-  // 2. Mark direct dependencies with {direct: true}
-  // 3. Only keep mentionable licenses (either direct or not in 'notMentionableLicenses')
-  // 4. Drop version from dependency string (@dependency/package@1.12.3 -> @dependency/package)
-  // 5. Drop local folders from path & licenseFile (/full/path/to/project/node_modules/dependency -> project/node_modules/dependency)
-
-  const [licenses, directLicenses] = (await Promise.all([
-    licensesFromPackageJson(),
-    licensesFromPackageJson(true),
-  ])) as [Record<string, Dependency>, ModuleInfos];
-
-  for (const directDependency of Object.keys(directLicenses)) {
-    licenses[directDependency].direct = true;
+  if (/^(github:)?[\w.-]+\/[\w.-]+$/.test(url)) {
+    return `https://github.com/${url.replace(/^github:/, "")}`;
   }
-
-  return Object.fromEntries(
-    Object.entries(licenses)
-      .filter(([_, dep]) => licenseMentionable(dep))
-      .map(([name, dependency]) => [
-        dropVersion(name),
-        {
-          ...dependency,
-          repository: dependency.repository?.replace(
-            "git+https://",
-            "https://",
-          ),
-          path: stripLocalPath(dependency.path ?? ""),
-          licenseFile: stripLocalPath(dependency.licenseFile ?? ""),
-        },
-      ]),
-  );
+  return url
+    .replace(/^git\+/, "")
+    .replace(/^git:\/\//, "https://")
+    .replace(/^ssh:\/\/git@/, "https://")
+    .replace(/^git@([^:]+):/, "https://$1/")
+    .replace(/\.git$/, "");
 }
 
-async function updateLicenseList() {
-  const licenses = await allRelevantLicenses();
+function allRelevantLicenses() {
+  // 1. Get license info for all production dependencies
+  // 2. Mark direct dependencies (listed in package.json) with {direct: true}
+  // 3. Only keep mentionable licenses (either direct or not in 'notMentionableLicenses')
+  const directDependencies = new Set(
+    Object.keys(readJson("package.json").dependencies ?? {}),
+  );
+
+  const licenses: Record<string, Dependency> = {};
+  for (const entry of productionLicenses()) {
+    const direct = directDependencies.has(entry.name);
+    if (!direct && notMentionableLicenses.has(entry.license)) continue;
+
+    licenses[entry.name] = {
+      licenses: entry.license,
+      repository: repositoryUrl(entry.paths[0]) ?? entry.homepage,
+      publisher: entry.author,
+      ...(direct && { direct }),
+    };
+  }
+  return licenses;
+}
+
+function updateLicenseList() {
+  const licenses = allRelevantLicenses();
   const licenseCount = Object.keys(licenses).length;
   const directLicenses = Object.values(licenses).filter((val) => val.direct);
   // oxlint-disable-next-line no-console
@@ -95,4 +107,4 @@ async function updateLicenseList() {
   fs.writeFileSync(filepath, JSON.stringify(licenses));
 }
 
-await updateLicenseList();
+updateLicenseList();

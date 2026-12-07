@@ -1,5 +1,5 @@
 import { useField } from "@rvf/react-router";
-import { fireEvent, render, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { getDataListOptions } from "~/services/dataListOptions/getDataListOptions";
 import AutoSuggestInput from "../AutoSuggestInput";
@@ -300,6 +300,7 @@ describe("AutoSuggestInput", () => {
       container.querySelector(`.option-was-selected`),
     ).not.toBeInTheDocument();
 
+    act(() => getByRole("combobox").focus());
     fireEvent.change(getByRole("combobox"), { target: { value: "Berlin" } });
     await waitFor(() => getByText("Brandenburg Flughafen (BER)"));
     fireEvent.click(getByText("Brandenburg Flughafen (BER)"));
