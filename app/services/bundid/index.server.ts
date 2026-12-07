@@ -27,6 +27,7 @@ function getBundIdSaml(backUrl?: string) {
     racComparison: "minimum",
     authnContext: ["STORK-QAA-Level-1"],
     signatureAlgorithm: "sha256-mgf1",
+    digestAlgorithm: "sha256",
     samlAuthnRequestExtensions: samlAuthnRequestExtensions(backUrl),
     acceptedClockSkewMs: 5000,
     disableRequestedAuthnContext: false,
