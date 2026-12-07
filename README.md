@@ -5,7 +5,7 @@ This repository runs https://service.justiz.de/. We provide user-centered access
 ## Requirements
 
 - Node (>= 26)
-- Docker (Redis, S3 bucket)
+- Docker (some change, S3 bucket)
 
 ### Local development
 
