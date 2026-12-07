@@ -895,7 +895,7 @@ export const translations = {
       de: "Mit diesem Onlinedienst können Sie nicht mehr als 5 beklagte Organisationen hinzufügen.",
     },
     soenstigeProzessantragArrayButton: {
-      de: "Antrag oder prozessuale Ausführung hinzufügen",
+      de: "Antrag/Ausführung hinzufügen",
     },
     soenstigeProzessantragItem: {
       de: "Antrag/Ausführung",
