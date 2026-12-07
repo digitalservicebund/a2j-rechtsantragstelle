@@ -9,6 +9,7 @@ import { useDeleteArrayItem } from "~/components/hooks/useDeleteArrayItem";
 import type { GeldEinklagenAnwaltschaftUserData } from "../../userData";
 import {
   ANTRAG_DELETION_URL_ENDPOINT,
+  formatBetragSuffix,
   getAntragDeletionDialogProps,
 } from "~/domains/geldEinklagen/anwaltschaft/services/antragHelpers";
 import { DeletionDialog } from "~/domains/geldEinklagen/anwaltschaft/shared/components/DeletionDialog";
@@ -27,6 +28,7 @@ const MAX_UNBEZIFFERTE_SCHMERZENSGELD_UND_NEBENANTRAG_ITEMS = 6;
 const nebenantragArtDeleteDialogLabels = {
   ...nebenantragArtLabels,
   vorgerichtlicheAnwaltskosten: "Vorgerichtliche Anwaltskosten",
+  pauschale: "eine Pauschale (§ 288 Absatz 5 Satz 1 BGB)",
 };
 
 export const UnbezifferteSchmerzensgeldNebenantragItem = ({
@@ -85,9 +87,9 @@ export const UnbezifferteSchmerzensgeldNebenantragItem = ({
       headingId={`schmerzensgeld-nebenantrag-heading-${parentArrayItemIndex}`}
       headingSuffix=" - Optional"
       items={items.map((entry, index) => {
-        const itemBetrag = entry.schmerzengeldNebenantragBetrag
-          ? `, ${entry.schmerzengeldNebenantragBetrag} ${translations.currency.euro.de}`
-          : "";
+        const itemBetrag = formatBetragSuffix(
+          entry.schmerzengeldNebenantragBetrag,
+        );
         return {
           key: `schmerzensgeld-nebenantrag-${parentArrayItemIndex}-${index}`,
           id: `schmerzensgeld-nebenantrag-${parentArrayItemIndex}-${index}`,

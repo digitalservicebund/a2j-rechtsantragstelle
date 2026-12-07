@@ -61,11 +61,10 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   const relationship = getSingularOfKlageParteiRelationship(arrayName);
 
   // getConnectedAntraege returns the original objects, including incomplete drafts.
-  const hauptantraege = userData.hauptantrag ?? [];
+  const hauptantraege: Array<Hauptantrag | Schmerzensgeldantrag> =
+    userData.hauptantrag ?? [];
   const getAntragArrayName = (antrag: Hauptantrag | Schmerzensgeldantrag) =>
-    hauptantraege.some((hauptantrag) => hauptantrag === antrag)
-      ? "hauptantrag"
-      : "schmerzengeldantrag";
+    hauptantraege.includes(antrag) ? "hauptantrag" : "schmerzengeldantrag";
 
   const { singlePartyConnectedAntraege, multiPartyConnectedAntraege } =
     getConnectedAntraege(targetPartei.id, relationship, userData);

@@ -7,7 +7,4 @@ export const geldEinklagenVersandVorbereitenPages = {
   versandVorbereitenKlageVersendenAnleitung: {
     stepId: "/versand-vorbereiten/klage-versenden/anleitung",
   },
-  versandVorbereitenKlageVersendenAnleitungAnwaltschaft: {
-    stepId: "/versand-vorbereiten/klage-versenden/anleitung-anwaltschaft",
-  },
 } as const satisfies PagesConfig;

@@ -3,11 +3,7 @@ import { type GeldEinklagenFormularUserData } from "../../userData";
 
 export const testCasesWithUserInputIntroForderung: FlowTestCases<GeldEinklagenFormularUserData> =
   {
-    noAnwaltschaftAndEtwasAnderes: [
-      {
-        stepId: "/gericht-pruefen/intro/anwaltschaft",
-        userInput: { anwaltschaft: "no" },
-      },
+    etwasAnderes: [
       {
         stepId: "/gericht-pruefen/intro/voraussetzungen",
       },
@@ -22,51 +18,9 @@ export const testCasesWithUserInputIntroForderung: FlowTestCases<GeldEinklagenFo
         stepId: "/gericht-pruefen/forderung/ergebnis/forderung-etwas-anderes",
       },
     ],
-    noAnwaltschaftAndMaximal10000: [
-      {
-        stepId: "/gericht-pruefen/intro/anwaltschaft",
-        userInput: { anwaltschaft: "no" },
-      },
+    maximal10000: [
       {
         stepId: "/gericht-pruefen/intro/voraussetzungen",
-      },
-      {
-        stepId: "/gericht-pruefen/intro/start",
-      },
-      {
-        stepId: "/gericht-pruefen/forderung/was",
-        userInput: { forderung: "maximal10000" },
-      },
-      {
-        stepId: "/gericht-pruefen/sachgebiet/info",
-      },
-    ],
-    yesAnwaltschaftAndEtwasAnderes: [
-      {
-        stepId: "/gericht-pruefen/intro/anwaltschaft",
-        userInput: { anwaltschaft: "yes" },
-      },
-      {
-        stepId: "/gericht-pruefen/intro/voraussetzungen-anwaltschaft",
-      },
-      {
-        stepId: "/gericht-pruefen/intro/start",
-      },
-      {
-        stepId: "/gericht-pruefen/forderung/was",
-        userInput: { forderung: "etwasAnderes" },
-      },
-      {
-        stepId: "/gericht-pruefen/forderung/ergebnis/forderung-etwas-anderes",
-      },
-    ],
-    yesAnwaltschaftAndMaximal10000: [
-      {
-        stepId: "/gericht-pruefen/intro/anwaltschaft",
-        userInput: { anwaltschaft: "yes" },
-      },
-      {
-        stepId: "/gericht-pruefen/intro/voraussetzungen-anwaltschaft",
       },
       {
         stepId: "/gericht-pruefen/intro/start",

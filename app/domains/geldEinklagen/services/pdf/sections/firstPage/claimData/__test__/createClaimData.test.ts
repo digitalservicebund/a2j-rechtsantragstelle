@@ -7,15 +7,12 @@ import { userDataMock } from "~/domains/geldEinklagen/services/pdf/__test__/user
 import { addAccusedDetails } from "../addAccusedDetails";
 import { addPlaintiffDetails } from "../addPlaintiffDetails";
 import { createClaimData } from "../createClaimData";
-import { addLegalRepresentation } from "../addLegalRepresentation";
 
 vi.mock("../addPlaintiffDetails");
 vi.mock("../addAccusedDetails");
-vi.mock("../addLegalRepresentation");
 
 vi.mocked(addPlaintiffDetails).mockImplementation(() => vi.fn());
 vi.mocked(addAccusedDetails).mockImplementation(() => vi.fn());
-vi.mocked(addLegalRepresentation).mockImplementation(() => vi.fn());
 
 beforeEach(() => {
   vi.resetAllMocks();
@@ -91,15 +88,6 @@ describe("createClaimData", () => {
 
     expect(addAccusedDetails).toHaveBeenCalledTimes(1);
   });
-
-  it("should call addLegalRepresentation", () => {
-    const mockStruct = mockPdfKitDocumentStructure();
-    const mockDoc = mockPdfKitDocument(mockStruct);
-
-    createClaimData(mockDoc, mockStruct, userDataMock);
-
-    expect(addLegalRepresentation).toHaveBeenCalledTimes(1);
-  });
 });
 
 describe("createClaimData - accessibility", () => {
@@ -127,7 +115,7 @@ describe("createClaimData - accessibility", () => {
     );
     expect(callsWithH2).toHaveLength(1);
   });
-  it("should call createClaimData with five paragraphs", () => {
+  it("should call createClaimData with four paragraphs", () => {
     const mockStruct = mockPdfKitDocumentStructure();
     const mockDoc = mockPdfKitDocument(mockStruct);
     const mockSect = mockDoc.struct("Sect");
@@ -137,6 +125,6 @@ describe("createClaimData - accessibility", () => {
     const callsWithP = (mockDoc.struct as Mock).mock.calls.filter(
       ([tag]) => tag === "P",
     );
-    expect(callsWithP).toHaveLength(5);
+    expect(callsWithP).toHaveLength(4);
   });
 });

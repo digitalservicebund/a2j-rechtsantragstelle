@@ -178,12 +178,6 @@ export const navigationLists: Record<HubPages, NavItem[]> = {
           state: "Open",
         },
         {
-          label: "Online-Verfahren: Geld einfordern",
-          destination:
-            "/geld-einklagen/formular/gericht-pruefen/intro/anwaltschaft",
-          state: "Open",
-        },
-        {
           label: "Geld bei Flugproblemen einfordern",
           destination: "/fluggastrechte/vorabcheck/start",
           state: "Open",

@@ -8,6 +8,44 @@ import { type GeldEinklagenAnwaltschaftUserData } from "~/domains/geldEinklagen/
 import { getFullPlaintiffName } from "~/domains/shared/services/pdf/getFullPlaintiffName";
 import { firstArrayIndex } from "~/services/flow/pageData";
 import { translations } from "~/services/translations/translations";
+import { getOrderedKlageParties } from "./shared/klageParties/klagePartyOrdering";
+import { getPluralOfKlageParteiRelationship } from "./shared/klageParties/klagePartySchemas";
+import { getKlageParteiTitleWithNumber } from "./shared/klageParties/klagePartyHelpers";
+
+export const getKlageParteienStrings = (
+  userData: GeldEinklagenAnwaltschaftUserData,
+  stepId: string,
+  arrayIndexes: number[] = [],
+) => {
+  const [arrayIndex] = arrayIndexes;
+  if (arrayIndex === undefined) return {};
+  const relationship = (["klagende", "beklagte"] as const).find((value) =>
+    stepId.startsWith(
+      `/${value}-partei/${getPluralOfKlageParteiRelationship(value)}/`,
+    ),
+  );
+  if (!relationship) return {};
+
+  const parties = getOrderedKlageParties(userData, relationship);
+  let displayIndex = parties.find(
+    (party) => party.arrayIndex === arrayIndex,
+  )?.displayIndex;
+  if (displayIndex === undefined) {
+    if (stepId.endsWith("/natuerliche-person-daten")) {
+      displayIndex = parties.filter(
+        ({ partei }) => partei.type === "natuerliche-person",
+      ).length;
+    } else if (stepId.endsWith("/organisation-daten")) {
+      displayIndex = parties.length;
+    } else {
+      return {};
+    }
+  }
+  return {
+    [relationship === "klagende" ? "klagendeTitle" : "beklagteTitle"]:
+      getKlageParteiTitleWithNumber(relationship, displayIndex),
+  };
+};
 
 export const getKlagendeStrings = (
   context: GeldEinklagenAnwaltschaftUserData,

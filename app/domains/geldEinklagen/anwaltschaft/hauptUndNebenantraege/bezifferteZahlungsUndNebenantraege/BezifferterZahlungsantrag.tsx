@@ -6,7 +6,10 @@ import { getBezifferterAntragText } from "../hauptUndNebenantraegeContent";
 import { DeletionDialog } from "~/domains/geldEinklagen/anwaltschaft/shared/components/DeletionDialog";
 import { translations } from "~/services/translations/translations";
 import { applyStringReplacement } from "~/util/applyStringReplacement";
-import { getAntragDeletionDialogProps } from "~/domains/geldEinklagen/anwaltschaft/services/antragHelpers";
+import {
+  getAntragDeletionDialogProps,
+  getAntragItemLabel,
+} from "~/domains/geldEinklagen/anwaltschaft/services/antragHelpers";
 
 const BASE_URL_BEZIFFERTER_ZAHLUNGS_UND_NEBENANTRAEGE =
   "/geld-einklagen/anwaltschaft/haupt-und-nebenantraege/bezifferte-zahlungs-und-nebenantraege/hauptantrag";
@@ -30,6 +33,14 @@ export const BezifferterZahlungsantrag = ({
 }: BezifferterZahlungsantragProps) => {
   const antragNumber = itemIndex + 1;
   const replacements = { antragNumber: antragNumber.toString() };
+  const itemLabel = getAntragItemLabel({
+    title: translations.geldEinklagenAnwaltschaft.bezifferterZahlungsantrag.de,
+    antragNumber,
+    schlagwort: item.internesSchlagwortForderung,
+    betrag: item.betragForderung,
+  });
+  const nebenantraegeText =
+    (item.nebenantraege?.length ?? 0) > 0 ? " und Nebenanträge" : "";
   return (
     <ArrayItemCard
       id={`bezifferterZahlungsAntrag-${itemIndex}`}
@@ -51,7 +62,7 @@ export const BezifferterZahlungsantrag = ({
       }}
       deleteButton={
         <DeleteButton
-          label={`Zahlungsantrag ${itemIndex + 1}${(item.nebenantraege?.length ?? 0) > 0 ? " und Nebenanträge" : ""} löschen`}
+          label={`Zahlungsantrag ${antragNumber}${nebenantraegeText} löschen`}
           title={`Zahlungsantrag ${itemIndex + 1} löschen?`}
           description={
             <DeletionDialog
@@ -61,7 +72,7 @@ export const BezifferterZahlungsantrag = ({
                 description:
                   translations.geldEinklagenAnwaltschaft
                     .bezifferterZahlungsantragItemsToDelete.de,
-                itemLabel: `${translations.geldEinklagenAnwaltschaft.bezifferterZahlungsantrag.de} ${antragNumber}${item.internesSchlagwortForderung ? ` (${item.internesSchlagwortForderung})` : ""}, ${item.betragForderung} ${translations.currency.euro.de}`,
+                itemLabel,
                 warningTexts: {
                   auswirkungenText: applyStringReplacement(
                     translations.geldEinklagenAnwaltschaft

@@ -1,5 +1,86 @@
 import { type GeldEinklagenAnwaltschaftUserData } from "../userData";
-import { getAntraegeStrings } from "../stringReplacements";
+import {
+  getAntraegeStrings,
+  getKlageParteienStrings,
+} from "../stringReplacements";
+import type { KlageParteien } from "../shared/klageParties/klagePartySchemas";
+
+const partyAddress = {
+  strasse: "Musterstrasse",
+  hausnummer: "1",
+  plz: "10115",
+  ort: "Berlin",
+  land: "Deutschland",
+};
+const parties: KlageParteien = [
+  {
+    ...partyAddress,
+    type: "organisation",
+    orgName: "Example GmbH",
+    orgVertretungArt: "geschaeftsfuehrer-geschaeftsfuehrerin",
+    orgVertretungAnrede: "none",
+    orgVertretungVorname: "Max",
+    orgVertretungNachname: "Muster",
+  },
+  {
+    ...partyAddress,
+    type: "natuerliche-person",
+    anrede: "none",
+    vorname: "Max",
+    nachname: "Muster",
+  },
+];
+
+describe.each([
+  ["klagende", "klagenden", "klagendeTitle", "Kläger"],
+  ["beklagte", "beklagten", "beklagteTitle", "Beklagter"],
+] as const)(
+  "getKlageParteienStrings for %s",
+  (relationship, arrayName, key, label) => {
+    const partyUserData = { [arrayName]: parties };
+    const baseStepId = `/${relationship}-partei/${arrayName}/#`;
+
+    it.each([
+      ["organisation-daten", [0], 2],
+      ["natuerliche-person-daten", [1], 1],
+      ["gesetzliche-vertretung/#/daten", [1, 3], 1],
+      ["gesetzliche-vertretung/#/daten-organisation", [0, 0], 2],
+      ["natuerliche-person-daten", [2], 2],
+      ["organisation-daten", [2], 3],
+    ])("numbers %s with indexes %j as %i", (page, indexes, number) => {
+      expect(
+        getKlageParteienStrings(
+          partyUserData,
+          `${baseStepId}/${page}`,
+          indexes,
+        ),
+      ).toEqual({ [key]: `${label} zu ${number})` });
+    });
+
+    it.each(["natuerliche-person-daten", "organisation-daten"])(
+      "numbers the first unsaved party on %s",
+      (page) => {
+        expect(
+          getKlageParteienStrings({}, `${baseStepId}/${page}`, [0]),
+        ).toEqual({ [key]: `${label} zu 1)` });
+      },
+    );
+
+    it("does not set a title without an array index", () => {
+      expect(getKlageParteienStrings(partyUserData, baseStepId)).toEqual({});
+    });
+
+    it("does not set a title on unrelated array pages", () => {
+      expect(
+        getKlageParteienStrings(
+          partyUserData,
+          `/${relationship}-partei/prozessbevollmaechtigte/#/einzelkanzlei-daten`,
+          [0],
+        ),
+      ).toEqual({});
+    });
+  },
+);
 
 const userData = {
   hauptantrag: [

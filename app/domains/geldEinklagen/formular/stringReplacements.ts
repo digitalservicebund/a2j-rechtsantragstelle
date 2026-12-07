@@ -136,12 +136,6 @@ export const hasBeweiseAngebot = (context: GeldEinklagenFormularUserData) => {
   };
 };
 
-export const hasAnwaltschaft = (context: GeldEinklagenFormularUserData) => {
-  return {
-    hasAnwaltschaft: context.anwaltschaft === "yes",
-  };
-};
-
 export const hasKlagendePersonStatePrefilled = (
   context: GeldEinklagenFormularUserData,
 ) => {

@@ -10,6 +10,7 @@ import {
 } from "../hauptUndNebenantraegeContent";
 import {
   ANTRAG_DELETION_URL_ENDPOINT,
+  formatBetragSuffix,
   getAntragDeletionDialogProps,
 } from "~/domains/geldEinklagen/anwaltschaft/services/antragHelpers";
 import { DeletionDialog } from "~/domains/geldEinklagen/anwaltschaft/shared/components/DeletionDialog";
@@ -28,6 +29,7 @@ const MAX_NEBENANTRAG_ITEMS = 6;
 const nebenantragArtDeleteDialogLabels = {
   ...nebenantragArtLabels,
   vorgerichtlicheAnwaltskosten: "Vorgerichtliche Anwaltskosten",
+  pauschale: "eine Pauschale (§ 288 Absatz 5 Satz 1 BGB)",
 };
 
 export const BezifferterZahlungsUndNebenantragItem = ({
@@ -119,8 +121,8 @@ export const BezifferterZahlungsUndNebenantragItem = ({
         const nebenantragType =
           type === "nebenantrag" ? "Nebenantrag" : "Feststellungsantrag";
         const betrag =
-          entry.type === "nebenantrag" && entry.nebenantragBetrag
-            ? `, ${entry.nebenantragBetrag} ${translations.currency.euro.de}`
+          entry.type === "nebenantrag"
+            ? formatBetragSuffix(entry.nebenantragBetrag)
             : "";
         const title =
           entry.type === "nebenantrag"

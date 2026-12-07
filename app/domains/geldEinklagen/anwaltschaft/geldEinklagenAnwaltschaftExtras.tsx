@@ -2,7 +2,11 @@ import type { FlowExtras } from "~/domains/extraLoaderConfiguration";
 import { KlageParteienUebersicht } from "~/domains/geldEinklagen/anwaltschaft/shared/klageParties/components/KlageParteienUebersicht";
 import { ProzessbevollmaechtigteUebersicht } from "./shared/klageParties/prozessbevollmaechtigte/components/ProzessbevollmaechtigteUebersicht";
 import { type LoaderExtras } from "~/services/flow/server/loaderExtras";
-import { getAntraegeStrings, getGegenleistungen } from "./stringReplacements";
+import {
+  getAntraegeStrings,
+  getGegenleistungen,
+  getKlageParteienStrings,
+} from "./stringReplacements";
 import { type GeldEinklagenAnwaltschaftUserData } from "./userData";
 import { type DynamicOptions } from "~/services/validation/dynamicSelect";
 import SonstigeAntraegeUebersicht from "./sonstigeAntraege/components/SonstigeAntraegeUebersicht";
@@ -46,6 +50,11 @@ export const geldEinklagenAnwaltschaftExtras: FlowExtras<GeldEinklagenAnwaltscha
 
 export const geldEinklagenAnwaltschaftLoaderExtras = {
   buildReplacements: ({ flowSessionEngine, arrayIndexes }) => ({
+    ...getKlageParteienStrings(
+      flowSessionEngine.prunedUserData as GeldEinklagenAnwaltschaftUserData,
+      flowSessionEngine.stepId,
+      arrayIndexes,
+    ),
     ...getAntraegeStrings(
       flowSessionEngine.prunedUserData as GeldEinklagenAnwaltschaftUserData,
       flowSessionEngine.stepId,

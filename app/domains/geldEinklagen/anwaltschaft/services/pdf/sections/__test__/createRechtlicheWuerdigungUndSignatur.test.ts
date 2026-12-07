@@ -7,8 +7,10 @@ import { geldEinklagenAnwaltschaftFlowConfig } from "~/domains/geldEinklagen/anw
 import { gesellschaft } from "~/domains/geldEinklagen/anwaltschaft/shared/klageParties/prozessbevollmaechtigte/__test__/fixtures";
 import { getPrunedUserDataFromSimulation } from "~/services/flow/flowEngine/pruneUserData";
 import {
+  createPdfKitDocument,
   FONTS_BUNDESSANS_BOLD,
   FONTS_BUNDESSANS_REGULAR,
+  LINE_GAP_GLOBAL,
   PDF_MARGIN_HORIZONTAL,
 } from "~/services/pdf/createPdfKitDocument";
 import { createRechtlicheWuerdigungUndSignatur } from "../createRechtlicheWuerdigungUndSignatur";
@@ -124,4 +126,86 @@ describe("createRechtlicheWuerdigungUndSignatur", () => {
     expect(fontForText(doc, "Max Beispiel")).toBe(FONTS_BUNDESSANS_BOLD);
     expect(getPrintedText(doc)).not.toContain("Fehlende Angaben: Signatur");
   });
+
+  it.each([
+    {
+      remaining: 100,
+      firstName: "Erika",
+      profession: "Rechtsanwältin",
+      expectedPage: 0,
+    },
+    {
+      remaining: 20,
+      firstName: "Erika",
+      profession: "Rechtsanwältin",
+      expectedPage: 1,
+    },
+    { remaining: 20, firstName: "Erika", profession: "", expectedPage: 0 },
+    {
+      remaining: 60,
+      firstName: "Erika",
+      profession: "Rechtsanwältin ".repeat(30),
+      expectedPage: 1,
+    },
+    {
+      remaining: 60,
+      firstName: "Erika ".repeat(100),
+      profession: "Rechtsanwältin",
+      expectedPage: 1,
+    },
+  ])(
+    "keeps a signature on page $expectedPage with $remaining points remaining",
+    ({ remaining, firstName, profession, expectedPage }) => {
+      const doc = createPdfKitDocument();
+      const documentStruct = doc.struct("Document");
+      doc.addStructure(documentStruct);
+      doc.page.margins.bottom = doc.page.height - 750;
+      const positions: Array<{ text: string; before: number; after: number }> =
+        [];
+      const originalText = doc.text.bind(doc);
+      vi.spyOn(doc, "text").mockImplementation(
+        (...args: Parameters<typeof doc.text>) => {
+          const before = doc.bufferedPageRange().count - 1;
+          const result = originalText(...args);
+          const after = doc.bufferedPageRange().count - 1;
+          positions.push({ text: args[0], before, after });
+          if (args[0] === "Die Klage ist vollumfänglich begründet.") {
+            doc.y =
+              750 -
+              remaining -
+              2 * doc.currentLineHeight(true) -
+              LINE_GAP_GLOBAL;
+          }
+          return result;
+        },
+      );
+
+      createRechtlicheWuerdigungUndSignatur(doc, documentStruct, {
+        klagendeProzessbevollmaechtigte: [
+          {
+            ...gesellschaft,
+            "verantwortende-personen": [
+              {
+                titel: "",
+                vorname: firstName,
+                nachname: "Muster",
+                berufsbezeichnung: profession,
+              },
+            ],
+          },
+        ],
+      });
+
+      const signature = positions.filter(
+        ({ text }) =>
+          text === `${firstName} Muster` || text === `(${profession})`,
+      );
+      expect(signature).toHaveLength(profession ? 2 : 1);
+      expect(signature.map(({ before, after }) => [before, after])).toEqual(
+        signature.map(() => [expectedPage, expectedPage]),
+      );
+      documentStruct.end();
+      doc.end();
+    },
+  );
 });

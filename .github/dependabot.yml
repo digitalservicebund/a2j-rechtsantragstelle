@@ -37,6 +37,9 @@ updates:
           - "react-dom"
           - "@types/react"
           - "@types/react-dom"
+      sentry:
+        patterns:
+          - "@sentry"
       patch-updates:
         update-types: ["patch"]
         ## Exclude react-router updates from patch-updates group temporary

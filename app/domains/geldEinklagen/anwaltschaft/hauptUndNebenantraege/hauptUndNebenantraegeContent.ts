@@ -9,15 +9,25 @@ import type { KlageParteiVerhaeltnis } from "../shared/klageParties/klagePartySc
 import { getInterestText, formatSplitDate } from "./utils";
 import { translations } from "~/services/translations/translations";
 
-const formatPartyNumbers = (numbers: number[]): string => {
-  return numbers
-    .map((number, index) => {
-      const separator =
-        index === 0 ? "" : index === numbers.length - 1 ? " und " : ", ";
-      return `${separator}${index === 0 ? "" : "zu "}${number})`;
-    })
-    .join("");
+type ZahlungsNebenantrag = Extract<Nebenantrag, { type: "nebenantrag" }>;
+type Antrag =
+  | NonNullable<GeldEinklagenAnwaltschaftUserData["hauptantrag"]>[number]
+  | NonNullable<
+      GeldEinklagenAnwaltschaftUserData["schmerzengeldantrag"]
+    >[number];
+
+const getPartySeparator = (index: number, count: number): string => {
+  if (index === 0) return "";
+  return index === count - 1 ? " und zu " : ", zu ";
 };
+
+const formatPartyNumbers = (numbers: number[]): string =>
+  numbers
+    .map(
+      (number, index) =>
+        `${getPartySeparator(index, numbers.length)}${number})`,
+    )
+    .join("");
 
 const formatNumbers = (numbers: number[]) =>
   numbers.length > 0 ? `zu ${formatPartyNumbers(numbers)}` : "";
@@ -34,6 +44,25 @@ export const getBefindenText = (count: number): string =>
 export const getVerb = (count: number): string =>
   count === 1 ? "wird" : "werden";
 
+const lowercaseFirstLetter = (text: string) =>
+  text.replace(/^./, (letter) => letter.toLowerCase());
+
+const toRate = (rate: number | "" | undefined) =>
+  rate === "" ? undefined : rate;
+
+const strong = (...children: ReactNode[]) =>
+  createElement("strong", null, ...children);
+
+const getInterestElement = (interestText: string, prefix: string) =>
+  interestText
+    ? createElement(
+        Fragment,
+        null,
+        prefix,
+        strong(interestText.trim().replace(/^nebst\s+/i, "")),
+      )
+    : "";
+
 const getSelectedPartyNumbers = (
   userData: GeldEinklagenAnwaltschaftUserData,
   relationship: KlageParteiVerhaeltnis,
@@ -44,8 +73,24 @@ const getSelectedPartyNumbers = (
       partei.id && selection?.[partei.id] === "on" ? [displayIndex + 1] : [],
   );
 
+const getPartyNumbers = (
+  userData: GeldEinklagenAnwaltschaftUserData,
+  antrag: Antrag | undefined,
+) => ({
+  beklagteNumbers: getSelectedPartyNumbers(
+    userData,
+    "beklagte",
+    antrag?.beklagte,
+  ),
+  klagendeNumbers: getSelectedPartyNumbers(
+    userData,
+    "klagende",
+    antrag?.klagende,
+  ),
+});
+
 export const nebenantragArtLabels: Record<
-  Extract<Nebenantrag, { nebenantragArt: string }>["nebenantragArt"],
+  ZahlungsNebenantrag["nebenantragArt"],
   string
 > = {
   vorgerichtlicheAnwaltskosten: "vorgerichtliche Anwaltskosten",
@@ -54,6 +99,102 @@ export const nebenantragArtLabels: Record<
   adressermittlungskosten: "Adressermittlungkosten",
   ruecklastschriftgebühren: "Rücklastschriftgebühren",
   pauschale: "Pauschale (§ 288 Absatz 5 Satz 1 BGB)",
+};
+
+const normalizeNebenantrag = (
+  item: ZahlungsNebenantrag | SchmerzengeldNebenantrag,
+): Omit<ZahlungsNebenantrag, "type" | "id"> =>
+  "schmerzengeldNebenantragArt" in item
+    ? {
+        nebenantragArt: item.schmerzengeldNebenantragArt,
+        nebenantragBetrag: item.schmerzengeldNebenantragBetrag,
+        nebenantragZinssatzInProzent:
+          item.schmerzengeldNebenantragZinssatzInProzent,
+        nebenantragZinsmethode: item.schmerzengeldNebenantragZinsmethode,
+        nebenantragZinsbeginn: item.schmerzengeldNebenantragZinsbeginn,
+        nebenantragZinsende: item.schmerzengeldNebenantragZinsende,
+      }
+    : item;
+
+const getNebenantragElement = ({
+  item,
+  klagendeNumbers,
+  beklagteNumbers,
+}: {
+  item: ZahlungsNebenantrag | SchmerzengeldNebenantrag;
+  klagendeNumbers: number[];
+  beklagteNumbers: number[];
+}) => {
+  const nebenantrag = normalizeNebenantrag(item);
+  const interestText = getInterestText({
+    rate: toRate(nebenantrag.nebenantragZinssatzInProzent),
+    method: nebenantrag.nebenantragZinsmethode,
+    start: nebenantrag.nebenantragZinsbeginn,
+    end: nebenantrag.nebenantragZinsende,
+  });
+
+  return createElement(
+    Fragment,
+    null,
+    createElement(
+      "a",
+      null,
+      getBeklagteText(beklagteNumbers.length),
+      " zu ",
+      formatPartyNumbers(beklagteNumbers),
+    ),
+    " ",
+    getVerb(beklagteNumbers.length),
+    " ",
+    beklagteNumbers.length > 1 ? "als Gesamtschuldner " : "",
+    "verurteilt,",
+    createElement(
+      "a",
+      null,
+      " an ",
+      getKlagendeText(klagendeNumbers.length),
+      " zu ",
+      formatPartyNumbers(klagendeNumbers),
+    ),
+    " ",
+    klagendeNumbers.length > 1 ? "als Gesamtgläubiger " : "",
+    nebenantrag.nebenantragArt === "pauschale" ? "eine " : "",
+    strong(nebenantragArtLabels[nebenantrag.nebenantragArt]),
+    " in Höhe von ",
+    strong(`${nebenantrag.nebenantragBetrag} ${translations.currency.euro.de}`),
+    getInterestElement(interestText, " nebst "),
+    " zu zahlen.",
+  );
+};
+
+const getAnnahmeverzugElement = ({
+  item,
+  beklagteNumbers,
+  parentIndex,
+}: {
+  item: Extract<Nebenantrag, { type: "annahmeverzug" }>;
+  beklagteNumbers: number[];
+  parentIndex: number;
+}) => {
+  const date = formatSplitDate(item.annahmeverzugDatum);
+
+  return createElement(
+    Fragment,
+    null,
+    "Es wird festgestellt, dass sich ",
+    lowercaseFirstLetter(getBeklagteText(beklagteNumbers.length)),
+    " zu ",
+    formatPartyNumbers(beklagteNumbers),
+    " mit der Annahme der im Antrag zu ",
+    `${parentIndex + 1})`,
+    " genannten Gegenleistung",
+    date ? strong(` seit dem ${date}`) : "",
+    " in ",
+    strong("Annahmeverzug"),
+    " ",
+    getBefindenText(beklagteNumbers.length),
+    ".",
+  );
 };
 
 export const getNebenantragItemText = ({
@@ -75,134 +216,24 @@ export const getNebenantragItemText = ({
       schmerzengeldantragIndex: number;
     }
 )): ReactNode => {
-  const parentIndex = hauptantragIndex ?? schmerzengeldantragIndex;
-  const hauptantrag =
-    hauptantragIndex !== undefined
-      ? userData.hauptantrag?.[hauptantragIndex]
-      : userData.schmerzengeldantrag?.[schmerzengeldantragIndex];
-
-  const beklagteNumbers = getSelectedPartyNumbers(
+  const antrag =
+    hauptantragIndex === undefined
+      ? userData.schmerzengeldantrag?.[schmerzengeldantragIndex]
+      : userData.hauptantrag?.[hauptantragIndex];
+  const { beklagteNumbers, klagendeNumbers } = getPartyNumbers(
     userData,
-    "beklagte",
-    hauptantrag?.beklagte,
-  );
-
-  const klagendeNumbers = getSelectedPartyNumbers(
-    userData,
-    "klagende",
-    hauptantrag?.klagende,
+    antrag,
   );
 
   if (!("type" in item) || item.type === "nebenantrag") {
-    const nebenantrag =
-      "schmerzengeldNebenantragArt" in item
-        ? {
-            nebenantragArt: item.schmerzengeldNebenantragArt,
-            nebenantragBetrag: item.schmerzengeldNebenantragBetrag,
-            nebenantragZinssatzInProzent:
-              item.schmerzengeldNebenantragZinssatzInProzent,
-            nebenantragZinsmethode: item.schmerzengeldNebenantragZinsmethode,
-            nebenantragZinsbeginn: item.schmerzengeldNebenantragZinsbeginn,
-            nebenantragZinsende: item.schmerzengeldNebenantragZinsende,
-          }
-        : item;
-    const hasInterest =
-      nebenantrag.nebenantragZinssatzInProzent !== undefined &&
-      nebenantrag.nebenantragZinsmethode !== undefined;
-
-    const interestText = hasInterest
-      ? getInterestText({
-          rate:
-            nebenantrag.nebenantragZinssatzInProzent === ""
-              ? undefined
-              : nebenantrag.nebenantragZinssatzInProzent,
-          method: nebenantrag.nebenantragZinsmethode,
-          start: nebenantrag.nebenantragZinsbeginn,
-          end: nebenantrag.nebenantragZinsende,
-        })
-      : "";
-
-    return createElement(
-      Fragment,
-      null,
-      createElement(
-        "a",
-        null,
-        getBeklagteText(beklagteNumbers.length),
-        " zu ",
-        formatPartyNumbers(beklagteNumbers),
-      ),
-      " ",
-      getVerb(beklagteNumbers.length),
-      " ",
-      beklagteNumbers.length > 1 ? "als Gesamtschuldner " : "",
-      "verurteilt,",
-      createElement(
-        "a",
-        null,
-        " an ",
-        getKlagendeText(klagendeNumbers.length),
-        " zu ",
-        formatPartyNumbers(klagendeNumbers),
-      ),
-      " ",
-      createElement(
-        "strong",
-        null,
-        nebenantragArtLabels[nebenantrag.nebenantragArt],
-      ),
-      " in Höhe von ",
-      createElement(
-        "strong",
-        null,
-        `${nebenantrag.nebenantragBetrag} ${translations.currency.euro.de}`,
-      ),
-      interestText
-        ? createElement(
-            Fragment,
-            null,
-            " nebst ",
-            createElement(
-              "strong",
-              null,
-              interestText.trim().replace(/^nebst\s+/i, ""),
-            ),
-          )
-        : "",
-      " zu zahlen.",
-    );
+    return getNebenantragElement({ item, klagendeNumbers, beklagteNumbers });
   }
 
-  if (item.type === "annahmeverzug") {
-    const date = formatSplitDate(item.annahmeverzugDatum);
-
-    return createElement(
-      Fragment,
-      null,
-      "Es wird festgestellt, dass sich ",
-      getBeklagteText(beklagteNumbers.length).replace(/^./, (letter) =>
-        letter.toLowerCase(),
-      ),
-      " zu ",
-      formatPartyNumbers(beklagteNumbers),
-      " mit der Annahme der im Antrag zu ",
-      `${parentIndex + 1})`,
-      " genannten Gegenleistung",
-      date
-        ? createElement(
-            Fragment,
-            null,
-            createElement("strong", null, ` seit dem ${date}`),
-          )
-        : "",
-      " in ",
-      createElement("strong", null, "Annahmeverzug"),
-      " ",
-      getBefindenText(beklagteNumbers.length),
-      ".",
-    );
-  }
-  return null;
+  return getAnnahmeverzugElement({
+    item,
+    beklagteNumbers,
+    parentIndex: hauptantragIndex ?? schmerzengeldantragIndex,
+  });
 };
 
 export const getBezifferterAntragText = ({
@@ -217,14 +248,8 @@ export const getBezifferterAntragText = ({
   return getAntragText({
     antrag: hauptantrag,
     userData,
-    amountText: createElement(
-      Fragment,
-      null,
-      createElement(
-        "strong",
-        null,
-        `${hauptantrag?.betragForderung} ${translations.currency.euro.de}`,
-      ),
+    amountText: strong(
+      `${hauptantrag?.betragForderung} ${translations.currency.euro.de}`,
     ),
   });
 };
@@ -246,133 +271,91 @@ export const getUnbezifferterSchmerzensgeldantragText = ({
       Fragment,
       null,
       "ein in das Ermessen des Gerichts gestelltes ",
-      createElement("strong", null, "Schmerzensgeld"),
+      strong("Schmerzensgeld"),
       " zu zahlen, welches einen Betrag von ",
-      createElement("strong", null, antrag?.mindestBetrag),
+      strong(antrag?.mindestBetrag),
       " ",
-      createElement("strong", null, translations.currency.euro.de),
+      strong(translations.currency.euro.de),
       " nicht unterschreiten sollte",
     ),
   });
 };
 
-const getAntragText = ({
-  antrag: hauptantrag,
-  userData,
-  amountText,
-  isSchmerzensgeldantrag = false,
-}: {
-  antrag:
-    | NonNullable<GeldEinklagenAnwaltschaftUserData["hauptantrag"]>[number]
-    | NonNullable<
-        GeldEinklagenAnwaltschaftUserData["schmerzengeldantrag"]
-      >[number]
-    | undefined;
-  userData: GeldEinklagenAnwaltschaftUserData;
-  amountText: ReactNode;
-  isSchmerzensgeldantrag?: boolean;
-}): ReactNode => {
-  if (!hauptantrag) return "";
-
-  const beklagteNumbers = getSelectedPartyNumbers(
-    userData,
-    "beklagte",
-    hauptantrag.beklagte,
-  );
-
-  const klagendeNumbers = getSelectedPartyNumbers(
-    userData,
-    "klagende",
-    hauptantrag.klagende,
-  );
-
-  const hasInterest =
-    hauptantrag.zinssatzInProzent !== undefined &&
-    hauptantrag.zinsmethode !== undefined;
-
-  const interestText = hasInterest
-    ? getInterestText({
-        rate:
-          hauptantrag.zinssatzInProzent === ""
-            ? undefined
-            : hauptantrag.zinssatzInProzent,
-        method: hauptantrag.zinsmethode,
-        start: hauptantrag.zinsbeginn,
-        end: hauptantrag.zinsende,
-        sinceRechtshaengigkeit: isSchmerzensgeldantrag,
-      })
+const getGesamtglaeubigerElement = (klagendeCount: number) =>
+  klagendeCount > 1
+    ? createElement(Fragment, null, "als ", strong("Gesamtgläubiger"), " ")
     : "";
 
-  const hasZugUndZug =
-    "zugUndZug" in hauptantrag && hauptantrag.zugUndZug === "on";
+const getZugUndZugElement = (antrag: Antrag) => {
+  if (!("zugUndZug" in antrag) || antrag.zugUndZug !== "on") return "";
 
-  const gegenleistung =
-    "beschreibungDerGegenleistung" in hauptantrag
-      ? hauptantrag.beschreibungDerGegenleistung
-      : undefined;
+  const gegenleistung = antrag.beschreibungDerGegenleistung;
 
   return createElement(
     Fragment,
     null,
-    createElement(
-      "strong",
-      null,
-      isSchmerzensgeldantrag && beklagteNumbers.length === 1
-        ? "Der Beklagte"
-        : getBeklagteText(beklagteNumbers.length),
+    strong(" Zug-um-Zug"),
+    gegenleistung?.trim()
+      ? createElement(Fragment, null, " gegen ", strong(gegenleistung))
+      : "",
+  );
+};
+
+const getAntragWording = (isSchmerzensgeldantrag: boolean) =>
+  isSchmerzensgeldantrag
+    ? { amountPrefix: "", interestPrefix: ", nebst ", suffix: "." }
+    : { amountPrefix: " ", interestPrefix: " nebst ", suffix: " zu zahlen." };
+
+const getAntragText = ({
+  antrag,
+  userData,
+  amountText,
+  isSchmerzensgeldantrag = false,
+}: {
+  antrag: Antrag | undefined;
+  userData: GeldEinklagenAnwaltschaftUserData;
+  amountText: ReactNode;
+  isSchmerzensgeldantrag?: boolean;
+}): ReactNode => {
+  if (!antrag) return "";
+
+  const { beklagteNumbers, klagendeNumbers } = getPartyNumbers(
+    userData,
+    antrag,
+  );
+  const wording = getAntragWording(isSchmerzensgeldantrag);
+  const interestText = getInterestText({
+    rate: toRate(antrag.zinssatzInProzent),
+    method: antrag.zinsmethode,
+    start: antrag.zinsbeginn,
+    end: antrag.zinsende,
+    sinceRechtshaengigkeit: isSchmerzensgeldantrag,
+  });
+
+  return createElement(
+    Fragment,
+    null,
+    strong(
+      getBeklagteText(beklagteNumbers.length),
       " ",
       formatNumbers(beklagteNumbers),
     ),
     " ",
     getVerb(beklagteNumbers.length),
     " ",
-    beklagteNumbers.length > 1
-      ? createElement("strong", null, "als Gesamtschuldner ")
-      : "",
+    beklagteNumbers.length > 1 ? strong("als Gesamtschuldner ") : "",
     "verurteilt, an ",
-    createElement(
-      "strong",
-      null,
-      isSchmerzensgeldantrag
-        ? klagendeNumbers.length === 1
-          ? "den Kläger"
-          : "die Kläger"
-        : getKlagendeText(klagendeNumbers.length),
+    strong(
+      getKlagendeText(klagendeNumbers.length),
       " ",
       formatNumbers(klagendeNumbers),
     ),
     " ",
-    klagendeNumbers.length > 1 ? "als Gesamtgläubiger " : "",
-    isSchmerzensgeldantrag ? "" : " ",
+    getGesamtglaeubigerElement(klagendeNumbers.length),
+    wording.amountPrefix,
     amountText,
-    interestText
-      ? createElement(
-          Fragment,
-          null,
-          isSchmerzensgeldantrag ? ", nebst " : " nebst ",
-          createElement(
-            "strong",
-            null,
-            interestText.trim().replace(/^nebst\s+/i, ""),
-          ),
-        )
-      : "",
-    hasZugUndZug
-      ? createElement(
-          Fragment,
-          null,
-          createElement("strong", null, " Zug-um-Zug"),
-          gegenleistung?.trim()
-            ? createElement(
-                Fragment,
-                null,
-                " gegen ",
-                createElement("strong", null, gegenleistung),
-              )
-            : "",
-        )
-      : "",
-    isSchmerzensgeldantrag ? "" : " zu zahlen",
-    ".",
+    getInterestElement(interestText, wording.interestPrefix),
+    getZugUndZugElement(antrag),
+    wording.suffix,
   );
 };
