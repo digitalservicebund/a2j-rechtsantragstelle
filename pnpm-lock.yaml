@@ -185,8 +185,8 @@ importers:
         specifier: ^0.12.1
         version: 0.12.1
       '@digitalservicebund/kern-ux-tailwind-theme':
-        specifier: ^4.1.0
-        version: 4.1.0(@kern-ux/native@2.10.0)(tailwindcss@4.3.5)
+        specifier: ^4.2.0
+        version: 4.2.0(@kern-ux/native@2.10.0)(tailwindcss@4.3.5)
       '@kern-ux/native':
         specifier: ^2.10.0
         version: 2.10.0
@@ -669,11 +669,11 @@ packages:
     resolution: {integrity: sha512-JG0BCE1NCPMRSVfR20HaUlH9w23n4lxFwGkaKiHYpkAf5SiiBbbe85OQRwUGmHd0buCAOhZfox1llFEUO/cKxA==}
     engines: {node: 26.5.0, pnpm: 11.4.0}
 
-  '@digitalservicebund/kern-ux-tailwind-theme@4.1.0':
-    resolution: {integrity: sha512-rqOKglrLaUtJs3HwZG5agFVzs8hWTQwDGygoZQJxPu2DjwAW6gENU+qrhfxW2+E6UppN0V4VeT5eeMAMZpfo7Q==}
+  '@digitalservicebund/kern-ux-tailwind-theme@4.2.0':
+    resolution: {integrity: sha512-de5Wi9OGcvgyMA27CvdvFfZJkO7ZdD7cCwu63B/AGpZlFkDwxHoJ2dkqMqrmlI0LEG7qNMKvNl8u2RdvE91dAg==}
     peerDependencies:
-      '@kern-ux/native': ^2.8.0
-      tailwindcss: ^4.1.12
+      '@kern-ux/native': ^2.9.0
+      tailwindcss: ^4.3.3
 
   '@emnapi/core@1.11.0':
     resolution: {integrity: sha512-l9Oo58x0HOP5znGzVhYW9U3e5wVuA4LAZU2AGezTmkhO1CgQRFDhDg4nneHsu/t3WniXg9QrG2nIXL/ZS8ln8Q==}
@@ -4879,7 +4879,7 @@ snapshots:
       '@standard-schema/spec': 1.1.0
       ky: 2.2.0
 
-  '@digitalservicebund/kern-ux-tailwind-theme@4.1.0(@kern-ux/native@2.10.0)(tailwindcss@4.3.5)':
+  '@digitalservicebund/kern-ux-tailwind-theme@4.2.0(@kern-ux/native@2.10.0)(tailwindcss@4.3.5)':
     dependencies:
       '@kern-ux/native': 2.10.0
       tailwindcss: 4.3.5
