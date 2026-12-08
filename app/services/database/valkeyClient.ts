@@ -59,7 +59,7 @@ export function createValkeyClient({ url }: ValkeyClientProps) {
 async function checkValkeyVersion(client: GlideClient) {
   try {
     const info = await client.info([InfoOptions.Server]);
-    const match = /(?:valkey|redis)_version:(\d+\.\d+\.\d+)/.exec(info);
+    const match = /(?:valkey)_version:(\d+\.\d+\.\d+)/.exec(info);
     if (match) {
       console.log("Valkey version:", match[1]);
     } else {
