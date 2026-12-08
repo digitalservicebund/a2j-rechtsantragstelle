@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import Breadcrumbs from "~/components/layout/Breadcrumbs";
+import { reactRouterFormContext } from "../../.storybook/reactRouterFormContext";
 
 const meta = {
   title: "layout/Breadcrumbs",
@@ -20,7 +21,7 @@ const defaultArgs = {
 };
 
 export const Default: Story = {
-  decorators: [(Story) => <Story />],
+  decorators: [(Story) => reactRouterFormContext(<Story />)],
   args: {
     ...defaultArgs,
     breadcrumbs: [
