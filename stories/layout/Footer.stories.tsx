@@ -1,17 +1,19 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import Footer from "~/components/layout/footer/Footer";
 import { GridSection } from "~/components/layout/grid/GridSection";
+import { reactRouterFormContext } from "../../.storybook/reactRouterFormContext";
 
 const meta = {
   title: "layout/Footer",
   component: Footer,
   tags: ["autodocs"],
   decorators: [
-    (Story) => (
-      <GridSection>
-        <Story />
-      </GridSection>
-    ),
+    (Story) =>
+      reactRouterFormContext(
+        <GridSection>
+          <Story />
+        </GridSection>,
+      ),
   ],
 } satisfies Meta<typeof Footer>;
 

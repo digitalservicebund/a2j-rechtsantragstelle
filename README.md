@@ -1,6 +1,6 @@
 # A2J / Access to Justice / Zugang zu Recht
 
-This repository runs https://service.justiz.de/. We provide user-centered access to digital justice services. To find out more, check our [project homepage](https://www.zugang-zum-recht-projekte.de/)
+This repository runs https://service.justiz.de/. We provide user-centered access to digital justice services. To find out more, check our [project homepage](https://www.zugang-zum-recht-projekte.de/).
 
 ## Requirements
 
