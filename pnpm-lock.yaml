@@ -425,8 +425,8 @@ importers:
         specifier: ^31.0.1
         version: 31.0.1(@noble/hashes@2.4.0)
       knip:
-        specifier: ^6.51.1
-        version: 6.51.1
+        specifier: ^6.52.0
+        version: 6.52.0
       lefthook:
         specifier: ^2.3.1
         version: 2.3.1
@@ -434,8 +434,8 @@ importers:
         specifier: ^1.96.0
         version: 1.96.0
       p-map:
-        specifier: ^7.1.1
-        version: 7.1.1
+        specifier: ^7.1.2
+        version: 7.1.2
       prettier:
         specifier: ^3.10.2
         version: 3.10.2
@@ -3138,8 +3138,8 @@ packages:
     engines: {node: '>=6'}
     hasBin: true
 
-  knip@6.51.1:
-    resolution: {integrity: sha512-708u8ARC50tYA/dwMrLFWwD7LeD/FQOX7uO8p2Ms9pY0xHSUtpinClv5laFTPj9dig1uHOrHKNAexOA6bADl0w==}
+  knip@6.52.0:
+    resolution: {integrity: sha512-GAYxjBb/id8DnnXigY3sPDdl+933Gf3urGPcrH6eHWEVThtHDSl6MrrOfn8lnnmJ+0a8903FqTDbZQsKwskKYg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
 
@@ -3471,8 +3471,8 @@ packages:
       vite-plus:
         optional: true
 
-  p-map@7.1.1:
-    resolution: {integrity: sha512-6Lh3jQPLthYujSrlw6ccWXBGZTkoTCz27Hd92g79LH/kjAbgoEu0t442cCCNbegPSJsA0lwDX8z0bcKtkpA32g==}
+  p-map@7.1.2:
+    resolution: {integrity: sha512-pwkZBFsy3HUZPeQjWLqYeSxW7tZS+3sCitdRIaEgnib19IJOsZIlNfsKr7yHr9pYpJQTbTkzboRLvngjgjv7ag==}
     engines: {node: '>=18'}
 
   package-manager-detector@1.8.0:
@@ -5294,7 +5294,7 @@ snapshots:
       isbot: 5.2.5
       jsesc: 3.1.0
       lodash: 4.18.1
-      p-map: 7.1.1
+      p-map: 7.1.2
       pathe: 2.0.3
       picocolors: 1.1.1
       pkg-types: 2.3.3
@@ -6626,7 +6626,7 @@ snapshots:
 
   json5@2.2.3: {}
 
-  knip@6.51.1:
+  knip@6.52.0:
     dependencies:
       formatly: 0.12.3
       get-tsconfig: 4.14.3
@@ -6998,7 +6998,7 @@ snapshots:
       '@oxlint/binding-win32-ia32-msvc': 1.96.0
       '@oxlint/binding-win32-x64-msvc': 1.96.0
 
-  p-map@7.1.1: {}
+  p-map@7.1.2: {}
 
   package-manager-detector@1.8.0: {}
 
