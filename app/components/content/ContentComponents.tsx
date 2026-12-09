@@ -62,7 +62,7 @@ function getBackground(el: StrapiContentComponent): string {
 }
 
 // The Hero and the sections sharing its background form one band with 80px at its top and bottom
-function getHeroBandPadding(
+export function getHeroBandPadding(
   sections: StrapiContentComponent[],
 ): PaddingOverrides {
   const heroIndex = sections.findIndex((el) => el.__component === "page.hero");
@@ -84,8 +84,13 @@ function getHeroBandPadding(
     ...overrides[bandEndIndex],
     pb: HERO_BAND_PADDING,
   };
-  // Without a background the band's padding is the gap, so the next section adds nothing
-  if (heroBackground === "white" && bandEndIndex + 1 < sections.length) {
+  // Without a background the band's padding is the gap, so a white next section adds nothing
+  const nextSection = sections[bandEndIndex + 1];
+  if (
+    heroBackground === "white" &&
+    nextSection &&
+    getBackground(nextSection) === "white"
+  ) {
     overrides[bandEndIndex + 1] = { pt: "0" };
   }
   return overrides;
