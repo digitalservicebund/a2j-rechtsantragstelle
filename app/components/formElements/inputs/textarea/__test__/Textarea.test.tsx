@@ -6,6 +6,7 @@ import { TEXTAREA_CHAR_LIMIT } from "~/services/validation/inputlimits";
 
 const getInputProps = vi.fn();
 const getError = vi.fn();
+const getValue = vi.fn();
 
 vi.mock("@rvf/react-router", async () => {
   const rmf = await vi.importActual("@rvf/react-router");
@@ -13,6 +14,7 @@ vi.mock("@rvf/react-router", async () => {
     ...rmf,
     useField: () => ({
       error: getError,
+      value: getValue,
       getInputProps: getInputProps,
       clearError: vi.fn(),
       validate: vi.fn(),
@@ -138,6 +140,105 @@ describe("Textarea component", () => {
     const textarea = screen.getByRole("textbox");
 
     expect(textarea.getAttribute("maxLength")).toBe(maxLength.toString());
+  });
+
+  describe("character limit", () => {
+    const maxLength = 10;
+    const limitMessage = "Maximal 10 Zeichen erlaubt";
+    const maxErrorMessages = [{ code: "max", text: limitMessage }];
+
+    it("announces an alert linked to the textarea when the limit is reached", () => {
+      getValue.mockReturnValue("a".repeat(maxLength));
+      render(
+        <Textarea
+          name="test"
+          maxLength={maxLength}
+          errorMessages={maxErrorMessages}
+        />,
+      );
+      const textarea = screen.getByRole("textbox");
+
+      const alert = screen.getByRole("alert");
+      expect(alert).toHaveTextContent(limitMessage);
+      expect(alert).toHaveAttribute("id", "test-error");
+      expect(textarea).toHaveAttribute("aria-describedby", "test-error");
+      expect(textarea).toHaveAttribute("aria-errormessage", "test-error");
+      expect(textarea).toHaveAttribute("aria-invalid", "true");
+      expect(textarea).toHaveClass("kern-form-input__input--error");
+    });
+
+    it("shows the message on initial render for a pre-filled value at the limit", () => {
+      getValue.mockReturnValue("a".repeat(maxLength));
+      render(
+        <Textarea
+          name="test"
+          maxLength={maxLength}
+          errorMessages={maxErrorMessages}
+        />,
+      );
+
+      expect(screen.getByRole("alert")).toHaveTextContent(limitMessage);
+    });
+
+    it("does not show the message below the limit and hides it again after deleting", () => {
+      getValue.mockReturnValue("a".repeat(maxLength - 1));
+      const { rerender } = render(
+        <Textarea
+          name="test"
+          maxLength={maxLength}
+          errorMessages={maxErrorMessages}
+        />,
+      );
+      expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+      expect(screen.getByRole("textbox")).toHaveAttribute(
+        "aria-invalid",
+        "false",
+      );
+
+      getValue.mockReturnValue("a".repeat(maxLength));
+      rerender(
+        <Textarea
+          name="test"
+          maxLength={maxLength}
+          errorMessages={maxErrorMessages}
+        />,
+      );
+      expect(screen.getByRole("alert")).toBeInTheDocument();
+
+      getValue.mockReturnValue("a".repeat(maxLength - 1));
+      rerender(
+        <Textarea
+          name="test"
+          maxLength={maxLength}
+          errorMessages={maxErrorMessages}
+        />,
+      );
+      expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    });
+
+    it("shows no limit message when no max error message is configured", () => {
+      getValue.mockReturnValue("a".repeat(maxLength));
+      render(<Textarea name="test" maxLength={maxLength} />);
+
+      expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    });
+
+    it("prefers the validation error over the limit message", () => {
+      getError.mockReturnValue("required");
+      getValue.mockReturnValue("a".repeat(maxLength));
+      render(
+        <Textarea
+          name="test"
+          maxLength={maxLength}
+          errorMessages={[
+            ...maxErrorMessages,
+            { code: "required", text: "Pflichtfeld" },
+          ]}
+        />,
+      );
+
+      expect(screen.getByRole("alert")).toHaveTextContent("Pflichtfeld");
+    });
   });
 
   describe("Textarea field with aria-required attribute", () => {
