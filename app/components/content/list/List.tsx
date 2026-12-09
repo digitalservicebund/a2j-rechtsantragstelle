@@ -26,18 +26,16 @@ const List = ({
   const ListTag = hasImages || variant === "unordered" ? "ul" : "ol";
 
   const base = (
-    <div id={identifier}>
-      <div className="flex flex-col gap-kern-space-default">
-        {heading && (
-          <Heading
-            {...heading}
-            managedByParent
-            className="kern-heading-large! p-0!"
-          />
-        )}
-        {subheading && <RichText html={subheading} />}
-      </div>
-      <ListTag className="list-none ps-0 py-kern-space-default">
+    <div id={identifier} className="flex flex-col gap-kern-space-default">
+      {heading && (
+        <Heading
+          {...heading}
+          managedByParent
+          className="kern-heading-large! p-0!"
+        />
+      )}
+      {subheading && <RichText html={subheading} />}
+      <ListTag className="list-none ps-0">
         {items
           // Need to filter out empty list items when conditionally rendering with mustache templating
           .filter(listItemNotEmpty)
@@ -60,7 +58,7 @@ const List = ({
       lgColumn={{ start: 3, span: 8 }}
       xlColumn={{ start: 3, span: 8 }}
       id={identifier}
-      className="py-24 px-16 md:px-16 lg:px-0 xl:px-0"
+      className="px-16 md:px-16 lg:px-0 xl:px-0"
     >
       {base}
     </GridItem>
