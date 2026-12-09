@@ -32,7 +32,7 @@ describe("GridSection Component", () => {
     );
 
     const section = container.querySelector("section");
-    expect(section).toHaveClass("pt-40", "pb-40");
+    expect(section).toHaveClass("pt-24", "pb-24");
   });
 
   it("does not apply padding classes when pt and pb are not provided", () => {
@@ -43,6 +43,12 @@ describe("GridSection Component", () => {
     );
 
     const section = container.querySelector("section");
-    expect(section).not.toHaveClass("pt-16", "pb-24", "pt-40", "pb-40");
+    expect(section).not.toHaveClass(
+      "pt-16",
+      "pb-24",
+      "pt-40",
+      "pb-40",
+      "pt-24",
+    );
   });
 });

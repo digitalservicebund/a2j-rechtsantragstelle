@@ -51,6 +51,46 @@ function getPaddingBottom(el: StrapiContentComponent): string {
   return "default";
 }
 
+const HERO_BAND_PADDING = "80";
+
+type PaddingOverrides = Record<number, { pt?: string; pb?: string }>;
+
+function getBackground(el: StrapiContentComponent): string {
+  return "sectionBackgroundColor" in el && el.sectionBackgroundColor
+    ? el.sectionBackgroundColor
+    : "white";
+}
+
+// The Hero and the sections sharing its background form one band with 80px at its top and bottom
+function getHeroBandPadding(
+  sections: StrapiContentComponent[],
+): PaddingOverrides {
+  const heroIndex = sections.findIndex((el) => el.__component === "page.hero");
+  if (heroIndex === -1) return {};
+
+  const heroBackground = getBackground(sections[heroIndex]);
+  const sectionsAfterHero = sections.slice(heroIndex + 1);
+  const firstOutsideBand = sectionsAfterHero.findIndex(
+    (el) => heroBackground === "white" || getBackground(el) !== heroBackground,
+  );
+  const bandEndIndex =
+    heroIndex +
+    (firstOutsideBand === -1 ? sectionsAfterHero.length : firstOutsideBand);
+
+  const overrides: PaddingOverrides = {
+    [heroIndex]: { pt: HERO_BAND_PADDING },
+  };
+  overrides[bandEndIndex] = {
+    ...overrides[bandEndIndex],
+    pb: HERO_BAND_PADDING,
+  };
+  // Without a background the band's padding is the gap, so the next section adds nothing
+  if (heroBackground === "white" && bandEndIndex + 1 < sections.length) {
+    overrides[bandEndIndex + 1] = { pt: "0" };
+  }
+  return overrides;
+}
+
 // Map temporarily Strapi look values to Kern look values
 export function mapLookValue(
   look: string,
@@ -171,54 +211,54 @@ function ContentComponents({
 }: PageContentProps) {
   if (content.length === 0) return [];
 
-  const nodes = content
-    .filter((el) => el.__component !== "page.array-summary")
-    .map((el, contentIndex) => {
-      if (managedByParent) {
-        return (
-          <div
-            key={`${el.__component}_${el.id}`}
-            className={classNames(className, {
-              "md:px-kern-space-x-large px-kern-space-large hub-card":
-                el.__component === "page.box" &&
-                el.contentBackgroundColor !== "white" &&
-                isHubPage,
-              "hub-card-not-first":
-                el.__component === "page.box" &&
-                el.contentBackgroundColor !== "white" &&
-                isHubPage &&
-                contentIndex > 0,
-              [getContentBackgroundColor(el)]: isHubPage,
-            })}
-          >
-            {cmsToReact(el, { inFlow: true })}
-          </div>
-        );
-      }
+  const sections = content.filter(
+    (el) => el.__component !== "page.array-summary",
+  );
+  const heroBandPadding = getHeroBandPadding(sections);
 
+  const nodes = sections.map((el, contentIndex) => {
+    if (managedByParent) {
       return (
-        <GridSection
-          pt={getPaddingTop(el)}
-          pb={getPaddingBottom(el)}
+        <div
           key={`${el.__component}_${el.id}`}
-          className={getSectionBackgroundColor(el)}
+          className={classNames(className, {
+            "md:px-kern-space-x-large px-kern-space-large hub-card":
+              el.__component === "page.box" &&
+              el.contentBackgroundColor !== "white" &&
+              isHubPage,
+            "hub-card-not-first":
+              el.__component === "page.box" &&
+              el.contentBackgroundColor !== "white" &&
+              isHubPage &&
+              contentIndex > 0,
+            [getContentBackgroundColor(el)]: isHubPage,
+          })}
         >
-          <Grid
-            background={{
-              mdColumn: { start: 1, span: 8 },
-              lgColumn: { start: 2, span: 10 },
-              xlColumn: { start: 2, span: 10 },
-              className: classNames(
-                getContentBackgroundColor(el),
-                "rounded-lg",
-              ),
-            }}
-          >
-            {cmsToReact(el, { inFlow: false })}
-          </Grid>
-        </GridSection>
+          {cmsToReact(el, { inFlow: true })}
+        </div>
       );
-    });
+    }
+
+    return (
+      <GridSection
+        pt={heroBandPadding[contentIndex]?.pt ?? getPaddingTop(el)}
+        pb={heroBandPadding[contentIndex]?.pb ?? getPaddingBottom(el)}
+        key={`${el.__component}_${el.id}`}
+        className={classNames("content-section", getSectionBackgroundColor(el))}
+      >
+        <Grid
+          background={{
+            mdColumn: { start: 1, span: 8 },
+            lgColumn: { start: 2, span: 10 },
+            xlColumn: { start: 2, span: 10 },
+            className: classNames(getContentBackgroundColor(el), "rounded-lg"),
+          }}
+        >
+          {cmsToReact(el, { inFlow: false })}
+        </Grid>
+      </GridSection>
+    );
+  });
 
   return nodes;
 }
