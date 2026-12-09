@@ -423,8 +423,8 @@ importers:
         specifier: ^1.96.0
         version: 1.96.0
       p-map:
-        specifier: ^7.1.1
-        version: 7.1.1
+        specifier: ^7.1.2
+        version: 7.1.2
       prettier:
         specifier: ^3.10.2
         version: 3.10.2
@@ -3525,8 +3525,8 @@ packages:
       vite-plus:
         optional: true
 
-  p-map@7.1.1:
-    resolution: {integrity: sha512-6Lh3jQPLthYujSrlw6ccWXBGZTkoTCz27Hd92g79LH/kjAbgoEu0t442cCCNbegPSJsA0lwDX8z0bcKtkpA32g==}
+  p-map@7.1.2:
+    resolution: {integrity: sha512-pwkZBFsy3HUZPeQjWLqYeSxW7tZS+3sCitdRIaEgnib19IJOsZIlNfsKr7yHr9pYpJQTbTkzboRLvngjgjv7ag==}
     engines: {node: '>=18'}
 
   package-manager-detector@1.8.0:
@@ -5400,7 +5400,7 @@ snapshots:
       isbot: 5.2.5
       jsesc: 3.1.0
       lodash: 4.18.1
-      p-map: 7.1.1
+      p-map: 7.1.2
       pathe: 2.0.3
       picocolors: 1.1.1
       pkg-types: 2.3.3
@@ -7172,7 +7172,7 @@ snapshots:
       '@oxlint/binding-win32-ia32-msvc': 1.96.0
       '@oxlint/binding-win32-x64-msvc': 1.96.0
 
-  p-map@7.1.1: {}
+  p-map@7.1.2: {}
 
   package-manager-detector@1.8.0: {}
 
