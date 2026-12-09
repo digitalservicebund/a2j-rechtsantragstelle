@@ -2,6 +2,7 @@ import { z } from "zod";
 import { HasStrapiIdSchema } from "../HasStrapiId";
 import { StrapiHeadingOptionalSchema } from "./StrapiHeading";
 import { StrapiStringOptionalSchema } from "../StrapiStringOptional";
+import { StrapiPaddingOptionalSchema } from "../StrapiPadding";
 
 const StrapiTableColumnSchema = z.object({
   ...HasStrapiIdSchema.shape,
@@ -26,5 +27,7 @@ export const StrapiTableSchema = z.object({
   description: StrapiStringOptionalSchema,
   columns: z.array(StrapiTableColumnSchema).nonempty(),
   rows: z.array(StrapiTableRowSchema).nonempty(),
+  paddingTop: StrapiPaddingOptionalSchema,
+  paddingBottom: StrapiPaddingOptionalSchema,
   ...HasStrapiIdSchema.shape,
 });
