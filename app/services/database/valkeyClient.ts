@@ -10,13 +10,15 @@ type ValkeyClientProps = {
   url: string;
 };
 
-/** Parses a redis-style uri: redis[s]://[[user]:password@]host[:port] */
+const TLS_PROTOCOLS = new Set(["rediss:", "valkeys:"]);
+
+/** Parses a redis-style uri: (redis|valkey)[s]://[[user]:password@]host[:port] */
 export function parseValkeyUri(uri: string) {
   const { hostname, port, protocol, username, password } = new URL(uri);
   return {
     host: hostname,
     port: port ? Number(port) : 6379,
-    useTLS: protocol === "rediss:",
+    useTLS: TLS_PROTOCOLS.has(protocol),
     ...(password && {
       credentials: {
         ...(username && { username: decodeURIComponent(username) }),

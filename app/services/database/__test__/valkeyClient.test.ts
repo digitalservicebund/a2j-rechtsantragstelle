@@ -57,6 +57,22 @@ describe("valkeyClient", () => {
       });
     });
 
+    it("enables TLS for valkeys://", () => {
+      expect(parseValkeyUri("valkeys://host:6380")).toEqual({
+        host: "host",
+        port: 6380,
+        useTLS: true,
+      });
+    });
+
+    it("disables TLS for valkey://", () => {
+      expect(parseValkeyUri("valkey://host")).toEqual({
+        host: "host",
+        port: 6379,
+        useTLS: false,
+      });
+    });
+
     it("parses url-encoded credentials", () => {
       expect(parseValkeyUri("rediss://user:p%40ss@host:6390")).toEqual({
         host: "host",
