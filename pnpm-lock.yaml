@@ -284,8 +284,8 @@ importers:
         specifier: 1.457.11
         version: 1.457.11(@types/react@19.3.3)(react@19.3.1)
       posthog-node:
-        specifier: 5.74.0
-        version: 5.74.0(@opentelemetry/api@1.9.1)
+        specifier: 6.7.0
+        version: 6.7.0(@opentelemetry/api@1.9.1)
       rate-limit-redis:
         specifier: ^6.0.2
         version: 6.0.2(express-rate-limit@8.7.5)
@@ -1712,17 +1712,11 @@ packages:
   '@posthog/browser-common@0.15.5':
     resolution: {integrity: sha512-Dvh6Tr4mHyGxHr7DYjvrJA1tdMx2Eg2SZplzTzAtslLWuU3+/AjE1xUs6EVCeEO19OPQtG7C7P18p2kSCgILUA==}
 
-  '@posthog/core@1.69.2':
-    resolution: {integrity: sha512-toMfPKklwLW+a4ZY3/EzM3GNMVXmk2ylGb8NPJXRH4igXMoI8wgNL2jqXOiglWAXqFBLZGYFN1oQx6LVmUTxTg==}
-
   '@posthog/core@1.71.2':
     resolution: {integrity: sha512-qZeZj+pPRaYHO658yASl+ZkgrPWEXf7OqbIxY0wA4T1eF9b/dq7Q1+d8+KH9mIlHnnMhWOQ7tlFzch3doscMHQ==}
 
   '@posthog/core@1.71.5':
     resolution: {integrity: sha512-Pb4naVWUO6EwdlB1PkBp0sQxQVCTFPCYD1uHIktlIOWbsiwxz85KyHjrGMaj80evf6H4dC7IJXXMQMXi0jInSQ==}
-
-  '@posthog/types@1.427.0':
-    resolution: {integrity: sha512-2RPVfuGIx0iys78mTOcfdzN7/w7AM1Ak3yu9++4/FonPf08mwGqDkJjThz2dA/34666ToNw5Q4fZoFdgvfNUHw==}
 
   '@posthog/types@1.428.1':
     resolution: {integrity: sha512-Aq35UVDX/fUIlsfIYtau18Rn10ZCcNy9fEwkED6GfsvCjYn+VGE1EtXj/qZN+3RmBkltBxRAzNw2XTXgxuXD7Q==}
@@ -3013,6 +3007,7 @@ packages:
   glob@13.0.6:
     resolution: {integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   glob@14.0.7:
     resolution: {integrity: sha512-ob8P0VbyEjcLG2ycNYmzYhZj65kkcN5b7tt5moGhTq3rkXtuU8MB+i0GIzPtLnSHVF2DkK4M+nQRojDvsOGVJw==}
@@ -3644,9 +3639,9 @@ packages:
       react:
         optional: true
 
-  posthog-node@5.74.0:
-    resolution: {integrity: sha512-lAnGzPVobruQ7rZe45kzcXKZAcCK3J+1dMNS3WOOdx9mnM4ECRc2WRxBdS1ncBO/h/vDtHIEmcuIr/LUxxze5w==}
-    engines: {node: ^20.20.0 || >=22.22.0}
+  posthog-node@6.7.0:
+    resolution: {integrity: sha512-EK+VhBgOcM1pb0N3nTAgLq5ApA0X/GsnQKjvzvF6MMdg16IJiHmyfEI0aCMZ17eyMeuDSnbYizDc8PnSWzO6UA==}
+    engines: {node: '>=22.22.0'}
     peerDependencies:
       '@opentelemetry/api': ^1.2.0
       '@react-email/render': ^2.1.0
@@ -5361,10 +5356,6 @@ snapshots:
     transitivePeerDependencies:
       - preact-render-to-string
 
-  '@posthog/core@1.69.2':
-    dependencies:
-      '@posthog/types': 1.427.0
-
   '@posthog/core@1.71.2':
     dependencies:
       '@posthog/types': 1.428.1
@@ -5372,8 +5363,6 @@ snapshots:
   '@posthog/core@1.71.5':
     dependencies:
       '@posthog/types': 1.428.1
-
-  '@posthog/types@1.427.0': {}
 
   '@posthog/types@1.428.1': {}
 
@@ -7310,9 +7299,9 @@ snapshots:
     transitivePeerDependencies:
       - preact-render-to-string
 
-  posthog-node@5.74.0(@opentelemetry/api@1.9.1):
+  posthog-node@6.7.0(@opentelemetry/api@1.9.1):
     dependencies:
-      '@posthog/core': 1.69.2
+      '@posthog/core': 1.71.5
     optionalDependencies:
       '@opentelemetry/api': 1.9.1
 
