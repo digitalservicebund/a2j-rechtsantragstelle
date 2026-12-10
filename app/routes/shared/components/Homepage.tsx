@@ -18,7 +18,7 @@ import {
 const Homepage = () => {
   return (
     <>
-      <GridSection className="bg-kern-action-default" pt="40" pb="40">
+      <GridSection className="bg-kern-action-default" pt="80" pb="80">
         <Grid>
           <GridItem
             mdColumn={{ start: 1, span: 7 }}

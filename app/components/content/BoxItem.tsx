@@ -51,7 +51,12 @@ const BoxItem = ({
           <Details key={details.title} {...details} />
         ))}
         {inlineNotices?.map((inlineNotice) => (
-          <InlineNotice key={inlineNotice.title} {...inlineNotice} nested />
+          <InlineNotice
+            key={inlineNotice.title}
+            {...inlineNotice}
+            className="my-16"
+            nested
+          />
         ))}
         {arrayIsNonEmpty(buttons) && (
           <ButtonContainer>

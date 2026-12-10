@@ -203,18 +203,41 @@
     word-break: break-word;
 
     p {
-      margin-bottom: 8px;
+      margin-bottom: 1rem;
     }
 
+    /* A list follows its intro like a next line, as a label with a line break does */
+    p:has(+ ul, + ol) {
+      margin-bottom: 0;
+    }
+
+    /* A list ends its block like a paragraph does */
     ul {
       list-style-type: disc;
       padding-left: 1.5rem;
-      margin-bottom: 8px;
+      margin-bottom: 1rem;
     }
 
     ol {
       list-style-type: decimal;
       padding-left: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    /* A list inside a list item keeps the items' own rhythm */
+    li > ul,
+    li > ol {
+      margin-bottom: 0;
+    }
+
+    /* No extra space after the last block of a text */
+    > :last-child {
+      margin-bottom: 0;
+    }
+
+    /* No extra space after the last paragraph in a list item */
+    li > p:last-child {
+      margin-bottom: 0;
     }
   }
 

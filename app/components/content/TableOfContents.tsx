@@ -30,35 +30,33 @@ const TableOfContents = ({
       id={identifier}
       className="px-kern-space-large lg:px-0 xl:px-0"
     >
-      <nav aria-labelledby="table-of-contents-label">
-        <div>
-          {label && <Label {...label} elementId="table-of-contents-label" />}
-          {links && links.length > 0 && (
-            <ul className="list-none pl-0! mt-10">
-              {links.map((link) => (
-                <li
-                  key={link.text ?? link.url}
-                  className="list-none flex mb-10"
+      <nav
+        aria-labelledby="table-of-contents-label"
+        className="flex flex-col gap-10"
+      >
+        {label && <Label {...label} elementId="table-of-contents-label" />}
+        {links && links.length > 0 && (
+          <ul className="list-none pl-0! flex flex-col gap-10">
+            {links.map((link) => (
+              <li key={link.text ?? link.url} className="list-none flex">
+                <a
+                  href={link.url}
+                  className={classNames(
+                    "flex items-start! kern-link no-underline! hover:underline!",
+                    classNameLinks,
+                  )}
+                  aria-label={link.text}
                 >
-                  <a
-                    href={link.url}
-                    className={classNames(
-                      "flex items-start! kern-link no-underline! hover:underline!",
-                      classNameLinks,
-                    )}
-                    aria-label={link.text}
-                  >
-                    <Icon
-                      name="arrow-downward"
-                      className="h-[1em] w-[1em] shrink-0 pt-kern-space-2x-small"
-                    />
-                    {link.text ?? ""}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
+                  <Icon
+                    name="arrow-downward"
+                    className="h-[1em] w-[1em] shrink-0 pt-kern-space-2x-small"
+                  />
+                  {link.text ?? ""}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
         {arrayIsNonEmpty(buttons) && (
           <ButtonContainer>
             {buttons.map((button) => (

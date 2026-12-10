@@ -202,7 +202,11 @@ function App() {
               accessibilityTranslations,
             )}
           />
-          <main className="min-h-0 overflow-auto" id="main">
+          {/* The last CMS section gets 80px above the footer instead of its own padding */}
+          <main
+            className="min-h-0 overflow-auto [&>.content-section:last-child]:pb-80"
+            id="main"
+          >
             <Outlet />
           </main>
           <footer>
