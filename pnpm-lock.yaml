@@ -250,8 +250,8 @@ importers:
         specifier: ^8.7.5
         version: 8.7.5(express@5.3.0)
       fflate:
-        specifier: ^0.8.3
-        version: 0.8.3
+        specifier: ^0.8.4
+        version: 0.8.4
       fuse.js:
         specifier: ^7.5.0
         version: 7.5.0
@@ -292,8 +292,8 @@ importers:
         specifier: ^11.0.0
         version: 11.0.0
       posthog-js:
-        specifier: 1.457.11
-        version: 1.457.11(@types/react@19.3.3)(react@19.3.1)
+        specifier: 1.457.12
+        version: 1.457.12(@types/react@19.3.3)(react@19.3.1)
       posthog-node:
         specifier: 5.74.0
         version: 5.74.0(@opentelemetry/api@1.9.1)
@@ -1657,8 +1657,8 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
-  '@posthog/browser-common@0.15.5':
-    resolution: {integrity: sha512-Dvh6Tr4mHyGxHr7DYjvrJA1tdMx2Eg2SZplzTzAtslLWuU3+/AjE1xUs6EVCeEO19OPQtG7C7P18p2kSCgILUA==}
+  '@posthog/browser-common@0.15.6':
+    resolution: {integrity: sha512-3tynbr4dyrslMEt8mML8DKYuNEDRD97Z0wzXIH91k0rhx22ltZHbvBEbQJwYaPxd8ODuu8b3giWo1ZZq2Qahfg==}
 
   '@posthog/core@1.71.5':
     resolution: {integrity: sha512-Pb4naVWUO6EwdlB1PkBp0sQxQVCTFPCYD1uHIktlIOWbsiwxz85KyHjrGMaj80evf6H4dC7IJXXMQMXi0jInSQ==}
@@ -2827,8 +2827,8 @@ packages:
   fflate@0.4.9:
     resolution: {integrity: sha512-zdxgIEddhfsyCaWpJ2SdXEP8ZMrKJ6+5jl4OupODcywU0IhRk6gdXuVGcPICyfx2H97hVK7xmJtRLPjkxAX8Vw==}
 
-  fflate@0.8.3:
-    resolution: {integrity: sha512-tbZNuJrLwGUp3zshBtdy4W+ORxZuIh8a5ilyIEQDC5rY1f3U20JMry0Ll3WBzU58EZKsEuJFXhb5gwv8CsPvgA==}
+  fflate@0.8.4:
+    resolution: {integrity: sha512-31zLjOeUJqsPvFbeH42HtJbWsD1yuoqmx8qkBr34rC7FbWbN8R8wdFydoXLcT2zM+LjOdXZxUQ6e7lcub5vuoQ==}
 
   fill-range@7.1.1:
     resolution: {integrity: sha512-YsGpe3WHLK8ZYi4tWDg2Jy3ebRz2rXowDxnld4bkQB00cc/1Zw9AWnC0i9ztDJitivtQvaI9KaLyKrc+hBW0yg==}
@@ -3505,8 +3505,8 @@ packages:
     resolution: {integrity: sha512-P1Qzj0XXZjMda74C7qiVnBG90UKNbyNUAOeQRBW8X63RsIMV57gevRqjnkELdwtZ/S2/uQFksJhmwuN8xShLPw==}
     engines: {node: ^10 || ^12 || >=14}
 
-  posthog-js@1.457.11:
-    resolution: {integrity: sha512-HaNIvdm4eVt1DYwQ7HsBcPNncLqR/w+yzL9RorWSGzxQI/cQ+09x91tacTSNK9idpQdIPS5CO08R6dMxXC10wg==}
+  posthog-js@1.457.12:
+    resolution: {integrity: sha512-irH29XBUVvNXrj0YTI8dpfsawFjzHlchEZUEioUYjI8nxTiNgIsV7BJAy81RUhh70zSEw4FjsW5Awd30uRSOOQ==}
     peerDependencies:
       '@types/react': '>=16.8.0'
       react: '>=16.8.0'
@@ -5100,7 +5100,7 @@ snapshots:
     dependencies:
       playwright: 1.65.2
 
-  '@posthog/browser-common@0.15.5':
+  '@posthog/browser-common@0.15.6':
     dependencies:
       '@posthog/core': 1.71.5
       '@posthog/types': 1.428.1
@@ -6198,7 +6198,7 @@ snapshots:
 
   fflate@0.4.9: {}
 
-  fflate@0.8.3: {}
+  fflate@0.8.4: {}
 
   fill-range@7.1.1:
     dependencies:
@@ -6225,7 +6225,7 @@ snapshots:
     dependencies:
       brotli: 2.1.0
       dfa: 2.0.0
-      fflate: 0.8.3
+      fflate: 0.8.4
       restructure: 3.0.2
       unicode-properties: 2.0.2
       unicode-trie: 3.0.0
@@ -6886,7 +6886,7 @@ snapshots:
     dependencies:
       '@noble/ciphers': 2.4.0
       '@noble/hashes': 2.4.0
-      fflate: 0.8.3
+      fflate: 0.8.4
       fontkit: 3.0.0
       linebreak: 2.0.0
       png-js: 3.0.0
@@ -6938,7 +6938,7 @@ snapshots:
 
   png-js@3.0.0:
     dependencies:
-      fflate: 0.8.3
+      fflate: 0.8.4
 
   postcss@8.5.34:
     dependencies:
@@ -6946,9 +6946,9 @@ snapshots:
       picocolors: 1.1.1
       source-map-js: 1.3.0
 
-  posthog-js@1.457.11(@types/react@19.3.3)(react@19.3.1):
+  posthog-js@1.457.12(@types/react@19.3.3)(react@19.3.1):
     dependencies:
-      '@posthog/browser-common': 0.15.5
+      '@posthog/browser-common': 0.15.6
       '@posthog/core': 1.71.5
       '@posthog/types': 1.428.1
       core-js: 3.50.0
@@ -7372,7 +7372,7 @@ snapshots:
 
   unicode-trie@3.0.0:
     dependencies:
-      fflate: 0.8.3
+      fflate: 0.8.4
 
   unpipe@1.0.0: {}
 
