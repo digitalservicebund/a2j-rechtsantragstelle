@@ -1,4 +1,4 @@
-import { getHeroBandPadding } from "~/components/content/ContentComponents";
+import { getHeroBandPadding } from "~/components/content/getHeroBandPadding";
 import type { StrapiContentComponent } from "~/services/cms/models/formElements/StrapiContentComponent";
 
 const section = (
