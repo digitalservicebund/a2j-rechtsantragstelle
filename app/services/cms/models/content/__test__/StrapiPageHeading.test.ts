@@ -41,8 +41,8 @@ describe("StrapiPageHeading", () => {
   it("should parse with non-default padding values", () => {
     const input = {
       heading: validHeading,
-      paddingTop: "40",
-      paddingBottom: "0",
+      paddingTop: "0",
+      paddingBottom: "auto",
       __component: "page.heading",
       id: 10,
     };
@@ -50,7 +50,7 @@ describe("StrapiPageHeading", () => {
     const actual = StrapiPageHeadingSchema.safeParse(input);
 
     expect(actual.success).toBe(true);
-    expect(actual.data?.paddingTop).toBe("40");
-    expect(actual.data?.paddingBottom).toBe("0");
+    expect(actual.data?.paddingTop).toBe("0");
+    expect(actual.data?.paddingBottom).toBe("auto");
   });
 });
