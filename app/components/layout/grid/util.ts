@@ -138,12 +138,12 @@ export function getGridClass(
 // pt-56 pb-56
 // pt-32 pb-32
 // pt-48 pb-48
-// pt-40 pb-40 default
+// pt-40 pb-40
 // pt-16 pb-16
-// pt-24 pb-24
+// pt-24 pb-24 default
 // pt-8 pb-8
 // pt-0 pb-0
-const PADDING_ALIASES: Record<string, string> = { default: "40", auto: "40" };
+const PADDING_ALIASES: Record<string, string> = { default: "24", auto: "24" };
 
 export const getPaddingClasses = (pt: string, pb: string) => {
   if (pt && pb) {

@@ -76,10 +76,11 @@ describe("Grid Util Functions", () => {
     expect(getPaddingClasses("0", "64")).toBe("pt-0 pb-64");
   });
 
-  it("converts 'default' to '40' for both top and bottom", () => {
-    expect(getPaddingClasses("default", "default")).toBe("pt-40 pb-40");
-    expect(getPaddingClasses("default", "24")).toBe("pt-40 pb-24");
-    expect(getPaddingClasses("16", "default")).toBe("pt-16 pb-40");
+  it("converts 'default' and 'auto' to '24' for both top and bottom", () => {
+    expect(getPaddingClasses("default", "default")).toBe("pt-24 pb-24");
+    expect(getPaddingClasses("auto", "auto")).toBe("pt-24 pb-24");
+    expect(getPaddingClasses("default", "16")).toBe("pt-24 pb-16");
+    expect(getPaddingClasses("16", "default")).toBe("pt-16 pb-24");
   });
 
   it("returns empty string when pt or pb is not provided", () => {
@@ -89,8 +90,8 @@ describe("Grid Util Functions", () => {
   });
 
   it("handles mixed default and custom values", () => {
-    expect(getPaddingClasses("default", "8")).toBe("pt-40 pb-8");
-    expect(getPaddingClasses("64", "default")).toBe("pt-64 pb-40");
-    expect(getPaddingClasses("default", "0")).toBe("pt-40 pb-0");
+    expect(getPaddingClasses("default", "8")).toBe("pt-24 pb-8");
+    expect(getPaddingClasses("64", "default")).toBe("pt-64 pb-24");
+    expect(getPaddingClasses("default", "0")).toBe("pt-24 pb-0");
   });
 });

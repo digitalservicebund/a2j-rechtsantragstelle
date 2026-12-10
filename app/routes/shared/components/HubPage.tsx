@@ -38,8 +38,10 @@ export function HubPage() {
     <>
       {heroComponent && (
         <GridSection
+          pt="80"
+          pb="80"
           className={classNames(
-            "py-kern-space-3x-large md:text-pretty md:hyphens-none md:break-normal",
+            "md:text-pretty md:hyphens-none md:break-normal",
             getSectionBackgroundColor(heroComponent),
           )}
         >

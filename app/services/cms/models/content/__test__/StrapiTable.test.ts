@@ -162,3 +162,19 @@ describe("StrapiTableSchema", () => {
     expect(z.validate(StrapiTableSchema, data)).toBe(false);
   });
 });
+
+describe("StrapiTableSchema padding", () => {
+  it("keeps the padding set in the CMS", () => {
+    const result = StrapiTableSchema.parse({
+      id: 1,
+      __component: "page.table",
+      columns: [{ id: 1, header: "Column 1" }],
+      rows: [{ id: 1, cells: [{ id: 1, header: "Header", content: "Data" }] }],
+      paddingTop: "0",
+      paddingBottom: null,
+    });
+
+    expect(result.paddingTop).toBe("0");
+    expect(result.paddingBottom).toBeUndefined();
+  });
+});

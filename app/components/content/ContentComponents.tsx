@@ -18,6 +18,7 @@ import { EmailCapture } from "./emailCapture/EmailCapture";
 import Table from "./Table";
 import { Badge } from "./Badge";
 import { type IconName } from "../common/utils";
+import { getHeroBandPadding } from "./getHeroBandPadding";
 
 function getContentBackgroundColor(el: StrapiContentComponent): string {
   if ("contentBackgroundColor" in el) {
@@ -171,54 +172,54 @@ function ContentComponents({
 }: PageContentProps) {
   if (content.length === 0) return [];
 
-  const nodes = content
-    .filter((el) => el.__component !== "page.array-summary")
-    .map((el, contentIndex) => {
-      if (managedByParent) {
-        return (
-          <div
-            key={`${el.__component}_${el.id}`}
-            className={classNames(className, {
-              "md:px-kern-space-x-large px-kern-space-large hub-card":
-                el.__component === "page.box" &&
-                el.contentBackgroundColor !== "white" &&
-                isHubPage,
-              "hub-card-not-first":
-                el.__component === "page.box" &&
-                el.contentBackgroundColor !== "white" &&
-                isHubPage &&
-                contentIndex > 0,
-              [getContentBackgroundColor(el)]: isHubPage,
-            })}
-          >
-            {cmsToReact(el, { inFlow: true })}
-          </div>
-        );
-      }
+  const sections = content.filter(
+    (el) => el.__component !== "page.array-summary",
+  );
+  const heroBandPadding = getHeroBandPadding(sections);
 
+  const nodes = sections.map((el, contentIndex) => {
+    if (managedByParent) {
       return (
-        <GridSection
-          pt={getPaddingTop(el)}
-          pb={getPaddingBottom(el)}
+        <div
           key={`${el.__component}_${el.id}`}
-          className={getSectionBackgroundColor(el)}
+          className={classNames(className, {
+            "md:px-kern-space-x-large px-kern-space-large hub-card":
+              el.__component === "page.box" &&
+              el.contentBackgroundColor !== "white" &&
+              isHubPage,
+            "hub-card-not-first":
+              el.__component === "page.box" &&
+              el.contentBackgroundColor !== "white" &&
+              isHubPage &&
+              contentIndex > 0,
+            [getContentBackgroundColor(el)]: isHubPage,
+          })}
         >
-          <Grid
-            background={{
-              mdColumn: { start: 1, span: 8 },
-              lgColumn: { start: 2, span: 10 },
-              xlColumn: { start: 2, span: 10 },
-              className: classNames(
-                getContentBackgroundColor(el),
-                "rounded-lg",
-              ),
-            }}
-          >
-            {cmsToReact(el, { inFlow: false })}
-          </Grid>
-        </GridSection>
+          {cmsToReact(el, { inFlow: true })}
+        </div>
       );
-    });
+    }
+
+    return (
+      <GridSection
+        pt={heroBandPadding[contentIndex]?.pt ?? getPaddingTop(el)}
+        pb={heroBandPadding[contentIndex]?.pb ?? getPaddingBottom(el)}
+        key={`${el.__component}_${el.id}`}
+        className={classNames("content-section", getSectionBackgroundColor(el))}
+      >
+        <Grid
+          background={{
+            mdColumn: { start: 1, span: 8 },
+            lgColumn: { start: 2, span: 10 },
+            xlColumn: { start: 2, span: 10 },
+            className: classNames(getContentBackgroundColor(el), "rounded-lg"),
+          }}
+        >
+          {cmsToReact(el, { inFlow: false })}
+        </Grid>
+      </GridSection>
+    );
+  });
 
   return nodes;
 }

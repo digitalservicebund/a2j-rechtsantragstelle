@@ -40,6 +40,9 @@ const Box = ({
     ? `box-label-${identifier?.toLowerCase() ?? id}`
     : undefined;
 
+  const hasHeader = Boolean(label ?? heading ?? subline ?? content);
+  const hasItems = arrayIsNonEmpty(items);
+
   const contentBlock = (
     <div className="flex flex-col">
       <div className="flex flex-col gap-kern-space-default">
@@ -72,9 +75,12 @@ const Box = ({
             content
           ))}
       </div>
-      {arrayIsNonEmpty(items) && (
+      {hasItems && (
         <div
-          className="flex flex-col justify-start align-start gap-kern-space-x-large pt-kern-space-x-large"
+          className={classNames(
+            "flex flex-col justify-start align-start gap-kern-space-x-large",
+            { "pt-kern-space-x-large": hasHeader },
+          )}
           data-testid="box-item-container"
         >
           {items.map((item) => (
@@ -83,7 +89,11 @@ const Box = ({
         </div>
       )}
       {arrayIsNonEmpty(buttons) && (
-        <ButtonContainer className="kern-button-group pt-kern-space-default">
+        <ButtonContainer
+          className={classNames("kern-button-group", {
+            "pt-kern-space-default": hasHeader || hasItems,
+          })}
+        >
           {buttons.map((button) => (
             <Button
               key={button.text ?? button.href}

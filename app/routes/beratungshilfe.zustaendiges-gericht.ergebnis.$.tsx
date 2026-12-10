@@ -38,8 +38,9 @@ export const loader = async ({ params }: LoaderFunctionArgs) => {
 export const Component = () => {
   const { court, content } = useLoaderData<typeof loader>();
 
+  // 56 plus the last CMS section's 24 gives the 80px above the footer
   return (
-    <GridSection pt="48" pb="40" className="bg-kern-neutral-025">
+    <GridSection pt="48" pb="56" className="bg-kern-neutral-025">
       <Grid>
         <GridItem
           mdColumn={{ start: 1, span: 8 }}
