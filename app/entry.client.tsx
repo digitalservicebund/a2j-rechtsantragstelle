@@ -9,7 +9,7 @@ const { SENTRY_DSN } = config();
 // Ignore a few common errors that are not useful to track
 const SENTRY_IGNORE_ERRORS = ["Error in input stream", "Load failed"];
 
-if (SENTRY_DSN !== undefined) {
+if (SENTRY_DSN !== undefined && !Sentry.isInitialized()) {
   Sentry.init({
     ...sentrySharedConfig,
     tracePropagationTargets: [/^\/[^/]*/], //  enable trace propagation for all relative paths on same domain
