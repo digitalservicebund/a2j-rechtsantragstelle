@@ -226,8 +226,8 @@ importers:
         specifier: ^11.24.0
         version: 11.24.0(@react-router/node@8.5.3)(react-router@8.5.3)(react@19.3.1)
       '@sentry/vite-plugin':
-        specifier: ^11.23.0
-        version: 11.23.0
+        specifier: ^11.24.0
+        version: 11.24.0
       axios:
         specifier: ^1.22.0
         version: 1.22.0(debug@4.4.3)
@@ -1873,18 +1873,6 @@ packages:
     resolution: {integrity: sha512-BDfNBIo9TNcoLFz1Fa0Ca0CB6OAbDsZNdyibxWsXdmDviGsFUy8zopbR5/AbpZPpLY/pJtLJlywgFxXq4jnfvQ==}
     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
 
-  '@sentry/bundler-plugins@11.23.0':
-    resolution: {integrity: sha512-nlEcNMEtHKV22xj+NyRKGqV9TZd0fTpjOPzzjPsRMaCFtFsgajyOHswkp6a9w4GN16EAomggaBPAG4ii9sthxw==}
-    engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
-    peerDependencies:
-      rollup: '>=3.2.0'
-      webpack: '>=5.1.0'
-    peerDependenciesMeta:
-      rollup:
-        optional: true
-      webpack:
-        optional: true
-
   '@sentry/bundler-plugins@11.24.0':
     resolution: {integrity: sha512-6MHOy8QzlQ6ZMo0BahyakjNAgJUFRZfs+7Vy/DvkYb7ka7al2q21BQQfXb0p1Nv6EYtGpDJLoVccngqmVOF3cQ==}
     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
@@ -1900,10 +1888,6 @@ packages:
   '@sentry/conventions@0.37.0':
     resolution: {integrity: sha512-5bJK79u1g3ATUn9pbv7v5DrBSBjc30Ae9NkjSj6YhR6PlZO80gHyppXnl7O6hsujwuRHhb9hVWIUA1dlkD1YFQ==}
     engines: {node: '>=14'}
-
-  '@sentry/core@11.23.0':
-    resolution: {integrity: sha512-P3n6gGJXkTWvymroIVaQjk5O9yMngLONxHT8kn9B2ehgLytgCi1R0wgy2EVVfVnrCSFI9OPkaxX4ZwZYGMrz0w==}
-    engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
 
   '@sentry/core@11.24.0':
     resolution: {integrity: sha512-iDz/1vLF9CmJlZhhiK8I8lr6T2F0o+1A6SiniP65rnYc/3HmYJkwIeQtEGoDLN7KnHwAHH3UQKCMqz44/gzgAA==}
@@ -1957,8 +1941,8 @@ packages:
     resolution: {integrity: sha512-ZdG409H/Bi/FES6IpkYB+3UcDH9RyzwGBGpCqVrtKdrKE9dP6QWrrpDkNzSpKELCABE1qwX5XfJJEvWryMilwA==}
     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
 
-  '@sentry/vite-plugin@11.23.0':
-    resolution: {integrity: sha512-7nBEhJANpqWZc32wcPpYCTH4W47khlOVxoHiu9X8UM0G//AJfEIuJCCoIPc5vvfBDJhBEO/1sCNcYXW8xtdT/A==}
+  '@sentry/vite-plugin@11.24.0':
+    resolution: {integrity: sha512-Tr7MjG+gfoMIlnr1mVKkkHDbQeifilBhsGncyyqGEUvf6CmHjl2tkwhvbUxB1Zgsexu0ToIrtqf8pcJWm5ECYw==}
     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
 
   '@size-limit/file@14.3.0':
@@ -2726,10 +2710,6 @@ packages:
   domutils@4.0.2:
     resolution: {integrity: sha512-qI4JLRKnSzqFqr7hAlS5xQDusBCjKSEG4t4+7aNrIQMHBcsC2TGEhuyABJdYkgSewL57PNLYEiibY2iPKhKpaA==}
     engines: {node: '>=20.19.0'}
-
-  dotenv@17.4.2:
-    resolution: {integrity: sha512-nI4U3TottKAcAD9LLud4Cb7b2QztQMUEfHbvhTH09bqXTxnSie8WnjPALV/WMCrJZ6UV/qHJ6L03OqO3LcdYZw==}
-    engines: {node: '>=12'}
 
   dotenv@18.0.10:
     resolution: {integrity: sha512-89FAA1xchzK2mxVWdr5F/0rldwiueXs6zJM86rO66EzekR1iBdiXRthyG+m5GvkJaFH3C2LESzamTkgndmLT2A==}
@@ -5314,15 +5294,6 @@ snapshots:
       '@sentry/replay': 11.24.0
       '@sentry/replay-canvas': 11.24.0
 
-  '@sentry/bundler-plugins@11.23.0':
-    dependencies:
-      '@sentry/core': 11.23.0
-      dotenv: 17.4.2
-      glob: 14.0.7
-      magic-string: 1.4.3
-      oxc-parser: 0.152.0
-      sentry: 0.50.0
-
   '@sentry/bundler-plugins@11.24.0':
     dependencies:
       '@sentry/core': 11.24.0
@@ -5332,10 +5303,6 @@ snapshots:
       sentry: 0.50.0
 
   '@sentry/conventions@0.37.0': {}
-
-  '@sentry/core@11.23.0':
-    dependencies:
-      '@sentry/conventions': 0.37.0
 
   '@sentry/core@11.24.0':
     dependencies:
@@ -5412,9 +5379,9 @@ snapshots:
       '@sentry/conventions': 0.37.0
       '@sentry/core': 11.24.0
 
-  '@sentry/vite-plugin@11.23.0':
+  '@sentry/vite-plugin@11.24.0':
     dependencies:
-      '@sentry/bundler-plugins': 11.23.0
+      '@sentry/bundler-plugins': 11.24.0
     transitivePeerDependencies:
       - rollup
       - webpack
@@ -6080,8 +6047,6 @@ snapshots:
       dom-serializer: 3.1.1
       domelementtype: 3.0.0
       domhandler: 6.0.1
-
-  dotenv@17.4.2: {}
 
   dotenv@18.0.10: {}
 
