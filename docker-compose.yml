@@ -38,6 +38,26 @@ services:
       --tls-key-file /usr/local/etc/redis/redis-server.key
       --tls-auth-clients no
 
+  valkey:
+    image: valkey/valkey:8
+    restart: always
+    depends_on:
+      cert-generator:
+        condition: service_completed_successfully
+    container_name: local-valkey
+    ports:
+      - "6381:6379"
+    volumes:
+      - ./certs:/usr/local/etc/valkey
+
+    command: >
+      valkey-server
+      --tls-port 6379
+      --port 0
+      --tls-cert-file /usr/local/etc/valkey/redis-server.crt
+      --tls-key-file /usr/local/etc/valkey/redis-server.key
+      --tls-auth-clients no
+
   s3-bucket:
     container_name: local-s3-bucket
     image: localstack/localstack:s3-latest
