@@ -11,14 +11,11 @@ const SENTRY_IGNORE_ERRORS = [
   "signature algorithm 'http://www.w3.org/2007/05/xmldsig-more#sha256-rsa-MGF1' is not supported",
 ];
 
-let sentryHasBeenInitialized = false;
-
-if (SENTRY_DSN !== undefined) {
+if (SENTRY_DSN !== undefined && !Sentry.isInitialized()) {
   Sentry.init({
     ...sentrySharedConfig,
     ignoreErrors: SENTRY_IGNORE_ERRORS,
   });
-  sentryHasBeenInitialized = true;
 }
 
 export function logWarning(message: string) {
@@ -34,7 +31,7 @@ export function logError({ message = undefined, error }: Error) {
   if (message) console.error(message, error);
   else console.error(error);
 
-  if (sentryHasBeenInitialized) {
+  if (Sentry.isInitialized()) {
     Sentry.captureException(error);
   }
 }
@@ -43,7 +40,7 @@ export function sendSentryMessage(
   message: string,
   level: Sentry.SeverityLevel,
 ): void {
-  if (sentryHasBeenInitialized) {
+  if (Sentry.isInitialized()) {
     Sentry.captureMessage(message, level);
   }
 }
