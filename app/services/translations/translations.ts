@@ -1008,6 +1008,9 @@ export const translations = {
     schmerzengeldantragInlineNoticeMaxReachedContent: {
       de: "Mit diesem Onlinedienst können Sie nicht mehr als 30 Schmerzensgeldanträge hinzufügen.",
     },
+    schmerzensgeldantragDescription: {
+      de: "Maximal 6",
+    },
     schmerzensgeldantrag: {
       de: "Schmerzensgeldantrag",
     },
