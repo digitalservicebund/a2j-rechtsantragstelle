@@ -360,13 +360,13 @@ importers:
         version: 14.3.0(size-limit@14.3.0)
       '@storybook/addon-a11y':
         specifier: ^11.0.4
-        version: 11.0.4(storybook@11.0.4)
+        version: 11.0.4(storybook@11.0.5)
       '@storybook/addon-docs':
         specifier: ^11.0.4
-        version: 11.0.4(@types/react@19.3.3)(storybook@11.0.4)
+        version: 11.0.4(@types/react@19.3.3)(storybook@11.0.5)
       '@storybook/react-vite':
         specifier: ^11.0.4
-        version: 11.0.4(@types/react-dom@19.3.0)(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)(storybook@11.0.4)(typescript@7.0.2)(vite@8.4.2)
+        version: 11.0.4(@types/react-dom@19.3.0)(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)(storybook@11.0.5)(typescript@7.0.2)(vite@8.4.2)
       '@tailwindcss/vite':
         specifier: ^4.3.5
         version: 4.3.5(vite@8.4.2)
@@ -443,8 +443,8 @@ importers:
         specifier: ^14.3.0
         version: 14.3.0
       storybook:
-        specifier: ^11.0.4
-        version: 11.0.4(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
+        specifier: ^11.0.5
+        version: 11.0.5(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
@@ -3919,8 +3919,8 @@ packages:
   std-env@4.3.0:
     resolution: {integrity: sha512-OtU/EgQ1kIm5KwqQpBC6ZEMXrZRui11w8zgfTWp8cdO9B8OaPsbA8bTHO2P+HNo1VlUTGMVBwPhydu6poeXiag==}
 
-  storybook@11.0.4:
-    resolution: {integrity: sha512-E2AU/jVZId9VIOszh3AuKg7tdygSOfop/UwUUrkGKCNNtpkyPdpjkUciz9m4gjAmDJN0th0VfRr0B6FY7OH27w==}
+  storybook@11.0.5:
+    resolution: {integrity: sha512-Qiz/9POV4OBDEPXPVE7KgRVKThXiqRZPiJ8JNyZgYqoTDb/kaNWB5xfviUUqG3E4UoIXuE+fsAgq5qutDdH0xw==}
     hasBin: true
     peerDependencies:
       '@types/react': ^18.0.0 || ^19.0.0
@@ -5617,25 +5617,25 @@ snapshots:
 
   '@standard-schema/spec@1.1.0': {}
 
-  '@storybook/addon-a11y@11.0.4(storybook@11.0.4)':
+  '@storybook/addon-a11y@11.0.4(storybook@11.0.5)':
     dependencies:
       axe-core: 4.14.1
-      storybook: 11.0.4(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
+      storybook: 11.0.5(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
 
-  '@storybook/addon-docs@11.0.4(@types/react@19.3.3)(storybook@11.0.4)':
+  '@storybook/addon-docs@11.0.4(@types/react@19.3.3)(storybook@11.0.5)':
     dependencies:
       '@mdx-js/react': 3.1.1(@types/react@19.3.3)(react@19.3.1)
       '@storybook/icons': 2.1.0(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-      storybook: 11.0.4(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
+      storybook: 11.0.5(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
       unplugin: 2.3.11
     optionalDependencies:
       '@types/react': 19.3.3
 
-  '@storybook/builder-vite@11.0.4(storybook@11.0.4)(vite@8.4.2)':
+  '@storybook/builder-vite@11.0.4(storybook@11.0.5)(vite@8.4.2)':
     dependencies:
-      storybook: 11.0.4(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
+      storybook: 11.0.5(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
       vite: 8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
 
   '@storybook/global@5.0.0': {}
@@ -5644,24 +5644,24 @@ snapshots:
     dependencies:
       react: 19.3.1
 
-  '@storybook/react-vite@11.0.4(@types/react-dom@19.3.0)(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)(storybook@11.0.4)(typescript@7.0.2)(vite@8.4.2)':
+  '@storybook/react-vite@11.0.4(@types/react-dom@19.3.0)(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)(storybook@11.0.5)(typescript@7.0.2)(vite@8.4.2)':
     dependencies:
-      '@storybook/builder-vite': 11.0.4(storybook@11.0.4)(vite@8.4.2)
-      '@storybook/react': 11.0.4(@types/react-dom@19.3.0)(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)(storybook@11.0.4)(typescript@7.0.2)
+      '@storybook/builder-vite': 11.0.4(storybook@11.0.5)(vite@8.4.2)
+      '@storybook/react': 11.0.4(@types/react-dom@19.3.0)(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)(storybook@11.0.5)(typescript@7.0.2)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-      storybook: 11.0.4(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
+      storybook: 11.0.5(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
       typescript: 7.0.2
       vite: 8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
     transitivePeerDependencies:
       - '@types/react'
       - '@types/react-dom'
 
-  '@storybook/react@11.0.4(@types/react-dom@19.3.0)(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)(storybook@11.0.4)(typescript@7.0.2)':
+  '@storybook/react@11.0.4(@types/react-dom@19.3.0)(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)(storybook@11.0.5)(typescript@7.0.2)':
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-      storybook: 11.0.4(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
+      storybook: 11.0.5(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
       typescript: 7.0.2
     optionalDependencies:
       '@types/react': 19.3.3
@@ -7455,7 +7455,7 @@ snapshots:
 
   std-env@4.3.0: {}
 
-  storybook@11.0.4(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1):
+  storybook@11.0.5(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1):
     dependencies:
       '@storybook/global': 5.0.0
       '@storybook/icons': 2.1.0(react@19.3.1)
