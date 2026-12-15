@@ -292,8 +292,8 @@ importers:
         specifier: ^11.0.0
         version: 11.0.0
       posthog-js:
-        specifier: 1.458.8
-        version: 1.458.8(@types/react@19.3.3)(react@19.3.1)
+        specifier: 1.458.9
+        version: 1.458.9(@types/react@19.3.3)(react@19.3.1)
       posthog-node:
         specifier: 5.74.0
         version: 5.74.0(@opentelemetry/api@1.9.1)
@@ -359,14 +359,14 @@ importers:
         specifier: ^14.3.0
         version: 14.3.0(size-limit@14.3.0)
       '@storybook/addon-a11y':
-        specifier: ^11.0.4
-        version: 11.0.4(storybook@11.0.4)
+        specifier: ^11.0.5
+        version: 11.0.5(storybook@11.0.4)
       '@storybook/addon-docs':
-        specifier: ^11.0.4
-        version: 11.0.4(@types/react@19.3.3)(storybook@11.0.4)
+        specifier: ^11.0.5
+        version: 11.0.5(@types/react@19.3.3)(storybook@11.0.4)
       '@storybook/react-vite':
-        specifier: ^11.0.4
-        version: 11.0.4(@types/react-dom@19.3.0)(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)(storybook@11.0.4)(typescript@7.0.2)(vite@8.4.2)
+        specifier: ^11.0.5
+        version: 11.0.5(@types/react-dom@19.3.0)(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)(storybook@11.0.4)(typescript@7.0.2)(vite@8.4.2)
       '@tailwindcss/vite':
         specifier: ^4.3.5
         version: 4.3.5(vite@8.4.2)
@@ -1655,8 +1655,8 @@ packages:
   '@posthog/core@1.71.5':
     resolution: {integrity: sha512-Pb4naVWUO6EwdlB1PkBp0sQxQVCTFPCYD1uHIktlIOWbsiwxz85KyHjrGMaj80evf6H4dC7IJXXMQMXi0jInSQ==}
 
-  '@posthog/core@1.73.0':
-    resolution: {integrity: sha512-6yTdmJndp9E5xWzjOeuLErAFlxvEdQQGwgnmXcZKx/lAwrULKVYNLYGmVtYU1oaCQystfnP92lUdxHDANlQc0A==}
+  '@posthog/core@1.73.1':
+    resolution: {integrity: sha512-H2R8nVswSH2SJtWgKKcrbM8uCxTSd5TazfFeydvP2FhEqCUquB0eJ/YJRFvPFi9K3YRiRPvxuUBA+i3A+2xICg==}
 
   '@posthog/types@1.428.1':
     resolution: {integrity: sha512-Aq35UVDX/fUIlsfIYtau18Rn10ZCcNy9fEwkED6GfsvCjYn+VGE1EtXj/qZN+3RmBkltBxRAzNw2XTXgxuXD7Q==}
@@ -2097,24 +2097,24 @@ packages:
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
 
-  '@storybook/addon-a11y@11.0.4':
-    resolution: {integrity: sha512-8xfQd7OPnVwWCCWOaGKn3vkIHttHJZ9Y+5Vbq16yxNcQ6IV9jhiAmvnni6kMSki+EfvDSA8q3GdeibmhplpFWA==}
+  '@storybook/addon-a11y@11.0.5':
+    resolution: {integrity: sha512-8jO/Y4x1JMP+gEIFRFx+dus85Iq1Jf/bPrdK8YvO3a1Hk/bhDBd2fR8cQX78kG3KeHMKNdaWCSA5Mw8n4KaMqQ==}
     peerDependencies:
-      storybook: ^11.0.4
+      storybook: ^11.0.5
 
-  '@storybook/addon-docs@11.0.4':
-    resolution: {integrity: sha512-j/d6nuiF6mRvtUQ8MtwSmV5iPnt2Zxo7IvMbpyEYlD2tOwN87lvAbf2IimPXzOLrZ/MAqcdLAQeLbFxOV488iA==}
+  '@storybook/addon-docs@11.0.5':
+    resolution: {integrity: sha512-MANvB0OXJ2sqKGcdX9nDe9Q1rmjSrhg+iQAysaydPDSiKQrs0M0u6xS5hdwcgzBHZcmomlqy+EtrfC4riGKvZw==}
     peerDependencies:
       '@types/react': ^18.0.0 || ^19.0.0
-      storybook: ^11.0.4
+      storybook: ^11.0.5
     peerDependenciesMeta:
       '@types/react':
         optional: true
 
-  '@storybook/builder-vite@11.0.4':
-    resolution: {integrity: sha512-odEg+ba6xyTDE6hHjb30DbrAFJZeJKartUjTc/zmBpaC4M6vNV3lLJ79Cv0ozGEZVDMDEIW0ryYY4ZH3H3AK2g==}
+  '@storybook/builder-vite@11.0.5':
+    resolution: {integrity: sha512-ItSJsFVEwtuVYb/ZJqyIwjj/tkOZePYaQXS2aJ9E+dp+9MsYyGScXRz8UPg85AJrtxdhdpdgLrvMK6guBZCcLA==}
     peerDependencies:
-      storybook: ^11.0.4
+      storybook: ^11.0.5
       vite: ^6.3.0 || ^7.0.0 || ^8.0.0
 
   '@storybook/global@5.0.0':
@@ -2125,15 +2125,15 @@ packages:
     peerDependencies:
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
 
-  '@storybook/react-vite@11.0.4':
-    resolution: {integrity: sha512-VzGJuRau4SRJ/TcS6MEtke1bOKBgkMV/2tKHttlgmOT9U0X5Vp9RMqz7KBG06kD2t9P/janSHOhrHCv4Ujgssw==}
+  '@storybook/react-vite@11.0.5':
+    resolution: {integrity: sha512-8wwJfFEXsTCf320G17ILjg0+T/AnQpnjzHNHNkfF6BZiNSAVX6DqWsVywuJnak/jzPMS+H3FHQmSDBIAFYR38A==}
     peerDependencies:
       '@joshwooding/vite-plugin-react-docgen-typescript': ^0.7.0
       react: ^18.0.0 || ^19.0.0
       react-docgen: ^8.0.2
       react-docgen-typescript: ^2.2.2
       react-dom: ^18.0.0 || ^19.0.0
-      storybook: ^11.0.4
+      storybook: ^11.0.5
       typescript: ^5.9.0 || ^6.0.0 || ^7.0.0
       vite: ^6.3.0 || ^7.0.0 || ^8.0.0
     peerDependenciesMeta:
@@ -2144,8 +2144,8 @@ packages:
       react-docgen-typescript:
         optional: true
 
-  '@storybook/react@11.0.4':
-    resolution: {integrity: sha512-Ka6mKsPVc2A4pYcNEX6IrWAqtgm88Vs2W1akp5JR1WdGOW681CKzjMYPu0L7xoy1W1QiowUqRouxjpiX1589tA==}
+  '@storybook/react@11.0.5':
+    resolution: {integrity: sha512-NgLdxWM1mtH8u+kZqsLiQYde4MQPdntd8lXywCTSMwuOJ6rOb144HInPNcLpMAQhsxj9HqHUxrqSojREOMISnw==}
     peerDependencies:
       '@types/react': ^18.0.0 || ^19.0.0
       '@types/react-dom': ^18.0.0 || ^19.0.0
@@ -2153,7 +2153,7 @@ packages:
       react-docgen: ^8.0.2
       react-docgen-typescript: ^2.2.2
       react-dom: ^18.0.0 || ^19.0.0
-      storybook: ^11.0.4
+      storybook: ^11.0.5
       typescript: ^5.9.0 || ^6.0.0 || ^7.0.0
     peerDependenciesMeta:
       '@types/react':
@@ -3624,8 +3624,8 @@ packages:
     resolution: {integrity: sha512-P1Qzj0XXZjMda74C7qiVnBG90UKNbyNUAOeQRBW8X63RsIMV57gevRqjnkELdwtZ/S2/uQFksJhmwuN8xShLPw==}
     engines: {node: ^10 || ^12 || >=14}
 
-  posthog-js@1.458.8:
-    resolution: {integrity: sha512-h7f7l+j9ZpiOhmPuufwHTtLBeWoJLhtla9T9P4D0moJ6ciHNcBWay/s0rF5uWaNxo0h/L2tbmMbrmJIroFm0lw==}
+  posthog-js@1.458.9:
+    resolution: {integrity: sha512-CAmy79oRk/PeqOcOQaY18xMMGrNEdYXsVOkJ4XXKM1R/azX/zJOTwOraDVGcGMuCl9QDhQ40emYQJ+SbHcucYw==}
     peerDependencies:
       '@types/react': '>=16.8.0'
       react: '>=16.8.0'
@@ -5226,7 +5226,7 @@ snapshots:
 
   '@posthog/browser-common@0.16.4':
     dependencies:
-      '@posthog/core': 1.73.0
+      '@posthog/core': 1.73.1
       '@posthog/types': 1.428.2
       dompurify: 3.5.0
       fflate: 0.4.9
@@ -5238,7 +5238,7 @@ snapshots:
     dependencies:
       '@posthog/types': 1.428.1
 
-  '@posthog/core@1.73.0':
+  '@posthog/core@1.73.1':
     dependencies:
       '@posthog/types': 1.428.2
 
@@ -5623,12 +5623,12 @@ snapshots:
 
   '@standard-schema/spec@1.1.0': {}
 
-  '@storybook/addon-a11y@11.0.4(storybook@11.0.4)':
+  '@storybook/addon-a11y@11.0.5(storybook@11.0.4)':
     dependencies:
       axe-core: 4.14.1
       storybook: 11.0.4(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
 
-  '@storybook/addon-docs@11.0.4(@types/react@19.3.3)(storybook@11.0.4)':
+  '@storybook/addon-docs@11.0.5(@types/react@19.3.3)(storybook@11.0.4)':
     dependencies:
       '@mdx-js/react': 3.1.1(@types/react@19.3.3)(react@19.3.1)
       '@storybook/icons': 2.1.0(react@19.3.1)
@@ -5639,7 +5639,7 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.3.3
 
-  '@storybook/builder-vite@11.0.4(storybook@11.0.4)(vite@8.4.2)':
+  '@storybook/builder-vite@11.0.5(storybook@11.0.4)(vite@8.4.2)':
     dependencies:
       storybook: 11.0.4(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
       vite: 8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
@@ -5650,10 +5650,10 @@ snapshots:
     dependencies:
       react: 19.3.1
 
-  '@storybook/react-vite@11.0.4(@types/react-dom@19.3.0)(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)(storybook@11.0.4)(typescript@7.0.2)(vite@8.4.2)':
+  '@storybook/react-vite@11.0.5(@types/react-dom@19.3.0)(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)(storybook@11.0.4)(typescript@7.0.2)(vite@8.4.2)':
     dependencies:
-      '@storybook/builder-vite': 11.0.4(storybook@11.0.4)(vite@8.4.2)
-      '@storybook/react': 11.0.4(@types/react-dom@19.3.0)(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)(storybook@11.0.4)(typescript@7.0.2)
+      '@storybook/builder-vite': 11.0.5(storybook@11.0.4)(vite@8.4.2)
+      '@storybook/react': 11.0.5(@types/react-dom@19.3.0)(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)(storybook@11.0.4)(typescript@7.0.2)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       storybook: 11.0.4(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
@@ -5663,7 +5663,7 @@ snapshots:
       - '@types/react'
       - '@types/react-dom'
 
-  '@storybook/react@11.0.4(@types/react-dom@19.3.0)(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)(storybook@11.0.4)(typescript@7.0.2)':
+  '@storybook/react@11.0.5(@types/react-dom@19.3.0)(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)(storybook@11.0.4)(typescript@7.0.2)':
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
@@ -7138,10 +7138,10 @@ snapshots:
       picocolors: 1.1.1
       source-map-js: 1.3.0
 
-  posthog-js@1.458.8(@types/react@19.3.3)(react@19.3.1):
+  posthog-js@1.458.9(@types/react@19.3.3)(react@19.3.1):
     dependencies:
       '@posthog/browser-common': 0.16.4
-      '@posthog/core': 1.73.0
+      '@posthog/core': 1.73.1
       '@posthog/types': 1.428.2
       core-js: 3.50.0
       dompurify: 3.5.0
