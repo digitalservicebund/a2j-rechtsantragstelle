@@ -92,6 +92,19 @@ describe("/action/send-rating route", () => {
     },
   );
 
+  it("keeps the redirect on the same origin for dot-segment URLs", async () => {
+    const request = new Request(
+      `http://localhost:3000/action/send-rating?url=${encodeURIComponent("/a/..//example.org")}&js=false`,
+      options,
+    );
+    const response = await action(mockRouteArgsFromRequest(request));
+    assertResponse(response);
+    expect(response.status).toEqual(302);
+    expect(response.headers.get("location")).toEqual(
+      "/example.org?wasHelpful=yes#user-feedback-banner",
+    );
+  });
+
   it("fails with 403 if the CSRF token is missing", async () => {
     const bodyWithoutCsrf = new FormData();
     bodyWithoutCsrf.append("wasHelpful", "yes");
