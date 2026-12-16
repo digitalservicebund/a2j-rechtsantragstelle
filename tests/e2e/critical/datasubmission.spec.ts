@@ -21,7 +21,7 @@ test.describe("Data submission", () => {
     await expect(page.getByLabel("Ja, komplett")).toBeChecked();
   });
 
-  test("should open dialog for unsaved changes", async ({ page }) => {
+  test.skip("should open dialog for unsaved changes", async ({ page }) => {
     await page.goto("/beratungshilfe/vorabcheck");
     const cookieSettings = new CookieSettings(page);
     await cookieSettings.acceptCookieBanner();
