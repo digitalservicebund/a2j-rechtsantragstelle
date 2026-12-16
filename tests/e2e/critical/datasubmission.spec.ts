@@ -29,6 +29,9 @@ test.describe("Data submission", () => {
     await page.locator(`button[name="_action"]`).click();
     await page.getByLabel("Ja").click();
     await page.locator(`button[name="_action"]`).click();
+    await page.waitForURL(
+      "/beratungshilfe/vorabcheck/rechtsschutzversicherung-details",
+    );
 
     await page.getByTestId("back-button").click();
 
