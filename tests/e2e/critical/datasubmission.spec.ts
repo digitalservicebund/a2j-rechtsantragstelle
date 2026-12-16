@@ -21,7 +21,7 @@ test.describe("Data submission", () => {
     await expect(page.getByLabel("Ja, komplett")).toBeChecked();
   });
 
-  test.skip("should open dialog for unsaved changes", async ({ page }) => {
+  test("should open dialog for unsaved changes", async ({ page }) => {
     await page.goto("/beratungshilfe/vorabcheck");
     const cookieSettings = new CookieSettings(page);
     await cookieSettings.acceptCookieBanner();
@@ -29,6 +29,9 @@ test.describe("Data submission", () => {
     await page.locator(`button[name="_action"]`).click();
     await page.getByLabel("Ja").click();
     await page.locator(`button[name="_action"]`).click();
+    await page.waitForURL(
+      "/beratungshilfe/vorabcheck/rechtsschutzversicherung-details",
+    );
 
     await page.getByTestId("back-button").click();
 
