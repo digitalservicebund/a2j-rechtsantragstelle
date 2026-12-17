@@ -93,7 +93,7 @@ export const nebenantragArtLabels: Record<
   ZahlungsNebenantrag["nebenantragArt"],
   string
 > = {
-  vorgerichtlicheAnwaltskosten: "vorgerichtliche Anwaltskosten",
+  vorgerichtlicheAnwaltskosten: "Vorgerichtliche Anwaltskosten",
   mahnkosten: "Mahnkosten",
   inkassokosten: "Inkassokosten",
   adressermittlungskosten: "Adressermittlungkosten",
