@@ -9,7 +9,11 @@ import { shutdownPosthog } from "./services/analytics/posthogClient.server";
 import { config } from "./services/env/public";
 import { createPinoHttpLogger } from "./services/logging/createPinoHttpLogger";
 import { createRateLimitRequestHandler } from "./services/rateLimit";
-import { getRedisInstance, quitRedis } from "./services/redis/redisClient";
+import { getRedisInstance, quitRedis } from "./services/database/redisClient";
+import {
+  getValkeyInstance,
+  quitValkey,
+} from "./services/database/valkeyClient";
 import { createPrometheusMetricsMiddleware } from "./services/logging/createPrometheusMetrics";
 
 // expressApp() itself is not hot reloaded
@@ -18,6 +22,7 @@ export const expressApp = (
   viteDevServer: ViteDevServer,
 ) => {
   const redisClient = getRedisInstance();
+  const valkeyClient = getValkeyInstance();
   const reactRouterHandler = createRequestHandler({ build }) as RequestHandler; // express 5 doesn't handle returned promises
 
   const app = express();
@@ -74,6 +79,9 @@ export const expressApp = (
       return Promise.all([
         quitRedis(redisClient, shutdownTimeoutMs).then((cmd) => {
           console.log(`✅ Redis client shut down using ${cmd}`);
+        }),
+        quitValkey(valkeyClient, shutdownTimeoutMs).then((result) => {
+          console.log(`✅ Valkey client shut down: ${result}`);
         }),
         Sentry.close(shutdownTimeoutMs).then(() => {
           console.log("✅ Sentry client shut down");

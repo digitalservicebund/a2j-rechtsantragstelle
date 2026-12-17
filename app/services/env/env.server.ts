@@ -13,6 +13,7 @@ type Config = {
   GERICHTSFINDER_ENCRYPTION_KEY: string;
   GERICHTSFINDER_ENCRYPTION_KEY_OLD: string;
   REDIS_URI: string;
+  VALKEY_URI: string;
   COOKIE_SESSION_SECRET: string;
   CONTENT_FILE_PATH: string;
   CSP_REPORT_URI?: string;
@@ -61,6 +62,8 @@ export function config(): Config {
       ) ?? "",
     REDIS_URI:
       readSecretOrEnvVar("/etc/redis-credentials/uri", "REDIS_URI") ?? "",
+    VALKEY_URI:
+      readSecretOrEnvVar("/etc/valkey-credentials/uri", "VALKEY_URI") ?? "",
     COOKIE_SESSION_SECRET:
       readSecretOrEnvVar(
         "/etc/cookie-session-secret/password",

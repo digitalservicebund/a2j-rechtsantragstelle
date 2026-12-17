@@ -12,7 +12,7 @@ import {
   getDataForSession,
   setDataForSession,
   updateDataForSession,
-} from "./redis";
+} from "./storage";
 import { CSRFKey } from "~/services/security/csrf/csrfKey";
 import { getCSRFFromSession } from "~/services/security/csrf/getCSRFFromSession.server";
 import { getFeedbackData } from "~/services/feedback/getFeedbackData";
