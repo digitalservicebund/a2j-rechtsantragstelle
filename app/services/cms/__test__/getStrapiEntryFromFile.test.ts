@@ -11,6 +11,13 @@ import { getStrapiEntryFromFile } from "~/services/cms/getStrapiEntryFromFile";
 
 vi.mock("node:fs");
 
+const page = (flowId: string) => ({
+  stepId: "/step",
+  locale: "de",
+  pageType: "form",
+  flow_id: { flowId },
+});
+
 describe("services/cms", () => {
   describe("getStrapiEntryFromFile", () => {
     const pageHeader = getStrapiPageHeader();
@@ -56,7 +63,8 @@ describe("services/cms", () => {
         }),
       ],
       translations: [],
-    } satisfies StrapiSchemas;
+      // Content built before Flow Pages existed has no "flow-pages" key
+    } satisfies Omit<StrapiSchemas, "flow-pages">;
     vi.mocked(fs.readFileSync).mockReturnValue(JSON.stringify(fileContent));
 
     test("returns an entry", async () => {
@@ -124,6 +132,12 @@ describe("services/cms", () => {
       expect(results).toEqual(fileContent["form-flow-pages"]);
     });
 
+    it("treats a missing flow-pages key as empty", async () => {
+      expect(
+        await getStrapiEntryFromFile({ apiId: "flow-pages", locale: "de" }),
+      ).toStrictEqual([]);
+    });
+
     it("returns empty array without matches", async () => {
       expect(
         await getStrapiEntryFromFile({
@@ -132,6 +146,40 @@ describe("services/cms", () => {
           locale: "de",
         }),
       ).toStrictEqual([]);
+    });
+  });
+
+  describe("getStrapiEntryFromFile with a single relation", () => {
+    beforeEach(() => {
+      vi.resetModules();
+      vi.mocked(fs.readFileSync).mockReturnValue(
+        JSON.stringify({
+          "flow-pages": [
+            page("/beratungshilfe/antrag"),
+            page("/fluggastrechte/formular"),
+          ],
+        }),
+      );
+    });
+
+    it("can filter by a nested property of a single relation", async () => {
+      // Fresh module, so the content above is read instead of the cached file
+      const { getStrapiEntryFromFile: getEntry } =
+        await import("~/services/cms/getStrapiEntryFromFile");
+
+      expect(
+        await getEntry({
+          apiId: "flow-pages",
+          filters: [
+            {
+              field: "flow_id",
+              nestedField: "flowId",
+              value: "/fluggastrechte/formular",
+            },
+          ],
+          locale: "*",
+        }),
+      ).toEqual([page("/fluggastrechte/formular")]);
     });
   });
 });

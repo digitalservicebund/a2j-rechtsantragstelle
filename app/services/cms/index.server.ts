@@ -121,12 +121,36 @@ export const fetchPage = (slug: string) =>
     { field: "slug", value: slug },
   ]);
 
-export const fetchFlowPage = <T extends FlowPageId>(
+const PAGE_TYPES = {
+  "form-flow-pages": "form",
+  "vorab-check-pages": "vorabcheck",
+  "result-pages": "result",
+} as const satisfies Record<FlowPageId, string>;
+
+// Reads Form Pages first and falls back to the old collection until the switch-over
+export const fetchFlowPage = async <T extends FlowPageId>(
   collection: T,
   flowId: FlowId,
   stepId: string,
-): Promise<StrapiSchemasOutput[T][number]> =>
-  fetchCollectionEntry(collection, P_LEVEL_FLOW_PAGES, [
+): Promise<StrapiSchemasOutput[T][number]> => {
+  const entries = await getStrapiEntry({
+    apiId: "flow-pages",
+    pLevel: P_LEVEL_FLOW_PAGES,
+    filters: [
+      { field: "pageType", value: PAGE_TYPES[collection] },
+      { field: "stepId", value: stepId },
+      { field: "flow_id", nestedField: "flowId", value: flowId },
+    ],
+  });
+  // Strapi without Form Pages answers with [null]
+  const flowPages = entries.filter((entry) => entry !== null);
+  if (flowPages.length > 0) {
+    const [flowPage] = await strapiSchemas["flow-pages"].parseAsync(flowPages);
+    return flowPage as StrapiSchemasOutput[T][number];
+  }
+
+  return fetchCollectionEntry(collection, P_LEVEL_FLOW_PAGES, [
     { field: "stepId", value: stepId },
     { field: "flow_ids", nestedField: "flowId", value: flowId },
   ]);
+};
