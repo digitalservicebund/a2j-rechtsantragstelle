@@ -11,6 +11,12 @@
     "publisher": "Simon Nyberg",
     "direct": true
   },
+  "@valkey/valkey-glide": {
+    "licenses": "Apache-2.0",
+    "repository": "https://github.com/valkey-io/valkey-glide",
+    "publisher": "Valkey GLIDE Maintainers",
+    "direct": true
+  },
   "fuse.js": {
     "licenses": "Apache-2.0",
     "repository": "https://github.com/krisk/Fuse",
@@ -132,12 +138,6 @@
     "licenses": "MIT",
     "repository": "https://github.com/remarkablemark/html-react-parser",
     "publisher": "Mark",
-    "direct": true
-  },
-  "ioredis": {
-    "licenses": "MIT",
-    "repository": "https://github.com/redis/ioredis",
-    "publisher": "Zihua Li",
     "direct": true
   },
   "lodash": {

@@ -9,6 +9,7 @@
 - 2025-04-04: Edited (Added chronological status)
 - 2025-04-08: Edited (Added Bucket Flooding section)
 - 2025-05-06: Edited (Edited & renamed `Bucket Flooding` to `Bucket Security`)
+- 2026-12-18: Edited (Redis replaced by Valkey, see ADR 0035)
 
 ## Context
 
@@ -19,13 +20,13 @@ When users fill out an Antrag, oftentimes they will need to upload additional do
 
 ## Proposal
 
-We store the actual file in bucket storage, and the accompanying metadata along with the user's session data in Redis. The flow might look something like this:
+We store the actual file in bucket storage, and the accompanying metadata along with the user's session data in Valkey. The flow might look something like this:
 
 1. User clicks upload button. API request to bucket storage is made with the file and session ID/some hash of the current session to link the two together.
    1. Upon failure, display error to user
-   2. Upon success, store returned entity ID along with file metadata in an array, something like `filesUploaded`, alongside Antrag data in Redis.
+   2. Upon success, store returned entity ID along with file metadata in an array, something like `filesUploaded`, alongside Antrag data in Valkey.
 2. On the Preview Page, files are retrieved via their entity IDs from bucket storage, merged into the PDF and displayed to the user for verification.
-3. If a user deletes a file, make an API delete request, and upon success, erase the matching entry in the Redis/user data
+3. If a user deletes a file, make an API delete request, and upon success, erase the matching entry in the Valkey/user data
 
 ## File Expiration problem
 
@@ -35,8 +36,8 @@ We need a way to expire the user-uploaded files at the same time that their sess
 
 To think about later:
 
-- [Redis Pub/Sub client listening to EXPIRY events](https://redis.io/docs/latest/develop/use/keyspace-notifications/#timing-of-expired-events); upon EXPIRY, delete any associated files in bucket storage
-  - Could live in the app as a singleton service that listens to Redis expiration events
+- [Valkey Pub/Sub client listening to EXPIRY events](https://redis.io/docs/latest/develop/use/keyspace-notifications/#timing-of-expired-events); upon EXPIRY, delete any associated files in bucket storage
+  - Could live in the app as a singleton service that listens to Valkey expiration events
 
 ## Bucket security / Known issues
 
@@ -50,11 +51,11 @@ The only way to restrict a buckets size is via the OTC API. There is also no way
 
 ## Alternatives considered
 
-We considered simply storing the file in Redis, but ultimately decided against it because:
+We considered simply storing the file in Valkey, but ultimately decided against it because:
 
 - Cache hits/page loads with blob data would be really slow
-- Redis memory is limited as-is, and we'd probably have to find a way to compress or snapshot our data to avoid this
-- Migrating from Redis -> a relational database (like when we start handling user accounts) is painful, but migrating from bucket storage is not
+- Valkey memory is limited as-is, and we'd probably have to find a way to compress or snapshot our data to avoid this
+- Migrating from Valkey -> a relational database (like when we start handling user accounts) is painful, but migrating from bucket storage is not
 
 ## Consequences
 
