@@ -12,7 +12,6 @@ type Config = {
   CMS_MEDIA_STORAGE_URL?: string;
   GERICHTSFINDER_ENCRYPTION_KEY: string;
   GERICHTSFINDER_ENCRYPTION_KEY_OLD: string;
-  REDIS_URI: string;
   VALKEY_URI: string;
   COOKIE_SESSION_SECRET: string;
   CONTENT_FILE_PATH: string;
@@ -60,8 +59,6 @@ export function config(): Config {
         "/etc/courtdata-secrets/password-old",
         "GERICHTSFINDER_ENCRYPTION_KEY_OLD",
       ) ?? "",
-    REDIS_URI:
-      readSecretOrEnvVar("/etc/redis-credentials/uri", "REDIS_URI") ?? "",
     VALKEY_URI:
       readSecretOrEnvVar("/etc/valkey-credentials/uri", "VALKEY_URI") ?? "",
     COOKIE_SESSION_SECRET:
