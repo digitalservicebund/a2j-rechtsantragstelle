@@ -142,6 +142,16 @@ describe("valkeyClient", () => {
       );
     });
 
+    it("allows commands 2s instead of glide's 250ms default, so a reconnect does not fail user requests", async () => {
+      createClient.mockResolvedValue(
+        makeFakeClient() as unknown as GlideClient,
+      );
+      await getValkeyInstance();
+      expect(createClient).toHaveBeenCalledWith(
+        expect.objectContaining({ requestTimeout: 2000 }),
+      );
+    });
+
     it("reuses the same client across calls", async () => {
       createClient.mockResolvedValue(
         makeFakeClient() as unknown as GlideClient,

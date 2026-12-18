@@ -39,6 +39,8 @@ export function createValkeyClient({ url }: ValkeyClientProps) {
         addresses: [{ host, port }],
         ...connectionOptions,
         lazyConnect: true,
+        // glide's default of 250ms (including reconnects) would turn short blips into failed user requests
+        requestTimeout: 2000,
         // Self-signed certificates are accepted
         advancedConfiguration: {
           tlsAdvancedConfiguration: { insecure: true },
