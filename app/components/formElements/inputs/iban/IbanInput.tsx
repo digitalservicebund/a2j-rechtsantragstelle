@@ -30,6 +30,7 @@ const IbanInput = (
         mask={"**** **** **** **** **** **** **** **** **"}
         prepareChar={(str) => str.toUpperCase()}
         ariaDescribedBy="bankName"
+        ignoreWhitespace
         {...props}
       />
 

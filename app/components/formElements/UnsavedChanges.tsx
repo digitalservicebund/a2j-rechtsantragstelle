@@ -89,7 +89,14 @@ function isAnyVisibleFieldDirty(form: FormApi<any>): boolean {
           )?.value ?? "")
         : element.value;
 
-    if ((form.getInputProps(name).defaultValue ?? "") !== currentValue) {
+    const defaultValue = String(form.getInputProps(name).defaultValue ?? "");
+
+    // Masked inputs (e.g. IBAN) display the stored value with spaces added
+    const ignoreWhitespace = "ignoreWhitespace" in element.dataset;
+    const normalize = (value: string) =>
+      ignoreWhitespace ? value.replaceAll(/\s/g, "") : value;
+
+    if (normalize(defaultValue) !== normalize(currentValue)) {
       return true;
     }
   }
