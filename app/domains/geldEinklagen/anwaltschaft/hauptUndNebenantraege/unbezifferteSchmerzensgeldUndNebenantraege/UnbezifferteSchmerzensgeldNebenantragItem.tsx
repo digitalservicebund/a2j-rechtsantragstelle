@@ -86,6 +86,10 @@ export const UnbezifferteSchmerzensgeldNebenantragItem = ({
       heading={translations.geldEinklagenAnwaltschaft.nebenantrag.de}
       headingId={`schmerzensgeld-nebenantrag-heading-${parentArrayItemIndex}`}
       headingSuffix=" - Optional"
+      subtitle={
+        translations.geldEinklagenAnwaltschaft.schmerzensgeldantragDescription
+          .de
+      }
       items={items.map((entry, index) => {
         const itemBetrag = formatBetragSuffix(
           entry.schmerzengeldNebenantragBetrag,
