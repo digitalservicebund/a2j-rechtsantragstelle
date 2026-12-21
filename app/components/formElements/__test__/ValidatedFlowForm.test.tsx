@@ -23,6 +23,7 @@ import { getStrapiAutoSuggestionInputComponent } from "tests/factories/cmsModels
 import { autoSuggestStringRequiredSchema } from "~/services/validation/autoSuggest";
 import * as useDataListOptions from "~/components/formElements/inputs/autoSuggest/hooks/useDataListOptions";
 import { getDataListOptions } from "~/services/dataListOptions/getDataListOptions";
+import { formatIban, ibanSchema } from "~/services/validation/iban";
 
 vi.mock("react-router", async () => {
   const actual = await vi.importActual("react-router");
@@ -786,6 +787,46 @@ describe("ValidatedFlowForm", () => {
       });
       await waitFor(() => getByText("Deutsch"));
       fireEvent.click(getByText("Deutsch"));
+      fireEvent.click(getByText("BACK"));
+
+      await waitFor(() => {
+        expect(getByRole("dialog")).toBeInTheDocument();
+      });
+    });
+  });
+
+  describe("IbanInput Component", () => {
+    beforeAll(() => {
+      mockGetPageConfigOrArrayPageByPathname({ inputName: ibanSchema });
+    });
+    const { component } = getStrapiInputComponent({
+      code: "invalid_iban_format",
+      text: "Please enter a valid IBAN.",
+    });
+    const storedIban = "DE02120300000000202051";
+
+    it("should not open a modal when the stored IBAN is unchanged but displayed with mask spaces", async () => {
+      const { getByText, getByRole, queryByRole } = renderValidatedFlowForm(
+        [component],
+        { inputName: storedIban },
+      );
+
+      expect(getByRole("textbox")).toHaveValue(formatIban(storedIban));
+      fireEvent.click(getByText("BACK"));
+
+      await waitFor(() => {
+        expect(queryByRole("dialog")).not.toBeInTheDocument();
+      });
+    });
+
+    it("should open a modal in case change the value but it clicks on the back button", async () => {
+      const { getByText, getByRole } = renderValidatedFlowForm([component], {
+        inputName: storedIban,
+      });
+
+      fireEvent.input(getByRole("textbox"), {
+        target: { value: "DE89 3704 0044 0532 0130 00" },
+      });
       fireEvent.click(getByText("BACK"));
 
       await waitFor(() => {
