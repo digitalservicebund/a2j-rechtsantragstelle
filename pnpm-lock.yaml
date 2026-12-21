@@ -211,20 +211,20 @@ importers:
         specifier: 0.16.1
         version: 0.16.1
       '@react-router/express':
-        specifier: 8.5.4
-        version: 8.5.4(express@5.3.0)(react-router@8.5.4)(typescript@7.0.2)
+        specifier: 8.5.5
+        version: 8.5.5(express@5.3.0)(react-router@8.5.5)(typescript@7.0.2)
       '@react-router/node':
-        specifier: 8.5.4
-        version: 8.5.4(react-router@8.5.4)(typescript@7.0.2)
+        specifier: 8.5.5
+        version: 8.5.5(react-router@8.5.5)(typescript@7.0.2)
       '@remix-run/form-data-parser':
         specifier: ^1.1.3
         version: 1.1.3
       '@rvf/react-router':
         specifier: ^8.2.1
-        version: 8.2.1(@types/react@19.3.4)(react-dom@19.3.1)(react-router@8.5.4)(react@19.3.1)(scheduler@0.28.0)
+        version: 8.2.1(@types/react@19.3.4)(react-dom@19.3.1)(react-router@8.5.5)(react@19.3.1)(scheduler@0.28.0)
       '@sentry/react-router':
         specifier: ^11.27.0
-        version: 11.27.0(@react-router/node@8.5.4)(react-router@8.5.4)(react@19.3.1)
+        version: 11.27.0(@react-router/node@8.5.5)(react-router@8.5.5)(react@19.3.1)
       '@sentry/vite-plugin':
         specifier: ^11.27.0
         version: 11.27.0
@@ -316,8 +316,8 @@ importers:
         specifier: ^7.6.1
         version: 7.6.1(react@19.3.1)
       react-router:
-        specifier: 8.5.4
-        version: 8.5.4(@types/react-dom@19.3.0)(@types/react@19.3.4)(react-dom@19.3.1)(react@19.3.1)
+        specifier: 8.5.5
+        version: 8.5.5(@types/react-dom@19.3.0)(@types/react@19.3.4)(react-dom@19.3.1)(react@19.3.1)
       react-select:
         specifier: ^5.10.2
         version: 5.10.2(@types/react@19.3.4)(react-dom@19.3.1)(react@19.3.1)
@@ -350,11 +350,11 @@ importers:
         specifier: ^1.66.0
         version: 1.66.0
       '@react-router/dev':
-        specifier: 8.5.4
-        version: 8.5.4(babel-plugin-macros@3.1.0)(react-router@8.5.4)(typescript@7.0.2)(vite@8.4.3)
+        specifier: 8.5.5
+        version: 8.5.5(babel-plugin-macros@3.1.0)(react-router@8.5.5)(typescript@7.0.2)(vite@8.4.3)
       '@react-router/fs-routes':
-        specifier: 8.5.4
-        version: 8.5.4(@react-router/dev@8.5.4)(typescript@7.0.2)
+        specifier: 8.5.5
+        version: 8.5.5(@react-router/dev@8.5.5)(typescript@7.0.2)
       '@rvf/react':
         specifier: ^8.1.4
         version: 8.1.4(@types/react@19.3.4)(react-dom@19.3.1)(react@19.3.1)(scheduler@0.28.0)
@@ -1698,14 +1698,14 @@ packages:
   '@protobufjs/utf8@1.1.2':
     resolution: {integrity: sha512-b1UQwcEZ4yCnMCD8DAL1VlbvBJE9/IX4FTIp7BG1xYpf29SLazLSrqUkj4w7Y5y7cCVP6E5tcqqcI0xemPkHug==}
 
-  '@react-router/dev@8.5.4':
-    resolution: {integrity: sha512-8Cl7femOjF0A1mnr8oExqnDy5zWCbe7FAvVj9PR7Syvjq7ooSwCoPnoLzD6wgkI3pAqnnRPYXEnD1SAUqhcc/g==}
+  '@react-router/dev@8.5.5':
+    resolution: {integrity: sha512-GrTzvkX3Zyj3WA9GlrM7U+dlWJ7A0rUmntkEVtogPydVInqKiEOY0d+zD0Uo58mw8JBlcGwN3FPnsYVzFa6q7w==}
     engines: {node: '>=22.22.0'}
     hasBin: true
     peerDependencies:
-      '@react-router/serve': ^8.5.4
+      '@react-router/serve': ^8.5.5
       '@vitejs/plugin-rsc': ~0.5.38
-      react-router: ^8.5.4
+      react-router: ^8.5.5
       react-server-dom-webpack: ^19.2.7
       typescript: ^5.1.0 || ^6.0.0 || ^7.0.0
       vite: ^7.0.0 || ^8.0.0
@@ -1722,32 +1722,32 @@ packages:
       wrangler:
         optional: true
 
-  '@react-router/express@8.5.4':
-    resolution: {integrity: sha512-brqDBawYmrvn0BcD4uCaV9AxQdWRo46XO3BvWscLIfjAi53yVnSsgyKRBvsQF/v7sSPqK4zTeDKwT3OXfoFaKw==}
+  '@react-router/express@8.5.5':
+    resolution: {integrity: sha512-zahOC/IzSqUifwndVlxLGjnc34teY2NXELOAfrs3xA+bqgmabRjKUQxkxgO2MC+i9zx1bOJyOSJ0tWTPQ9uGMQ==}
     engines: {node: '>=22.22.0'}
     peerDependencies:
       express: ^4.22.2 || ^5
-      react-router: 8.5.4
+      react-router: 8.5.5
       typescript: ^5.1.0 || ^6.0.0 || ^7.0.0
     peerDependenciesMeta:
       typescript:
         optional: true
 
-  '@react-router/fs-routes@8.5.4':
-    resolution: {integrity: sha512-P+p4jjNb6i9syihIdL2gUKzz+hAhhilKoKkRIsEzzUjDWrYWYxv8zkbG5IF9VK7oNd4ExgFzUN8Ecwm7xmOxYA==}
+  '@react-router/fs-routes@8.5.5':
+    resolution: {integrity: sha512-rxXTEfp2LM4NHjHUasP9z4nDzHbozaFA1Lf0gZof4mfOwccmUGbirVN4A791WKjO8cB3LqlfhZUFK78EXMz3Eg==}
     engines: {node: '>=22.22.0'}
     peerDependencies:
-      '@react-router/dev': ^8.5.4
+      '@react-router/dev': ^8.5.5
       typescript: ^5.1.0 || ^6.0.0 || ^7.0.0
     peerDependenciesMeta:
       typescript:
         optional: true
 
-  '@react-router/node@8.5.4':
-    resolution: {integrity: sha512-6nTVqUJcL6dyKFUusdfAMlfbrU3U3i0QKOSSbQbivMgs+zmY032tO/Id2UAjsS4oRJszL8lEMPhTzme7E1//fA==}
+  '@react-router/node@8.5.5':
+    resolution: {integrity: sha512-+ZEEl6OHtw8Wj2OieiKt/dnVockL3fyJMSQAkwk9Httbbnl/mzK1BgLXd/K4dPggq2c6B0gVcHF7zZrkrWJEXw==}
     engines: {node: '>=22.22.0'}
     peerDependencies:
-      react-router: 8.5.4
+      react-router: 8.5.5
       typescript: ^5.1.0 || ^6.0.0 || ^7.0.0
     peerDependenciesMeta:
       typescript:
@@ -1763,8 +1763,8 @@ packages:
     resolution: {integrity: sha512-1Uqf732H75dYLCr1TAl8Iohy3QO86WU7SC5zZrOqqQYfgIKBCd+Z+2q/rO21XpwqjPYGLdOCHnQep96xdRsCUA==}
     engines: {bun: '>=1.4.3'}
 
-  '@remix-run/node-fetch-server@0.14.2':
-    resolution: {integrity: sha512-1cpM/f5i1ka/9CUMBwZXZp7Bn92x8VQjzg+F4eEe88DlVdNHkAKrf/vvbZoYgdkfy2bWHtGC6LQGLmojEqOF4Q==}
+  '@remix-run/node-fetch-server@1.2.0':
+    resolution: {integrity: sha512-+TCBMOsMqRc01Tsaw2IRNvPJ2OXEOUJlYbmHm7quy1PBIL+XwfQkmU2D7Oxo2BKA8RQ6Ca3G7Jr2pz1Xe8zo4A==}
 
   '@remix-run/route-pattern@0.22.1':
     resolution: {integrity: sha512-czdGJWh09Lapvcqt7Vb09KlrU2PhRJ8xQaI+AItTuD9aDJ5MAgxnS38lnys6Ll+6RJEqPiaUqTwIQhVLwFvv+w==}
@@ -3685,8 +3685,8 @@ packages:
     resolution: {integrity: sha512-QgT5//D3jfjJb6Gsjxv0Slpj23ip+HtOpnNgnb2S5zU3CB26G/IDPGoy4RJB42wzFE46DRsstbW6tKHoKbhAxw==}
     engines: {node: '>=0.10.0'}
 
-  react-router@8.5.4:
-    resolution: {integrity: sha512-3ZBpdF373JnGSbLLCleX0lLtBlazee2wglvSiyA1R0WARYs/hXHgWpkvkPBaysDYXnAYtRoaOsZtrwAV5SrQlQ==}
+  react-router@8.5.5:
+    resolution: {integrity: sha512-32uuYM/Yc647w2J5x/nbT+WNZbdoqGdUegH0Pg51nXEGdrt5VppHQzQ1V4cACcFMpdf00ohQw16eCGZwpJvATg==}
     engines: {node: '>=22.22.0'}
     peerDependencies:
       '@types/react': '>=19.2.0'
@@ -5214,15 +5214,15 @@ snapshots:
 
   '@protobufjs/utf8@1.1.2': {}
 
-  '@react-router/dev@8.5.4(babel-plugin-macros@3.1.0)(react-router@8.5.4)(typescript@7.0.2)(vite@8.4.3)':
+  '@react-router/dev@8.5.5(babel-plugin-macros@3.1.0)(react-router@8.5.5)(typescript@7.0.2)(vite@8.4.3)':
     dependencies:
       '@babel/core': 7.29.7
       '@babel/generator': 7.29.8
       '@babel/parser': 7.29.9
       '@babel/traverse': 7.29.8
       '@babel/types': 7.29.8
-      '@react-router/node': 8.5.4(react-router@8.5.4)(typescript@7.0.2)
-      '@remix-run/node-fetch-server': 0.14.2
+      '@react-router/node': 8.5.5(react-router@8.5.5)(typescript@7.0.2)
+      '@remix-run/node-fetch-server': 1.2.0
       babel-dead-code-elimination: 1.0.12
       chokidar: 5.0.0
       dedent: 1.7.2(babel-plugin-macros@3.1.0)
@@ -5236,7 +5236,7 @@ snapshots:
       picocolors: 1.1.1
       pkg-types: 2.3.3
       react-refresh: 0.18.0
-      react-router: 8.5.4(@types/react-dom@19.3.0)(@types/react@19.3.4)(react-dom@19.3.1)(react@19.3.1)
+      react-router: 8.5.5(@types/react-dom@19.3.0)(@types/react@19.3.4)(react-dom@19.3.1)(react@19.3.1)
       semver: 7.8.5
       signal-exit: 4.1.0
       tinyglobby: 0.2.17
@@ -5248,25 +5248,25 @@ snapshots:
       - babel-plugin-macros
       - supports-color
 
-  '@react-router/express@8.5.4(express@5.3.0)(react-router@8.5.4)(typescript@7.0.2)':
+  '@react-router/express@8.5.5(express@5.3.0)(react-router@8.5.5)(typescript@7.0.2)':
     dependencies:
-      '@react-router/node': 8.5.4(react-router@8.5.4)(typescript@7.0.2)
+      '@react-router/node': 8.5.5(react-router@8.5.5)(typescript@7.0.2)
       express: 5.3.0
-      react-router: 8.5.4(@types/react-dom@19.3.0)(@types/react@19.3.4)(react-dom@19.3.1)(react@19.3.1)
+      react-router: 8.5.5(@types/react-dom@19.3.0)(@types/react@19.3.4)(react-dom@19.3.1)(react@19.3.1)
     optionalDependencies:
       typescript: 7.0.2
 
-  '@react-router/fs-routes@8.5.4(@react-router/dev@8.5.4)(typescript@7.0.2)':
+  '@react-router/fs-routes@8.5.5(@react-router/dev@8.5.5)(typescript@7.0.2)':
     dependencies:
-      '@react-router/dev': 8.5.4(babel-plugin-macros@3.1.0)(react-router@8.5.4)(typescript@7.0.2)(vite@8.4.3)
+      '@react-router/dev': 8.5.5(babel-plugin-macros@3.1.0)(react-router@8.5.5)(typescript@7.0.2)(vite@8.4.3)
       minimatch: 10.2.6
     optionalDependencies:
       typescript: 7.0.2
 
-  '@react-router/node@8.5.4(react-router@8.5.4)(typescript@7.0.2)':
+  '@react-router/node@8.5.5(react-router@8.5.5)(typescript@7.0.2)':
     dependencies:
-      '@remix-run/node-fetch-server': 0.14.2
-      react-router: 8.5.4(@types/react-dom@19.3.0)(@types/react@19.3.4)(react-dom@19.3.1)(react@19.3.1)
+      '@remix-run/node-fetch-server': 1.2.0
+      react-router: 8.5.5(@types/react-dom@19.3.0)(@types/react@19.3.4)(react-dom@19.3.1)(react@19.3.1)
     optionalDependencies:
       typescript: 7.0.2
 
@@ -5281,7 +5281,7 @@ snapshots:
     dependencies:
       '@remix-run/headers': 1.1.2
 
-  '@remix-run/node-fetch-server@0.14.2': {}
+  '@remix-run/node-fetch-server@1.2.0': {}
 
   '@remix-run/route-pattern@0.22.1': {}
 
@@ -5350,12 +5350,12 @@ snapshots:
       - scheduler
       - use-sync-external-store
 
-  '@rvf/react-router@8.2.1(@types/react@19.3.4)(react-dom@19.3.1)(react-router@8.5.4)(react@19.3.1)(scheduler@0.28.0)':
+  '@rvf/react-router@8.2.1(@types/react@19.3.4)(react-dom@19.3.1)(react-router@8.5.5)(react@19.3.1)(scheduler@0.28.0)':
     dependencies:
       '@rvf/react': 8.1.4(@types/react@19.3.4)(react-dom@19.3.1)(react@19.3.1)(scheduler@0.28.0)
       '@rvf/set-get': 7.0.3
       react: 19.3.1
-      react-router: 8.5.4(@types/react-dom@19.3.0)(@types/react@19.3.4)(react-dom@19.3.1)(react@19.3.1)
+      react-router: 8.5.5(@types/react-dom@19.3.0)(@types/react@19.3.4)(react-dom@19.3.1)(react@19.3.1)
     transitivePeerDependencies:
       - '@types/react'
       - react-dom
@@ -5428,31 +5428,31 @@ snapshots:
       '@sentry/conventions': 0.38.0
       '@sentry/core': 11.27.0
 
-  '@sentry/react-router@11.27.0(@react-router/node@8.5.4)(react-router@8.5.4)(react@19.3.1)':
+  '@sentry/react-router@11.27.0(@react-router/node@8.5.5)(react-router@8.5.5)(react@19.3.1)':
     dependencies:
-      '@react-router/node': 8.5.4(react-router@8.5.4)(typescript@7.0.2)
+      '@react-router/node': 8.5.5(react-router@8.5.5)(typescript@7.0.2)
       '@sentry/browser': 11.27.0
       '@sentry/bundler-plugins': 11.27.0
       '@sentry/conventions': 0.38.0
       '@sentry/core': 11.27.0
       '@sentry/node': 11.27.0
-      '@sentry/react': 11.27.0(react-router@8.5.4)(react@19.3.1)
+      '@sentry/react': 11.27.0(react-router@8.5.5)(react@19.3.1)
       '@sentry/server-utils': 11.27.0
       react: 19.3.1
-      react-router: 8.5.4(@types/react-dom@19.3.0)(@types/react@19.3.4)(react-dom@19.3.1)(react@19.3.1)
+      react-router: 8.5.5(@types/react-dom@19.3.0)(@types/react@19.3.4)(react-dom@19.3.1)(react@19.3.1)
       sentry: 0.50.0
     transitivePeerDependencies:
       - rollup
       - webpack
 
-  '@sentry/react@11.27.0(react-router@8.5.4)(react@19.3.1)':
+  '@sentry/react@11.27.0(react-router@8.5.5)(react@19.3.1)':
     dependencies:
       '@sentry/browser': 11.27.0
       '@sentry/conventions': 0.38.0
       '@sentry/core': 11.27.0
       react: 19.3.1
     optionalDependencies:
-      react-router: 8.5.4(@types/react-dom@19.3.0)(@types/react@19.3.4)(react-dom@19.3.1)(react@19.3.1)
+      react-router: 8.5.5(@types/react-dom@19.3.0)(@types/react@19.3.4)(react-dom@19.3.1)(react@19.3.1)
 
   '@sentry/replay-canvas@11.27.0':
     dependencies:
@@ -7175,7 +7175,7 @@ snapshots:
 
   react-refresh@0.18.0: {}
 
-  react-router@8.5.4(@types/react-dom@19.3.0)(@types/react@19.3.4)(react-dom@19.3.1)(react@19.3.1):
+  react-router@8.5.5(@types/react-dom@19.3.0)(@types/react@19.3.4)(react-dom@19.3.1)(react@19.3.1):
     dependencies:
       '@remix-run/route-pattern': 0.22.1
       cookie-es: 3.1.1
