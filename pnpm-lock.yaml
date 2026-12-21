@@ -196,8 +196,8 @@ importers:
         specifier: ^0.12.2
         version: 0.12.2
       '@digitalservicebund/kern-ux-tailwind-theme':
-        specifier: ^4.2.0
-        version: 4.2.0(@kern-ux/native@2.10.1)(tailwindcss@4.3.5)
+        specifier: ^5.0.0
+        version: 5.0.0(@kern-ux/native@2.10.1)(tailwindcss@4.3.5)
       '@kern-ux/native':
         specifier: ^2.10.1
         version: 2.10.1
@@ -625,8 +625,8 @@ packages:
   '@digitalservicebund/a2j-xjustiz-bridge@0.12.2':
     resolution: {integrity: sha512-aftw8Kh6DF3d0L2ucYKxADYk2VVScv05Fji/NuPa7dQZnGInM+hEQU6Sjf1lHhNZIQNd0lAxeVTRXPE/kxlEnw==}
 
-  '@digitalservicebund/kern-ux-tailwind-theme@4.2.0':
-    resolution: {integrity: sha512-de5Wi9OGcvgyMA27CvdvFfZJkO7ZdD7cCwu63B/AGpZlFkDwxHoJ2dkqMqrmlI0LEG7qNMKvNl8u2RdvE91dAg==}
+  '@digitalservicebund/kern-ux-tailwind-theme@5.0.0':
+    resolution: {integrity: sha512-g0QGtTIY88HgIb8PJPHibK8XP6li5qCW6C8Lb9sgGMMCLVhRDPpL+xnJVwMJBqkuq0YtzEyCG3ObCOGMoXt3hQ==}
     peerDependencies:
       '@kern-ux/native': ^2.9.0
       tailwindcss: ^4.3.3
@@ -4663,7 +4663,7 @@ snapshots:
       '@standard-schema/spec': 1.1.0
       ky: 2.2.0
 
-  '@digitalservicebund/kern-ux-tailwind-theme@4.2.0(@kern-ux/native@2.10.1)(tailwindcss@4.3.5)':
+  '@digitalservicebund/kern-ux-tailwind-theme@5.0.0(@kern-ux/native@2.10.1)(tailwindcss@4.3.5)':
     dependencies:
       '@kern-ux/native': 2.10.1
       tailwindcss: 4.3.5

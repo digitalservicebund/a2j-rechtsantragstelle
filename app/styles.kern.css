@@ -10,6 +10,22 @@
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
 
+/*
+  Since v5, the KERN theme no longer overrides Tailwind's defaults.
+  Keep the values our numeric utilities and responsive variants rely on:
+  - 1 spacing unit = 1px (e.g. p-16 = 16px), matching KERN's --kern-<px> scale
+  - sm–xxl breakpoints use KERN's values (also available as kern-sm: … kern-xxl:)
+*/
+@theme inline {
+  --spacing: 0.0625rem;
+
+  --breakpoint-sm: 576px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 992px;
+  --breakpoint-xl: 1200px;
+  --breakpoint-xxl: 1600px;
+}
+
 @layer utilities {
   /* icons styling at the inline notice */
   .app-icon--info {

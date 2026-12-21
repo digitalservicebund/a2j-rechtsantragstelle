@@ -101,7 +101,7 @@ export function ResultPage() {
                 />
                 {cmsContent.hintText && (
                   <RichText
-                    className="font-medium! text-kern-static-large!"
+                    className="font-medium! text-kern-large-static!"
                     html={cmsContent.hintText.html}
                   />
                 )}
@@ -123,7 +123,7 @@ export function ResultPage() {
             <ButtonContainer>
               {back.destination && (
                 <a
-                  className="flex items-center! kern-link text-kern-static-small! no-underline! hover:underline!"
+                  className="flex items-center! kern-link text-kern-small-static! no-underline! hover:underline!"
                   href={back.destination}
                 >
                   <Icon name="arrow-back" />
@@ -132,7 +132,7 @@ export function ResultPage() {
               )}
               {cmsContent.nextLink?.url && (
                 <a
-                  className="flex items-center! kern-link text-kern-static-small! no-underline! hover:underline!"
+                  className="flex items-center! kern-link text-kern-small-static! no-underline! hover:underline!"
                   href={cmsContent.nextLink.url}
                 >
                   <Icon name="keyboard-double-arrow-left" />
