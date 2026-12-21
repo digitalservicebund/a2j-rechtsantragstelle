@@ -70,7 +70,7 @@ const SummaryOverviewBoxItem = ({
       {title && (
         <dt
           data-testid="summary-box-item-title"
-          className="kern-label text-kern-static-medium w-full"
+          className="kern-label text-kern-medium-static w-full"
           id={elementId}
         >
           {title}
@@ -79,7 +79,7 @@ const SummaryOverviewBoxItem = ({
 
       <dd
         data-testid="summary-box-item-value"
-        className="kern-body text-kern-static-medium w-full h-full"
+        className="kern-body text-kern-medium-static w-full h-full"
       >
         <SummaryValueOverflowContainer fieldItems={fieldItems}>
           {itemValue}

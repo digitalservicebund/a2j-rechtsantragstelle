@@ -35,7 +35,7 @@ export default function Footer({ showDeletionBanner = false }: FooterProps) {
             <h2 className="kern-title">
               {translations.footer.justizServices.de}
             </h2>
-            <p className="kern-body kern-body--muted text-kern-static-medium">
+            <p className="kern-body kern-body--muted text-kern-medium-static">
               {translations.footer.onlineDienste.de}
             </p>
           </div>

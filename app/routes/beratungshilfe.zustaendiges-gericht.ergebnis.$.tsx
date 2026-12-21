@@ -49,7 +49,7 @@ export const Component = () => {
           row={1}
           className="flex flex-col gap-kern-space-default lg:px-kern-space-default"
         >
-          <h1 className="text-kern-static-medium text-kern-layout-text-muted!">
+          <h1 className="text-kern-medium-static text-kern-layout-text-muted!">
             Amtsgericht finden
           </h1>
           <Heading
