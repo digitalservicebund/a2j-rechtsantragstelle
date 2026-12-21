@@ -8,6 +8,7 @@ import { StrapiResultPageSchema } from "./models/StrapiResultPage";
 import { StrapiTranslationSchema } from "./models/StrapiTranslations";
 import { StrapiVorabCheckPageSchema } from "./models/StrapiVorabCheckPage";
 import { StrapiFormFlowPageSchema } from "~/services/cms/models/StrapiFormFlowPage";
+import { StrapiFlowPageSchema } from "~/services/cms/models/StrapiFlowPage";
 
 export const entrySchemas = {
   "page-header": z.array(StrapiPageHeaderSchema),
@@ -27,6 +28,7 @@ export const collectionSchemas = {
   pages: z.array(StrapiPageSchema),
   translations: z.array(StrapiTranslationSchema),
   ...flowPageSchemas,
+  "flow-pages": z.array(StrapiFlowPageSchema),
 };
 
 export type CollectionId = keyof typeof collectionSchemas;
