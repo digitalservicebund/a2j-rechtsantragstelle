@@ -4,7 +4,7 @@ import { RedisStore, type RedisReply } from "rate-limit-redis";
 
 // rate-limit-redis only needs a RESP-compatible server, so Valkey works as its store.
 // No decoder option: SCRIPT LOAD must reply with a string.
-export const valkeySendCommand =
+const valkeySendCommand =
   (valkeyClient: Promise<GlideClient>) =>
   async (command: string, ...args: string[]) =>
     (await valkeyClient).customCommand([

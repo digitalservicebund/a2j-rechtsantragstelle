@@ -28,7 +28,7 @@ export function parseValkeyUri(uri: string) {
   };
 }
 
-export function createValkeyClient({ url }: ValkeyClientProps) {
+function createValkeyClient({ url }: ValkeyClientProps) {
   // lazyConnect: creating the client never fails because Valkey is unreachable,
   // glide connects (and reconnects) on the first command instead.
   // Parsing inside the chain turns a malformed url into a rejection instead of a crash at boot.
