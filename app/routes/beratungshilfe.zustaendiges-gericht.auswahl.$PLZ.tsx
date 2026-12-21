@@ -75,7 +75,7 @@ export default function Index() {
           xlColumn={{ start: 3, span: 8 }}
         >
           <div className="gap-kern-space-x-large flex flex-col">
-            <span className="text-kern-static-medium text-kern-layout-text-muted!">
+            <span className="text-kern-medium-static text-kern-layout-text-muted!">
               Amtsgericht finden
             </span>
             <Heading
