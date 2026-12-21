@@ -225,7 +225,7 @@ describe("BezifferterZahlungsUndNebenantragItem", () => {
       />,
     );
     expect(
-      screen.getByText("vorgerichtliche Anwaltskosten", {
+      screen.getByText("Vorgerichtliche Anwaltskosten", {
         selector: "strong",
       }),
     ).toBeInTheDocument();

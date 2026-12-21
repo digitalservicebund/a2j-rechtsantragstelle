@@ -14,7 +14,7 @@ import { getOrderedKlageParties } from "../../shared/klageParties/klagePartyOrde
 const BASE_URL_SCHMERZENGELD_ANTRAG =
   "/geld-einklagen/anwaltschaft/haupt-und-nebenantraege/unbezifferte-schmerzensgeld-und-nebenantraege/schmerzensgeldantraege";
 
-const MAX_SCHMERZENGELD_ANTRAG_ITEMS = 30;
+const MAX_SCHMERZENGELD_ANTRAG_ITEMS = 31;
 
 const focusStorageKey = "focus-schmerzengeldantrag";
 
