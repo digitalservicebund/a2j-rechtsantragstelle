@@ -229,8 +229,8 @@ importers:
         specifier: ^11.28.0
         version: 11.28.0
       '@valkey/valkey-glide':
-        specifier: ^2.6.0
-        version: 2.6.0
+        specifier: ^2.7.0
+        version: 2.7.0
       axios:
         specifier: ^1.22.0
         version: 1.22.0(debug@4.4.3)
@@ -2533,42 +2533,47 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@valkey/valkey-glide-darwin-arm64@2.6.0':
-    resolution: {integrity: sha512-AUrmRaOjov5D9+eqgwj3MrHlzg39dNA1PbkxjZwyi1qLuCtorD2UGpF96pqQ3y6HbIjH45+AZioP13tjlx1I6Q==}
+  '@valkey/valkey-glide-darwin-arm64@2.7.0':
+    resolution: {integrity: sha512-R2s5wyWM4B9dIWH+y7uVUkTyUmPi8nY5XoPZx+Vzjj9JdhbiKmyif6GMU+x0KX0Cy3LZngc0BwEILfjNSRDSrw==}
     cpu: [arm64]
     os: [darwin]
 
-  '@valkey/valkey-glide-darwin-x64@2.6.0':
-    resolution: {integrity: sha512-W4agR7sGPFVelfx4uYMOAAdsxxQPRPpb5IQFnZahtlCBZSl0kihy2tHzZnYdRJXw391jTBlhC+B6ZZ7588tZ0g==}
+  '@valkey/valkey-glide-darwin-x64@2.7.0':
+    resolution: {integrity: sha512-3oDAq32QyQizNvr9UR2rH/EGm8KkVBHWNZ/bW+BbGRoy7GNcuoe2DpEVVlkIIWkkt98FqKkqdJoQs+vlZRGcSA==}
     cpu: [x64]
     os: [darwin]
 
-  '@valkey/valkey-glide-linux-arm64-gnu@2.6.0':
-    resolution: {integrity: sha512-dAprivzsyAMqaP1DhB2fq3I9TV31YBbcZS+YjkUaqFu3DQwGwknORnYDhIVczuZiCFMhczKdfu1PGAHRFF+IKw==}
+  '@valkey/valkey-glide-linux-arm64-gnu@2.7.0':
+    resolution: {integrity: sha512-l7tk6gW29WEKrGPs+nIVA4LVSGjndHU70yS5Qx75hBsOmAY7IR90cmB9siG8AgCd50FuXsAnMxJz59+WvXRXPg==}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@valkey/valkey-glide-linux-arm64-musl@2.6.0':
-    resolution: {integrity: sha512-Gtt0vWYm084P63RQpRVgVnQV3Tkm5l+4zyBYJHcJRNHRx1oOQyNrfq73GqiV6hJkBKn/AB9vALXfyqOab039+A==}
+  '@valkey/valkey-glide-linux-arm64-musl@2.7.0':
+    resolution: {integrity: sha512-7dmtTgWpBxRcAywDUZc3JH0y/rMHIiotnDuhJROcTYQcGwFwnwvguYk+R38FsNV/N1sFRokj4vAba4plYbamYA==}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@valkey/valkey-glide-linux-x64-gnu@2.6.0':
-    resolution: {integrity: sha512-frKlFE8i6xbULU5/AAyBBdqNPSe6+ncsDdRENtSyqzngQCDyFgwGH1Gb3n+Q8bOF2Fb2SH0APn74XyW0hUekeA==}
+  '@valkey/valkey-glide-linux-x64-gnu@2.7.0':
+    resolution: {integrity: sha512-X1JTbFBlOpi54AIvpDvxI+IpWA5E2RAe/8LmSO8tXqu5ZW+0spcUMG01nqYclc8x6lIRbhK61PzT/rnyMk+vxg==}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@valkey/valkey-glide-linux-x64-musl@2.6.0':
-    resolution: {integrity: sha512-Z9SFPB+Pjq345fnEYYZs23bx02lTR08TCx3M6Cn6aEDgtrqDXBg08HIWUBFCho/AXULC1KiJIInPfzxjwxNm0w==}
+  '@valkey/valkey-glide-linux-x64-musl@2.7.0':
+    resolution: {integrity: sha512-sQUtCJHegZoBH3+dcKr2Hk3YwQvgU4ZP7gLudFJ14/55ZcWEIpVTcLF6MEGTIplTWDimpMDljPtXQHG276Wv0Q==}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@valkey/valkey-glide@2.6.0':
-    resolution: {integrity: sha512-5lLrm/0VLCIsWSgHSgAc1FwfDQ+kEDk5yfvGELblIG1c6lmsQ6jSofvbDjcPcpvD131hOJy/tfGrO+QFcrcGIw==}
+  '@valkey/valkey-glide-win32-x64-msvc@2.7.0':
+    resolution: {integrity: sha512-cMcPkkTK0O7q7q+z5K8NHL2944mF6fdJixZmGJDrA0sPCrsSrQXIz+tOXeeai72l1f962rPQerzHQztj+O4Xgw==}
+    cpu: [x64]
+    os: [win32]
+
+  '@valkey/valkey-glide@2.7.0':
+    resolution: {integrity: sha512-JjbpMhxIIKQF1GYVZ6JmPebBC8Q61kcPOg5XTbh0tokwmZcYqEnXUejhtQb6DLGQBRgan8tq5el3annMhOeFFw==}
     engines: {node: '>=20'}
 
   '@vitest/coverage-istanbul@5.1.2':
@@ -6029,35 +6034,39 @@ snapshots:
   '@typescript/typescript-win32-x64@7.0.2':
     optional: true
 
-  '@valkey/valkey-glide-darwin-arm64@2.6.0':
+  '@valkey/valkey-glide-darwin-arm64@2.7.0':
     optional: true
 
-  '@valkey/valkey-glide-darwin-x64@2.6.0':
+  '@valkey/valkey-glide-darwin-x64@2.7.0':
     optional: true
 
-  '@valkey/valkey-glide-linux-arm64-gnu@2.6.0':
+  '@valkey/valkey-glide-linux-arm64-gnu@2.7.0':
     optional: true
 
-  '@valkey/valkey-glide-linux-arm64-musl@2.6.0':
+  '@valkey/valkey-glide-linux-arm64-musl@2.7.0':
     optional: true
 
-  '@valkey/valkey-glide-linux-x64-gnu@2.6.0':
+  '@valkey/valkey-glide-linux-x64-gnu@2.7.0':
     optional: true
 
-  '@valkey/valkey-glide-linux-x64-musl@2.6.0':
+  '@valkey/valkey-glide-linux-x64-musl@2.7.0':
     optional: true
 
-  '@valkey/valkey-glide@2.6.0':
+  '@valkey/valkey-glide-win32-x64-msvc@2.7.0':
+    optional: true
+
+  '@valkey/valkey-glide@2.7.0':
     dependencies:
       long: 5.3.2
       protobufjs: 7.6.6
     optionalDependencies:
-      '@valkey/valkey-glide-darwin-arm64': 2.6.0
-      '@valkey/valkey-glide-darwin-x64': 2.6.0
-      '@valkey/valkey-glide-linux-arm64-gnu': 2.6.0
-      '@valkey/valkey-glide-linux-arm64-musl': 2.6.0
-      '@valkey/valkey-glide-linux-x64-gnu': 2.6.0
-      '@valkey/valkey-glide-linux-x64-musl': 2.6.0
+      '@valkey/valkey-glide-darwin-arm64': 2.7.0
+      '@valkey/valkey-glide-darwin-x64': 2.7.0
+      '@valkey/valkey-glide-linux-arm64-gnu': 2.7.0
+      '@valkey/valkey-glide-linux-arm64-musl': 2.7.0
+      '@valkey/valkey-glide-linux-x64-gnu': 2.7.0
+      '@valkey/valkey-glide-linux-x64-musl': 2.7.0
+      '@valkey/valkey-glide-win32-x64-msvc': 2.7.0
 
   '@vitest/coverage-istanbul@5.1.2(vitest@5.1.2)':
     dependencies:
