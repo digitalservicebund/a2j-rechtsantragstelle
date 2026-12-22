@@ -58,7 +58,7 @@
     "@rvf/react-router": "^8.2.1",
     "@valkey/valkey-glide": "^2.7.0",
     "@sentry/vite-plugin": "^11.28.0",
-    "@sentry/react-router": "^11.27.0",
+    "@sentry/react-router": "^11.28.0",
     "axios": "^1.22.0",
     "classnames": "^2.5.1",
     "compression": "^1.8.2",
