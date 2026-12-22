@@ -102,9 +102,7 @@ describe("C_unterhaltsanspruch", () => {
         expect(
           pdfValues.monatlicheBruttoeinnahmendurchUnterhaltinEuro.value,
         ).toBe("s. Anhang");
-        expect(pdfValues.namedesUnterhaltspflichtigen.value).toBe(
-          "s. Anhang",
-        );
+        expect(pdfValues.namedesUnterhaltspflichtigen.value).toBe("s. Anhang");
       });
 
       it("should explain the missing person in the Anhang if the user could not live from Unterhalt", () => {
