@@ -1137,6 +1137,14 @@ export const translations = {
       de: "Der Zeitpunkt der Geburt kann nicht nach dem Todeszeitpunkt liegen.",
     },
   },
+  prozesskostenhilfe: {
+    unterhaltAnspruchPersonNotEntered: {
+      de: "Unterhaltspflichtige Person nicht angegeben; antragstellende Person könnte von Unterhalt nicht leben.",
+    },
+    unterhaltAnspruchNoPayment: {
+      de: "{{{ beziehung }}} ist unterhaltspflichtig, zahlt aber keinen Unterhalt. Begründung: {{{ begruendung }}}",
+    },
+  },
   personSummaryItem: {
     missingData: {
       de: "Fehlende Angaben",
