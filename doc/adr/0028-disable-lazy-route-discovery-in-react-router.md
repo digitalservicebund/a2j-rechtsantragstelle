@@ -4,6 +4,7 @@
 
 - 2025-11-11: Drafted
 - 2025-11-13: Edited & Accepted
+- 2026-12-18: Edited (Redis replaced by Valkey, see ADR 0035)
 
 ## Context
 
@@ -11,7 +12,7 @@ We discovered a bug in our app:
 
 When a user is on a page (e.g., /beratungshilfe/antrag/rechtsproblem/situation-beschreibung) and fills out the form fields (textareas) and f a new build is deployed between first visit of the page and data submission, a hard refresh is triggered, causing a loss of all previously entered data..
 
-After the hard refresh, textarea content is lost, and no input is submitted to Redis.
+After the hard refresh, textarea content is lost, and no input is submitted to Valkey.
 
 Root cause: During the deployment process, a new manifest file is generated, replacing the previous one and resulting in a version mismatch. React Router internally fetches `[baseURL]/__manifest?paths=[path]&version=[hash]`. The request returns 204 (No Content), triggering a full page reload. The route manifest file can be found in `/build/client/assets/manifest-[hash].js`.
 
@@ -25,7 +26,7 @@ Related Github issue: https://github.com/remix-run/react-router/issues/13332
 
 | Solution                                       | Pros                                      | Cons                                                      |
 | ---------------------------------------------- | ----------------------------------------- | --------------------------------------------------------- |
-| Save input on keystroke to Redis               | State-of-the-art.                         | Increases traffic; edge-case behavior with no-JS clients  |
+| Save input on keystroke to Valkey              | State-of-the-art.                         | Increases traffic; edge-case behavior with no-JS clients  |
 | Save input on keystroke to local storage       | Easy to implement client-side             | No single source of truth; security concerns              |
 | Intercept the `__manifest` endpoint            | Could block or handle 204s                | Hacky, framework-internal                                 |
 | Disable lazy route discovery (aka fog-of-war)  | Simple config; resolves manifest mismatch | Possible performance penalty for heavy routes             |

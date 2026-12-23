@@ -9,7 +9,6 @@ import { shutdownPosthog } from "./services/analytics/posthogClient.server";
 import { config } from "./services/env/public";
 import { createPinoHttpLogger } from "./services/logging/createPinoHttpLogger";
 import { createRateLimitRequestHandler } from "./services/rateLimit";
-import { getRedisInstance, quitRedis } from "./services/database/redisClient";
 import {
   getValkeyInstance,
   quitValkey,
@@ -21,7 +20,6 @@ export const expressApp = (
   build: ServerBuild,
   viteDevServer: ViteDevServer,
 ) => {
-  const redisClient = getRedisInstance();
   const valkeyClient = getValkeyInstance();
   const reactRouterHandler = createRequestHandler({ build }) as RequestHandler; // express 5 doesn't handle returned promises
 
@@ -60,7 +58,7 @@ export const expressApp = (
 
   // Limit calls to routes ending in /pdf or /pdf/, as they are expensive
   // Express 5 must have the wildcard * with name. Check https://expressjs.com/en/guide/migrating-5.html#path-syntax
-  app.use("/*splat/pdf", createRateLimitRequestHandler(redisClient));
+  app.use("/*splat/pdf", createRateLimitRequestHandler(valkeyClient));
 
   if (config().ENVIRONMENT === "production") {
     // On production, we let the app handle all calls to /storybook to serve normal 404s
@@ -77,9 +75,6 @@ export const expressApp = (
     cleanup: async () => {
       const shutdownTimeoutMs = 1000;
       return Promise.all([
-        quitRedis(redisClient, shutdownTimeoutMs).then((cmd) => {
-          console.log(`✅ Redis client shut down using ${cmd}`);
-        }),
         quitValkey(valkeyClient, shutdownTimeoutMs).then((result) => {
           console.log(`✅ Valkey client shut down: ${result}`);
         }),

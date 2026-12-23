@@ -4,6 +4,7 @@
 
 - 2026-04-07: Drafted
 - 2026-08-12: Rejected
+- 2026-12-18: Edited (Redis replaced by Valkey, see ADR 0035)
 
 ## Context
 
@@ -25,12 +26,12 @@ The same values — `flowId`, `stepId`, `arrayIndexes`, `currentFlow` — are de
 
 #### 2. Flow Session Read Twice
 
-The same Redis key is read twice in every request via two different code paths:
+The same Valkey key is read twice in every request via two different code paths:
 
 - `getSessionData(flowId, cookieHeader)` inside `getPrunedUserDataFromPathname` — returns the raw `userData` object.
 - `getSessionManager(flowId).getSession(cookieHeader)` inside `getUserDataAndFlow` — returns the session in "session object" form to access `userVisitedValidationPage` and `emailCaptureConsent`.
 
-Both resolves to the same underlying Redis entry.
+Both resolves to the same underlying Valkey entry.
 
 #### 3. `FlowController` Built Multiple Times
 
@@ -55,16 +56,16 @@ The full `Request` object is threaded through `getUserDataAndFlow` → `validate
 
 The `migration` object returned by `getUserDataAndFlow` and passed to the loader response bundles two fundamentally different concerns:
 
-- `migration.userData` — runtime data loaded from the source flow's Redis session
+- `migration.userData` — runtime data loaded from the source flow's Valkey session
 - `migration.sortedFields` / `migration.buttonUrl` — static display configuration from the flow definition
 
 These have different lifetimes and ownership. Mixing them in one object obscures their origin and makes each harder to reason about independently.
 
 #### 7. Parallel Session Writes with Lost Headers
 
-In `Promise.all`, `updateMainSession` and `setUserVisitedValidationPage` both write to Redis and produce `Set-Cookie` headers. Only the headers from `updateMainSession` are threaded through to the response; the cookie from `setUserVisitedValidationPage` is silently discarded.
+In `Promise.all`, `updateMainSession` and `setUserVisitedValidationPage` both write to Valkey and produce `Set-Cookie` headers. Only the headers from `updateMainSession` are threaded through to the response; the cookie from `setUserVisitedValidationPage` is silently discarded.
 
-The two writes target different session scopes (`"main"` vs the flow-specific session), so they do not race on the same Redis key. However, both scoped storages share the same `__session` cookie, so discarding the `Set-Cookie` header from `setUserVisitedValidationPage` can cause the browser's cookie to fall out of sync with the server-side session state.
+The two writes target different session scopes (`"main"` vs the flow-specific session), so they do not race on the same Valkey key. However, both scoped storages share the same `__session` cookie, so discarding the `Set-Cookie` header from `setUserVisitedValidationPage` can cause the browser's cookie to fall out of sync with the server-side session state.
 
 #### 8. Feature Flag Guard Buried in a Data-Loading Function
 

@@ -1,53 +1,25 @@
-import { type GlideClient, TimeUnit } from "@valkey/valkey-glide";
+import { Decoder, TimeUnit } from "@valkey/valkey-glide";
 import { deriveCipherKey, pack, unpack } from "./encryption";
-import { getRedisInstance } from "../database/redisClient";
 import { getValkeyInstance } from "../database/valkeyClient";
-import { logError } from "../logging";
 
-type RedisData = Record<string, unknown>;
+type SessionData = Record<string, unknown>;
 
-const logMirrorError = (error: unknown) =>
-  logError({ message: "[*] Valkey mirror", error });
-
-/**
- * Bridge while migrating to Valkey: Redis stays the source of truth,
- * writes are copied to Valkey best-effort (never awaited, errors only logged).
- */
-function mirrorToValkey(operation: (client: GlideClient) => Promise<unknown>) {
-  // Starting from a resolved promise turns synchronous throws (e.g. a malformed
-  // VALKEY_URI) into rejections, so a single .catch covers every failure
-  void Promise.resolve()
-    .then(async () => {
-      const client = await getValkeyInstance();
-      if (client) await operation(client);
-    })
-    .catch(logMirrorError);
-}
-
-export function setDataForSession(
+export async function setDataForSession(
   uuid: string,
-  data: RedisData,
+  data: SessionData,
   timeToLiveSeconds: number,
   vaultKey?: string,
 ) {
   const payload = pack(data, deriveCipherKey(uuid, vaultKey));
-  const redisResult = getRedisInstance().set(
-    uuid,
-    payload,
-    "EX",
-    timeToLiveSeconds,
-  );
-  mirrorToValkey((valkey) =>
-    valkey.set(uuid, payload, {
-      expiry: { type: TimeUnit.Seconds, count: timeToLiveSeconds },
-    }),
-  );
-  return redisResult;
+  const client = await getValkeyInstance();
+  return client.set(uuid, payload, {
+    expiry: { type: TimeUnit.Seconds, count: timeToLiveSeconds },
+  });
 }
 
 export async function updateDataForSession(
   uuid: string,
-  data: RedisData,
+  data: SessionData,
   timeToLiveSeconds: number,
   vaultKey?: string,
 ) {
@@ -61,17 +33,14 @@ export async function updateDataForSession(
 }
 
 export async function getDataForSession(uuid: string, vaultKey?: string) {
-  const redisResponse = await getRedisInstance().getBuffer(uuid);
-  if (!redisResponse) return null;
-  return unpack(redisResponse, deriveCipherKey(uuid, vaultKey));
+  const client = await getValkeyInstance();
+  // Bytes decoder: payloads are binary, a string decode would corrupt them
+  const response = await client.get(uuid, { decoder: Decoder.Bytes });
+  if (!response) return null;
+  return unpack(response as Buffer, deriveCipherKey(uuid, vaultKey));
 }
 
-export function deleteSessionData(uuid: string) {
-  const redisResult = getRedisInstance().del(uuid);
-  mirrorToValkey((valkey) => valkey.del([uuid]));
-  return redisResult;
-}
-
-export function getRedisStatus() {
-  return getRedisInstance().status;
+export async function deleteSessionData(uuid: string) {
+  const client = await getValkeyInstance();
+  return client.del([uuid]);
 }

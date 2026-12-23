@@ -10,6 +10,7 @@ Accepted
 
 - 2025-11-03: Drafted
 - 2025-11-11: Accepted
+- 2026-12-18: Edited (Redis replaced by Valkey, see ADR 0035)
 
 ## Context
 
@@ -39,12 +40,12 @@ We will use a new managed PostgreSQL service (e.g., OTC RDS PostgreSQL) as the d
 
 - Cost: Introduces a new, dedicated cost center compared to leveraging an existing service.
 
-- Latency: Will likely have slightly higher read/write latency compared to an in-memory solution like Redis. However, for this use case, durability and reliability are prioritized over microsecond-level performance.
+- Latency: Will likely have slightly higher read/write latency compared to an in-memory solution like Valkey. However, for this use case, durability and reliability are prioritized over microsecond-level performance.
 
 ## Considered Alternatives
 
-1. Use Existing Redis Instance
-   - Description: Leverage our current Redis instance (used for caching) to also store this mapping.
+1. Use Existing Valkey Instance
+   - Description: Leverage our current Valkey instance (used for caching) to also store this mapping.
 
    - Pros:
      - No new infrastructure cost.
@@ -52,11 +53,11 @@ We will use a new managed PostgreSQL service (e.g., OTC RDS PostgreSQL) as the d
      - Very low latency for reads and writes.
 
    - Cons (Reasons for Rejection):
-     - Backup & Recovery: Our current Redis setup is primarily for caching and lacks the robust, managed backup and disaster recovery processes required for this critical, persistent data.
+     - Backup & Recovery: Our current Valkey setup is primarily for caching and lacks the robust, managed backup and disaster recovery processes required for this critical, persistent data.
 
-     - Operational Overhead: Implementing and managing reliable persistence (e.g., RDB snapshots, AOF) and high-availability replicas for Redis would fall on our team, which is precisely the operational burden we want to avoid.
+     - Operational Overhead: Implementing and managing reliable persistence (e.g., RDB snapshots, AOF) and high-availability replicas for Valkey would fall on our team, which is precisely the operational burden we want to avoid.
 
-     - Data Guarantee Model: Redis's persistence models are not as iron-clad as PostgreSQL's. While good, they are not its primary design center. This data is not transient and must not be lost.
+     - Data Guarantee Model: Valkey's persistence models are not as iron-clad as PostgreSQL's. While good, they are not its primary design center. This data is not transient and must not be lost.
 
 2. Self-hosted PostgreSQL on VM/Kubernetes
    - Description: Install and manage our own PostgreSQL instance.

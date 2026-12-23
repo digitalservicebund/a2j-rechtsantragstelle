@@ -28,7 +28,7 @@ lefthook-local.yml
 # streetNames raw download
 /scripts/streetNames/streets.updated.csv
 
-# local Redis TLS certs
+# local Valkey TLS certs
 /certs
 
 /.vscode/

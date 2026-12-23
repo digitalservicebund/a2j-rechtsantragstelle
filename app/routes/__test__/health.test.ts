@@ -2,18 +2,12 @@ import axios from "axios";
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import { logError } from "~/services/logging";
 import { getValkeyStatus } from "~/services/database/valkeyClient";
-import { getRedisStatus } from "~/services/session.server/storage";
 import { loader } from "../health";
 
 vi.mock("axios");
 vi.mock("~/services/database/valkeyClient", () => ({
   getValkeyStatus: vi.fn(),
 }));
-vi.mock("~/services/session.server/storage", () => {
-  return {
-    getRedisStatus: vi.fn(),
-  };
-});
 
 const mockConfigObject = {
   CMS: "STRAPI",
@@ -39,21 +33,20 @@ describe("loader (using Axios)", () => {
     vi.mocked(getValkeyStatus).mockResolvedValue("ready");
   });
 
-  it("returns 503 if Redis is not ready", async () => {
-    vi.mocked(getRedisStatus).mockReturnValue("wait");
+  it("returns 503 if Valkey is unavailable", async () => {
+    vi.mocked(getValkeyStatus).mockResolvedValue("unavailable");
 
     const response = await loader();
     expect(response.status).toBe(503);
     const text = await response.text();
-    expect(text).toContain("ERROR: Redis connection not ready");
+    expect(text).toContain("ERROR: Valkey connection not ready");
     expect(logError).toHaveBeenCalledWith({
-      error: "Redis connection not ready",
+      error: "Valkey connection not ready",
     });
+    expect(axios.get).not.toHaveBeenCalled();
   });
 
   it("performs Strapi health check if CMS is STRAPI, returns 503 if check fails", async () => {
-    vi.mocked(getRedisStatus).mockReturnValue("ready");
-
     vi.mocked(axios.get).mockRejectedValueOnce(
       new Error("Request failed with status code 500"),
     );
@@ -79,8 +72,6 @@ describe("loader (using Axios)", () => {
   });
 
   it("returns success if Strapi health check passes", async () => {
-    vi.mocked(getRedisStatus).mockReturnValue("ready");
-
     vi.mocked(axios.get).mockResolvedValueOnce({
       status: 200,
     });
@@ -92,7 +83,6 @@ describe("loader (using Axios)", () => {
   });
 
   it("skips Strapi check if CMS is something else", async () => {
-    vi.mocked(getRedisStatus).mockReturnValue("ready");
     mockConfigObject.CMS = "Wordpress";
 
     const response = await loader();
@@ -100,33 +90,5 @@ describe("loader (using Axios)", () => {
     expect(response.status).toBe(200);
     const text = await response.text();
     expect(text).toBe("I'm fine, thanks for asking :)");
-  });
-});
-
-describe("loader valkey logging", () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-    vi.mocked(getRedisStatus).mockReturnValue("ready");
-    mockConfigObject.CMS = "Wordpress";
-  });
-
-  it("logs valkey unavailable without failing", async () => {
-    vi.mocked(getValkeyStatus).mockResolvedValue("unavailable");
-
-    const response = await loader();
-    expect(response.status).toBe(200);
-    expect(await response.text()).toBe("I'm fine, thanks for asking :)");
-    expect(logError).toHaveBeenCalledWith({
-      error: "Valkey connection not ready",
-    });
-  });
-
-  it("does not log when valkey is disabled", async () => {
-    vi.mocked(getValkeyStatus).mockResolvedValue("disabled");
-
-    const response = await loader();
-    expect(response.status).toBe(200);
-    expect(await response.text()).toBe("I'm fine, thanks for asking :)");
-    expect(logError).not.toHaveBeenCalled();
   });
 });

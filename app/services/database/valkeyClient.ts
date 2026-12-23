@@ -4,7 +4,7 @@ import { singleton } from "~/util/singleton.server";
 import { config } from "../env/env.server";
 import { logError } from "../logging";
 
-export type ValkeyStatus = "ready" | "unavailable" | "disabled";
+export type ValkeyStatus = "ready" | "unavailable";
 
 type ValkeyClientProps = {
   url: string;
@@ -28,7 +28,7 @@ export function parseValkeyUri(uri: string) {
   };
 }
 
-export function createValkeyClient({ url }: ValkeyClientProps) {
+function createValkeyClient({ url }: ValkeyClientProps) {
   // lazyConnect: creating the client never fails because Valkey is unreachable,
   // glide connects (and reconnects) on the first command instead.
   // Parsing inside the chain turns a malformed url into a rejection instead of a crash at boot.
@@ -39,7 +39,9 @@ export function createValkeyClient({ url }: ValkeyClientProps) {
         addresses: [{ host, port }],
         ...connectionOptions,
         lazyConnect: true,
-        // Same as redis: self-signed certificates are accepted
+        // glide's default of 250ms (including reconnects) would turn short blips into failed user requests
+        requestTimeout: 2000,
+        // Self-signed certificates are accepted
         advancedConfiguration: {
           tlsAdvancedConfiguration: { insecure: true },
         },
@@ -81,11 +83,9 @@ function withTimeout<T>(promise: Promise<T>, timeoutMs: number) {
 }
 
 export async function getValkeyStatus(timeoutMs = 500): Promise<ValkeyStatus> {
-  const valkeyClient = getValkeyInstance();
-  if (!valkeyClient) return "disabled";
   try {
     await withTimeout(
-      valkeyClient.then((client) => client.ping()),
+      getValkeyInstance().then((client) => client.ping()),
       timeoutMs,
     );
     return "ready";
@@ -95,10 +95,9 @@ export async function getValkeyStatus(timeoutMs = 500): Promise<ValkeyStatus> {
 }
 
 export async function quitValkey(
-  valkeyClient: Promise<GlideClient> | null,
+  valkeyClient: Promise<GlideClient>,
   timeout: number,
-): Promise<"closed" | "timeout" | "disabled"> {
-  if (!valkeyClient) return "disabled";
+): Promise<"closed" | "timeout"> {
   try {
     (await withTimeout(valkeyClient, timeout)).close();
     return "closed";
@@ -107,10 +106,10 @@ export async function quitValkey(
   }
 }
 
-/** Returns null when VALKEY_URI is not set: Valkey is then disabled. */
+/** Throws when VALKEY_URI is not set: the app cannot run without Valkey. */
 export function getValkeyInstance() {
   const { VALKEY_URI } = config();
-  if (!VALKEY_URI) return null;
+  if (!VALKEY_URI) throw new Error("VALKEY_URI is required");
   return singleton("valkeyClient", () =>
     createValkeyClient({ url: VALKEY_URI }),
   );
