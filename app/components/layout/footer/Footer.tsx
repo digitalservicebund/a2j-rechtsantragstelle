@@ -5,7 +5,7 @@ import { FooterDeletePersonalData } from "./FooterDeletePersonalData";
 import { FooterInternalLinks } from "./FooterInternalLinks";
 import { GridSection } from "~/components/layout/grid/GridSection";
 import BMJVLogo from "~/assets/BMJV_Logo.svg?raw";
-import HIDLogoUrl from "~/assets/HID_Logo.svg";
+import HIDLogo from "~/assets/HID_Logo.svg?raw";
 import { translations } from "~/services/translations/translations";
 import classNames from "classnames";
 import { isFlowIdInPathname } from "~/util/url";
@@ -55,14 +55,15 @@ export default function Footer({ showDeletionBanner = false }: FooterProps) {
               width={180}
               height={105}
               alternativeText={logoAltText}
-              bmjvLogo
+              forcedColorOptOut
             />
-            {/* Loaded by URL: inlining would leak the SVG's generic .cls-* styles into the page */}
             <Image
-              url={HIDLogoUrl}
+              svgString={HIDLogo}
+              url=""
               width={214}
               height={104}
               alternativeText={hidLogoAltText}
+              forcedColorOptOut
             />
           </div>
           <FooterExternalLinks />
