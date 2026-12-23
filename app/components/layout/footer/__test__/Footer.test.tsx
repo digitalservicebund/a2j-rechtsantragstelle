@@ -1,11 +1,16 @@
 import { translations } from "~/services/translations/translations";
-import Footer, { logoAltText } from "../Footer";
+import Footer, { hidLogoAltText, logoAltText } from "../Footer";
 import { renderWithRouter } from "~/components/__test__/renderWithRouter";
 
 describe("Footer", () => {
   it("should render the BMJV Logo", () => {
     const { getByTitle } = renderWithRouter(<Footer />);
     expect(getByTitle(logoAltText)).toBeInTheDocument();
+  });
+
+  it("should render the HID Logo", () => {
+    const { getByRole } = renderWithRouter(<Footer />);
+    expect(getByRole("img", { name: hidLogoAltText })).toBeInTheDocument();
   });
 
   it("should render deletionBanner", () => {

@@ -5,6 +5,7 @@ import { FooterDeletePersonalData } from "./FooterDeletePersonalData";
 import { FooterInternalLinks } from "./FooterInternalLinks";
 import { GridSection } from "~/components/layout/grid/GridSection";
 import BMJVLogo from "~/assets/BMJV_Logo.svg?raw";
+import HIDLogoUrl from "~/assets/HID_Logo.svg";
 import { translations } from "~/services/translations/translations";
 import classNames from "classnames";
 import { isFlowIdInPathname } from "~/util/url";
@@ -16,6 +17,8 @@ type FooterProps = Readonly<{
 }>;
 
 export const logoAltText = "Logo des BMJVs";
+export const hidLogoAltText =
+  "Hier investiert Deutschland: Finanziert aus Mitteln des Sondervermögens „Infrastruktur und Klimaneutralität“ des Bundes.";
 
 export default function Footer({ showDeletionBanner = false }: FooterProps) {
   const { pathname } = useLocation();
@@ -45,7 +48,7 @@ export default function Footer({ showDeletionBanner = false }: FooterProps) {
           row={2}
           className="grid grid-cols-subgrid px-kern-space-small"
         >
-          <div className="forced-colors:bg-black col-start-1 col-span-12 lg:col-span-6 p-kern-space-default!">
+          <div className="forced-colors:bg-black col-start-1 col-span-12 lg:col-span-6 p-kern-space-default! flex flex-wrap items-center gap-48">
             <Image
               svgString={BMJVLogo}
               url=""
@@ -53,6 +56,13 @@ export default function Footer({ showDeletionBanner = false }: FooterProps) {
               height={105}
               alternativeText={logoAltText}
               bmjvLogo
+            />
+            {/* Loaded by URL: inlining would leak the SVG's generic .cls-* styles into the page */}
+            <Image
+              url={HIDLogoUrl}
+              width={214}
+              height={104}
+              alternativeText={hidLogoAltText}
             />
           </div>
           <FooterExternalLinks />
