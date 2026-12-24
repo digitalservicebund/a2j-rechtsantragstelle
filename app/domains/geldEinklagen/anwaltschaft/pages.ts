@@ -37,6 +37,7 @@ export const geldEinklagenAnwaltschaftPages = {
         "bitburg",
         "bonn",
         "bremen",
+        "dortmund",
         "duesseldorf",
         "eilenburg",
         "erding",
