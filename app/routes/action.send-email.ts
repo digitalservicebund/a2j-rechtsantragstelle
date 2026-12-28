@@ -1,11 +1,14 @@
 import { parseFormData } from "@rvf/react-router";
-import { redirect, type ActionFunctionArgs } from "react-router";
+import { data, redirect, type ActionFunctionArgs } from "react-router";
 import {
   emailCaptureConsentName,
   emailCaptureSchema,
   invalidEmailError,
 } from "~/components/content/emailCapture/emailCaptureHelpers";
 import { flowIdFromPathname } from "~/domains/flowIds";
+import { logWarning } from "~/services/logging";
+import { validatedSession } from "~/services/security/csrf/validatedSession.server";
+import { getSafeRedirectPath } from "~/services/security/getSafeRedirectPath";
 import { getSessionManager } from "~/services/session.server";
 import { filterFormData } from "~/util/filterFormData";
 
@@ -15,8 +18,19 @@ const formbricksEnvironmentId = "cmk3q91md00djnt0156ia0jd9";
 const formbricksSurveyId = "cmk3qb3xs00dunt01vlkqz96w";
 
 export const action = async ({ request }: ActionFunctionArgs) => {
+  const resultValidatedSession = await validatedSession(request);
+  if (resultValidatedSession.isErr) {
+    logWarning(resultValidatedSession.error);
+    throw new Response(null, { status: 403 });
+  }
+
   const formData = await request.formData();
-  const url = formData.get("_url") as string | null;
+  const safeUrl = getSafeRedirectPath(
+    formData.get("_url") as string | null,
+    request,
+  );
+  if (!safeUrl) return data({ success: false }, { status: 400 });
+
   const relevantFormData = filterFormData(formData);
   const validationResult = await parseFormData(
     relevantFormData,
@@ -24,7 +38,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   );
 
   if (validationResult.error) {
-    return redirect(`${url}?${invalidEmailError.code}`);
+    return redirect(`${safeUrl}?${invalidEmailError.code}`);
   }
 
   const response = await fetch(
@@ -41,12 +55,14 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     },
   );
   if (!response.ok) {
-    return redirect(`${url}?error`);
+    return redirect(`${safeUrl}?error`);
   }
   const { getSession, commitSession } = getSessionManager(
-    flowIdFromPathname(url ?? "") ?? "main",
+    flowIdFromPathname(safeUrl) ?? "main",
   );
   const session = await getSession(request.headers.get("Cookie"));
   session.set(emailCaptureConsentName, true);
-  return redirect(`${url}?success`, { headers: await commitSession(session) });
+  return redirect(`${safeUrl}?success`, {
+    headers: await commitSession(session),
+  });
 };

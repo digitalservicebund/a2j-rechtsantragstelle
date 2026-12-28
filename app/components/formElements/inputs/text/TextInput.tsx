@@ -25,6 +25,11 @@ export type InputProps = Readonly<{
    * for example, the IbanInput and bank name.
    */
   controlled?: boolean;
+  /**
+   * Whitespace-only differences from the stored value are not unsaved changes,
+   * for example when an input mask adds spaces (IbanInput).
+   */
+  ignoreWhitespace?: boolean;
 }>;
 
 const getInputValue = (field: FieldApi<unknown>, controlled: boolean) => {
@@ -55,6 +60,7 @@ const TextInput = function InputComponent({
   errorMessages,
   ariaDescribedBy,
   controlled = false,
+  ignoreWhitespace,
   charLimit = INPUT_CHAR_LIMIT,
   size = "large",
 }: InputProps) {
@@ -101,6 +107,7 @@ const TextInput = function InputComponent({
         ].join(" ")}
         aria-required={!!errorMessages?.find((err) => err.code === "required")}
         ref={inputRef}
+        data-ignore-whitespace={ignoreWhitespace || undefined}
       />
       <InputError id={errorId}>
         {errorMessages?.find((err) => err.code === field.error())?.text ??

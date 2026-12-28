@@ -1,5 +1,6 @@
 import { fireEvent, render } from "@testing-library/react";
 import { createRoutesStub } from "react-router";
+import { CSRFKey } from "~/services/security/csrf/csrfKey";
 import { RatingBox } from "../RatingBox";
 
 const YES_RATING = "yes";
@@ -12,7 +13,31 @@ vi.mock("~/components/content/userFeedback/feedbackTranslations.ts", () => ({
   }),
 }));
 
+vi.mock("react-router", async () => {
+  const actual = await vi.importActual("react-router");
+  return {
+    ...actual,
+    useRouteLoaderData: () => ({ csrf: "test-token" }),
+  };
+});
+
 describe("RatingBox", () => {
+  it("should render the CSRF token inside the form", () => {
+    const RatingBoxWithRouteStub = createRoutesStub([
+      {
+        path: "/",
+        Component: () => (
+          <RatingBox heading="heading" url="url" onSubmit={vitest.fn()} />
+        ),
+      },
+    ]);
+    const { getByTestId } = render(<RatingBoxWithRouteStub />);
+
+    const csrfInput = getByTestId(CSRFKey);
+    expect(csrfInput).toHaveValue("test-token");
+    expect(csrfInput.closest("form")).not.toBeNull();
+  });
+
   it("should render the component with the given translations", () => {
     const RatingBoxWithRouteStub = createRoutesStub([
       {

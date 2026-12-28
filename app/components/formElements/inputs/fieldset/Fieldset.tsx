@@ -72,10 +72,10 @@ export const Fieldset = ({
         )}
         <RichText
           html={heading}
-          className="text-kern-adaptive-medium! kern-label text-nowrap p-0! [&_p]:mb-0!"
+          className="text-kern-medium-adaptive! kern-label text-nowrap p-0! [&_p]:mb-0!"
         />
         {suffix && (
-          <span className="text-kern-adaptive-medium! kern-label p-0! kern-label__optional whitespace-normal!">
+          <span className="text-kern-medium-adaptive! kern-label p-0! kern-label__optional whitespace-normal!">
             {suffix}
           </span>
         )}

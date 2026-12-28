@@ -8,7 +8,7 @@ import { lastStepKey } from "~/services/flow/constants";
 import { CSRFKey } from "~/services/security/csrf/csrfKey";
 import * as sessionServices from "~/services/session.server";
 
-vi.mock("~/services/session.server/redis");
+vi.mock("~/services/session.server/storage");
 
 const mockGetSession = vi.fn();
 

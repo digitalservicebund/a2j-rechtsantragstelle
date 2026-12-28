@@ -33,7 +33,7 @@ export default function Hero({
       />
       {content && (
         <div
-          className={classNames("text-kern-static-large font-medium", {
+          className={classNames("text-kern-large-static font-medium", {
             "text-white!": sectionBackgroundColor === "blue",
           })}
           dangerouslySetInnerHTML={{ __html: content.html }}

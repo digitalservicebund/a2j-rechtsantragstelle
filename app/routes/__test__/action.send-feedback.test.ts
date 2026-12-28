@@ -50,6 +50,19 @@ describe("/action/send-feedback route", () => {
     expect(response.init?.status).toBe(400);
   });
 
+  it.each(["//example.org", "/\\example.org"])(
+    "should fail for protocol-relative URL %s",
+    async (maliciousUrl) => {
+      const request = new Request(
+        `http://localhost:3000/action/send-feedback?url=${encodeURIComponent(maliciousUrl)}&js=false`,
+        options,
+      );
+      const response = await action(mockRouteArgsFromRequest(request));
+      invariant(!isResponse(response), "Shouldn't be response");
+      expect(response.init?.status).toBe(400);
+    },
+  );
+
   it("should fail if feedback parameter does not exist in the body", async () => {
     const bodyWithoutFeedback = new FormData();
     bodyWithoutFeedback.append(CSRFKey, mockCSRFToken);

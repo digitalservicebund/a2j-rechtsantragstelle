@@ -30,7 +30,7 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         name: coverage
       - name: SonarQube Scan
-        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
+        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
@@ -156,7 +156,7 @@ jobs:
           vuln-type: "os,library"
           severity: "CRITICAL,HIGH"
       - name: Upload Trivy scan results to GitHub Security tab
-        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 #v4.39.5
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c #v4.39.7
         with:
           sarif_file: "trivy-results.sarif"
       - run: ./docker.sh --push prod
@@ -164,7 +164,7 @@ jobs:
       - id: prod_image_tag
         run: echo "prod_image_tag=$(./docker.sh --prodImageTag)" >> $GITHUB_OUTPUT
       - name: Create SBOM
-        uses: digitalservicebund/create-sbom@ff3ec88bf7f33238cbc66c75d9fb852b439b7cef # main branch, HEAD as of 2026-04-07
+        uses: digitalservicebund/create-sbom@71bfbd7efd7987ce38e6ec2968ee327dbc7d4684 # main branch, HEAD as of 2026-04-07
         with:
           image_name: ${{ github.repository }}-app
     outputs:
@@ -191,7 +191,7 @@ jobs:
           argocd_server: ${{ secrets.ARGOCD_SERVER_STACKIT }}
           argocd_sync_timeout: 600
       - name: Report Deployment
-        uses: digitalservicebund/track-deployment@e5d2262c109590c7af668dd176ae848566500004 # v1.3.0
+        uses: digitalservicebund/track-deployment@6ea25968fae280f0ab3e3ea24af2bea1553ff53c # v1.4.0
         with:
           project: a2j-rechtsantragstelle
           environment: preview
@@ -227,7 +227,7 @@ jobs:
           argocd_server: ${{ secrets.ARGOCD_SERVER_STACKIT }}
           argocd_sync_timeout: 600
       - name: Report Deployment
-        uses: digitalservicebund/track-deployment@e5d2262c109590c7af668dd176ae848566500004 # v1.3.0
+        uses: digitalservicebund/track-deployment@6ea25968fae280f0ab3e3ea24af2bea1553ff53c # v1.4.0
         with:
           project: a2j-rechtsantragstelle
           environment: staging
@@ -255,7 +255,7 @@ jobs:
           argocd_server: ${{ secrets.ARGOCD_SERVER_STACKIT }}
           argocd_sync_timeout: 600
       - name: Report Deployment
-        uses: digitalservicebund/track-deployment@e5d2262c109590c7af668dd176ae848566500004 # v1.3.0
+        uses: digitalservicebund/track-deployment@6ea25968fae280f0ab3e3ea24af2bea1553ff53c # v1.4.0
         with:
           project: a2j-rechtsantragstelle
           environment: production
@@ -286,7 +286,7 @@ jobs:
     if: always() && failure() && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - uses: digitalservicebund/notify-on-failure-gha@b8fdda76a38fa8e94cf623ebdd03e4570bc4ceb0
+      - uses: digitalservicebund/notify-on-failure-gha@13f4beb1ff65d1161a68ee2a71621ecfbb830e9f
         with:
           SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
           SLACK_CHANNEL_ID: ${{ secrets.SLACK_CHANNEL_A2J_ALERT_ID }}

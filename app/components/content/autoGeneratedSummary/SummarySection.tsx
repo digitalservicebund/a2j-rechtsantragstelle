@@ -45,12 +45,12 @@ const SummarySection = ({
                     className="flex items-start gap-kern-space-x-large"
                   >
                     <dt
-                      className="kern-label text-kern-static-medium flex-1"
+                      className="kern-label text-kern-medium-static flex-1"
                       id={`${field.id}-${qa.id}`}
                     >
                       {qa.question}
                     </dt>
-                    <dd className="kern-body text-kern-static-medium  flex-1">
+                    <dd className="kern-body text-kern-medium-static  flex-1">
                       {qa.answer}
                     </dd>
                   </dl>
@@ -58,12 +58,12 @@ const SummarySection = ({
               ) : (
                 <dl className="flex items-start gap-kern-space-x-large">
                   <dt
-                    className="kern-label text-kern-static-medium flex-1"
+                    className="kern-label text-kern-medium-static flex-1"
                     id={field.id}
                   >
                     {field.question}
                   </dt>
-                  <dd className="kern-body text-kern-static-medium  flex-1">
+                  <dd className="kern-body text-kern-medium-static  flex-1">
                     {field.answer}
                   </dd>
                 </dl>
@@ -113,12 +113,12 @@ const SummarySection = ({
                         className="flex items-start gap-kern-space-x-large"
                       >
                         <dt
-                          className="kern-label text-kern-static-medium flex-1"
+                          className="kern-label text-kern-medium-static flex-1"
                           id={`${arrayItem.id}-${qa.id}`}
                         >
                           {qa.question}
                         </dt>
-                        <dd className="kern-body text-kern-static-medium  flex-1">
+                        <dd className="kern-body text-kern-medium-static  flex-1">
                           {qa.answer}
                         </dd>
                       </dl>
@@ -126,12 +126,12 @@ const SummarySection = ({
                   ) : (
                     <dl className="flex items-start  gap-kern-space-x-large">
                       <dt
-                        className="kern-label text-kern-static-medium flex-1"
+                        className="kern-label text-kern-medium-static flex-1"
                         id={arrayItem.title ? undefined : arrayItem.id}
                       >
                         {arrayItem.question}
                       </dt>
-                      <dd className="kern-body text-kern-static-medium  flex-1">
+                      <dd className="kern-body text-kern-medium-static  flex-1">
                         {arrayItem.answer}
                       </dd>
                     </dl>

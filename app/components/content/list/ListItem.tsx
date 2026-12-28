@@ -72,7 +72,7 @@ const ListItem = ({
         {headline && (
           <Heading
             {...headline}
-            className="text-kern-static-large! mt-3!"
+            className="text-kern-large-static! mt-3!"
             managedByParent
           />
         )}
