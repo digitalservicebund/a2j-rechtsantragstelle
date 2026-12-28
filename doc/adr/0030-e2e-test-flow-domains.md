@@ -3,13 +3,14 @@
 ## Status
 
 - 2025-12-24: Drafted
+- 2026-12-18: Edited (Redis replaced by Valkey, see ADR 0035)
 
 ## Context
 
 For every Flow service, we have added E2E tests to cover the following scenarios:
 
 - Verify that Strapi contains the corresponding page with the correct form elements.
-- Validate integration between the WebService application (React Router), Strapi (CMS), and Redis.
+- Validate integration between the WebService application (React Router), Strapi (CMS), and Valkey.
 - Verify that all form components (inputs, radios, etc.) behave as expected.
 - Validate a basic happy-path scenario for each Flow service, including its business logic.
 
@@ -25,7 +26,7 @@ In addition to E2E tests, we already maintain:
 - Component tests — Validate component behavior under specific conditions, such as error states or accessibility requirements.
 - Unit tests — Test generic functions such as loaders and actions for Formular routes.
 
-Although these tests provide strong coverage, we still need E2E tests to ensure integration between Redis, Strapi, and the WebService application. However, we do not need to test every flow scenario, as this results in repetitive and slow tests.
+Although these tests provide strong coverage, we still need E2E tests to ensure integration between Valkey, Strapi, and the WebService application. However, we do not need to test every flow scenario, as this results in repetitive and slow tests.
 
 ## Proposal
 

@@ -73,7 +73,7 @@ export default defineConfig({
       : [
           {
             command: "docker compose up",
-            port: 6380,
+            port: 6381,
             reuseExistingServer: !process.env.CI,
           },
           {

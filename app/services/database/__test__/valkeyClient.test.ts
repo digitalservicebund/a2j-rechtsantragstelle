@@ -93,9 +93,9 @@ describe("valkeyClient", () => {
   });
 
   describe("getValkeyInstance", () => {
-    it("returns null when VALKEY_URI is empty", () => {
+    it("throws when VALKEY_URI is empty", () => {
       mockConfig("");
-      expect(getValkeyInstance()).toBeNull();
+      expect(() => getValkeyInstance()).toThrow("VALKEY_URI is required");
       expect(createClient).not.toHaveBeenCalled();
     });
 
@@ -142,6 +142,16 @@ describe("valkeyClient", () => {
       );
     });
 
+    it("allows commands 2s instead of glide's 250ms default, so a reconnect does not fail user requests", async () => {
+      createClient.mockResolvedValue(
+        makeFakeClient() as unknown as GlideClient,
+      );
+      await getValkeyInstance();
+      expect(createClient).toHaveBeenCalledWith(
+        expect.objectContaining({ requestTimeout: 2000 }),
+      );
+    });
+
     it("reuses the same client across calls", async () => {
       createClient.mockResolvedValue(
         makeFakeClient() as unknown as GlideClient,
@@ -163,9 +173,9 @@ describe("valkeyClient", () => {
   });
 
   describe("getValkeyStatus", () => {
-    it("returns disabled when VALKEY_URI is empty", async () => {
+    it("returns unavailable when VALKEY_URI is empty", async () => {
       mockConfig("");
-      expect(await getValkeyStatus()).toBe("disabled");
+      expect(await getValkeyStatus()).toBe("unavailable");
     });
 
     it("returns ready when ping resolves", async () => {
@@ -196,10 +206,6 @@ describe("valkeyClient", () => {
   });
 
   describe("quitValkey", () => {
-    it("returns disabled when there is no client", async () => {
-      expect(await quitValkey(null, 100)).toBe("disabled");
-    });
-
     it("closes the client", async () => {
       const fakeClient = makeFakeClient();
       expect(

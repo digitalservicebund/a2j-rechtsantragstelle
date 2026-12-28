@@ -54,7 +54,7 @@ Key features that meet our requirements:
 
 ### Negative
 
-- New Infrastructure: This adds a new, stateful service to our stack that must be deployed, monitored, and maintained (unlike Redis, which we already use for caching).
+- New Infrastructure: This adds a new, stateful service to our stack that must be deployed, monitored, and maintained (unlike Valkey, which we already use for caching).
 
 - Scalability Ceiling: RabbitMQ does not scale to the same extreme throughput levels as Kafka. If our system needs to process millions of messages per second in the future, we might face a difficult migration. This is an acceptable trade-off based on our current (low-throughput) requirements.
 
@@ -70,11 +70,11 @@ Key features that meet our requirements:
 
      - Overkill: It is designed for massive-scale data streaming, which is not our use case.
 
-2. Redis Streams
-   - Description: A persistent, append-only log data structure built into Redis.
+2. Valkey Streams
+   - Description: A persistent, append-only log data structure built into Valkey.
 
    - Reason for Rejection:
-     - Same "Dumb Broker" Problem: While much simpler to operate than Kafka, Redis Streams shares the same "smart consumer" problem. It provides the primitives for reliability (XACK, XPENDING, XCLAIM) but does not provide an automated system for handling failed messages or poison pills.
+     - Same "Dumb Broker" Problem: While much simpler to operate than Kafka, Valkey Streams shares the same "smart consumer" problem. It provides the primitives for reliability (XACK, XPENDING, XCLAIM) but does not provide an automated system for handling failed messages or poison pills.
 
      - Manual Failure Handling: Our team would be responsible for writing code that:
        - Periodically calls XPENDING to find "stalled" messages from crashed consumers.
@@ -85,4 +85,4 @@ Key features that meet our requirements:
 
        - Manually moves a "poison pill" message to a different stream (a manual DLQ).
 
-     - High Risk, Low Reward: This is a significant amount of boilerplate and a major source of potential bugs. The convenience of "just using Redis" is not worth the risk and development cost compared to the OOTB reliability that RabbitMQ provides.
+     - High Risk, Low Reward: This is a significant amount of boilerplate and a major source of potential bugs. The convenience of "just using Valkey" is not worth the risk and development cost compared to the OOTB reliability that RabbitMQ provides.
