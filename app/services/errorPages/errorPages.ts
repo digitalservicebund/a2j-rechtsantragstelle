@@ -39,7 +39,7 @@ const errorPage404: StrapiContentComponent = {
   } as any,
   content: {
     __component: "basic.paragraph",
-    html: "<p>Die von Ihnen gewünschte Seite ist leider nicht verfügbar. Das kann verschiedene Ursachen haben.</p>\n<p>Sie können folgendes probieren:</p>\n<ul>\n<li>Wenn Sie die URL direkt eingegeben haben, überprüfen Sie die Schreibweise.</li>\n<li>Versuchen Sie, die Seite von der Startseite aus erneut zu finden.</li>\n</ul>\n",
+    html: '<p>Die von Ihnen gewünschte Seite ist leider nicht verfügbar. Das kann verschiedene Ursachen haben.</p>\n<p>Sie können folgendes probieren:</p>\n<ul>\n<li>Wenn Sie die URL direkt eingegeben haben, überprüfen Sie die Schreibweise.</li>\n<li>Versuchen Sie, die Seite von der <a href="/" class="kern-link inline-block! p-0!">Startseite</a> aus erneut zu finden.</li>\n</ul>\n',
     id: 362,
   },
   buttons: [],
