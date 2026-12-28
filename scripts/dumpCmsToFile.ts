@@ -76,7 +76,7 @@ export default async function execute() {
       const entries = await getStrapiEntryFromApi({
         apiId,
         locale,
-        pageSize: "900",
+        pageSize: "1200",
         pLevel: 6,
         showDraftVersion: false, // MUST BE ALWAYS False, we do not generate files with draft version
       });
