@@ -24,13 +24,16 @@ export const getStrapiEntryFromFile: GetStrapiEntry = async <T extends ApiId>(
     }
   }
 
-  if (!content?.[opts.apiId]) {
+  // Code deploys reuse the last content.json, which may predate Form Pages
+  const entries: StrapiSchemas[ApiId] | undefined =
+    content?.[opts.apiId] ?? (opts.apiId === "flow-pages" ? [] : undefined);
+  if (!entries) {
     throw new Error(NO_VALID_FILE, {
       cause: `content[opts.apiId] is not defined`,
     });
   }
 
-  const contentItems = [...content[opts.apiId]].filter(
+  const contentItems = [...entries].filter(
     (content) =>
       !opts.filters ||
       opts.filters.every(({ field, value, nestedField }) => {
@@ -41,11 +44,15 @@ export const getStrapiEntryFromFile: GetStrapiEntry = async <T extends ApiId>(
             : relevantField === value;
         }
 
-        return (
-          typeof relevantField === "object" &&
-          relevantField !== null &&
-          Array.isArray(relevantField) &&
-          relevantField.some((nestedItem) => nestedItem[nestedField] === value)
+        // A relation is a list of entries or a single entry
+        const relatedItems = Array.isArray(relevantField)
+          ? relevantField
+          : [relevantField];
+        return relatedItems.some(
+          (nestedItem) =>
+            typeof nestedItem === "object" &&
+            nestedItem !== null &&
+            (nestedItem as Record<string, unknown>)[nestedField] === value,
         );
       }),
   );
