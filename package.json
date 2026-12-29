@@ -104,7 +104,7 @@
     "@react-router/fs-routes": "8.5.5",
     "@rvf/react": "^8.1.4",
     "@size-limit/file": "^14.3.0",
-    "@storybook/addon-a11y": "^11.0.7",
+    "@storybook/addon-a11y": "^11.1.0",
     "@storybook/addon-docs": "^11.0.7",
     "@storybook/react-vite": "^11.0.7",
     "@tailwindcss/vite": "^4.3.5",
