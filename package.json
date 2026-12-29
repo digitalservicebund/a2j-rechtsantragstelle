@@ -106,7 +106,7 @@
     "@size-limit/file": "^14.3.0",
     "@storybook/addon-a11y": "^11.0.7",
     "@storybook/addon-docs": "^11.0.7",
-    "@storybook/react-vite": "^11.0.7",
+    "@storybook/react-vite": "^11.1.0",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",
