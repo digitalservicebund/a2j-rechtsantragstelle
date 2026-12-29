@@ -367,8 +367,8 @@ importers:
         specifier: ^11.0.7
         version: 11.0.7(storybook@11.0.7)
       '@storybook/addon-docs':
-        specifier: ^11.0.7
-        version: 11.0.7(@types/react@19.3.4)(storybook@11.0.7)
+        specifier: ^11.1.0
+        version: 11.1.0(@types/react@19.3.4)(storybook@11.0.7)
       '@storybook/react-vite':
         specifier: ^11.0.7
         version: 11.0.7(@types/react-dom@19.3.0)(@types/react@19.3.4)(react-dom@19.3.1)(react@19.3.1)(storybook@11.0.7)(typescript@7.1.2)(vite@8.4.6)
@@ -2117,11 +2117,11 @@ packages:
     peerDependencies:
       storybook: ^11.0.7
 
-  '@storybook/addon-docs@11.0.7':
-    resolution: {integrity: sha512-r+6/ww+RZRhfbQbT1BOxA8w4yLlvtqleNyNF65g3Yi7/Ih9vOoxcQmwj2Yy5ZEPVH5mNlTzxUDJKiRFQCbQD3w==}
+  '@storybook/addon-docs@11.1.0':
+    resolution: {integrity: sha512-JAJOv800HYBJRjWVu+/RfGMFcypWn2uK4LBWMb03c51f1Q1/rvHJN4/zZeyJ18IuEJY3qHnvOmO3r8rOEkkyiA==}
     peerDependencies:
       '@types/react': ^18.0.0 || ^19.0.0
-      storybook: ^11.0.7
+      storybook: ^11.1.0
     peerDependenciesMeta:
       '@types/react':
         optional: true
@@ -5696,7 +5696,7 @@ snapshots:
       axe-core: 4.14.1
       storybook: 11.0.7(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1)
 
-  '@storybook/addon-docs@11.0.7(@types/react@19.3.4)(storybook@11.0.7)':
+  '@storybook/addon-docs@11.1.0(@types/react@19.3.4)(storybook@11.0.7)':
     dependencies:
       '@mdx-js/react': 3.1.1(@types/react@19.3.4)(react@19.3.1)
       '@storybook/icons': 2.1.0(react@19.3.1)
