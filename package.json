@@ -59,7 +59,7 @@
     "@sentry/react-router": "^11.28.0",
     "@sentry/vite-plugin": "^11.28.0",
     "@valkey/valkey-glide": "^2.7.0",
-    "axios": "^1.22.0",
+    "axios": "^1.23.0",
     "classnames": "^2.5.1",
     "compression": "^1.8.2",
     "cookie": "^2.0.2",
