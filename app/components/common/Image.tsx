@@ -7,7 +7,7 @@ type SharedProps = {
   height?: number;
   alternativeText?: string;
   className?: string;
-  bmjvLogo?: boolean;
+  forcedColorOptOut?: boolean;
 };
 
 export type ImageProps = Readonly<
@@ -20,7 +20,7 @@ function Image({
   ariaHidden,
   alternativeText,
   svgString,
-  bmjvLogo,
+  forcedColorOptOut,
   ...props
 }: ImageProps) {
   if (svgString)
@@ -30,7 +30,7 @@ function Image({
         width={props.width}
         altText={alternativeText}
         className={classNames(props.className, {
-          "forced-color-adjust-auto": !bmjvLogo, //workaround for homepage and footer
+          "forced-color-adjust-auto": !forcedColorOptOut, //workaround for homepage and footer
         })}
       />
     );

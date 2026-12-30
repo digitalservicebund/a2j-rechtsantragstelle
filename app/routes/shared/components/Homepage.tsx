@@ -62,7 +62,7 @@ const Homepage = () => {
                 alternativeText:
                   translations.homepage.boxProjektPartnerAltText.de,
                 width: 180,
-                bmjvLogo: true,
+                forcedColorOptOut: true,
                 className: "mt-8 has-bmjv-logo",
               }}
               wrap={false}

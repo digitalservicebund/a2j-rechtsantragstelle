@@ -82,17 +82,19 @@ describe("Image", () => {
     expect(image).toHaveClass("svg-image");
   });
 
-  it("should have class forced-color-adjust-auto in case props bmjvLogo is false", () => {
+  it("should have class forced-color-adjust-auto in case props forcedColorOptOut is false", () => {
     const { container } = render(
-      <Image svgString="<svg></svg>" bmjvLogo={false} />,
+      <Image svgString="<svg></svg>" forcedColorOptOut={false} />,
     );
     const image = container.querySelector("svg");
     expect(image).toBeInTheDocument();
     expect(image).toHaveClass("forced-color-adjust-auto");
   });
 
-  it("should not have class forced-color-adjust-auto in case props bmjvLogo is true", () => {
-    const { container } = render(<Image svgString="<svg></svg>" bmjvLogo />);
+  it("should not have class forced-color-adjust-auto in case props forcedColorOptOut is true", () => {
+    const { container } = render(
+      <Image svgString="<svg></svg>" forcedColorOptOut />,
+    );
     const image = container.querySelector("svg");
     expect(image).toBeInTheDocument();
     expect(image).not.toHaveClass("forced-color-adjust-auto");
