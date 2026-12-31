@@ -15,6 +15,7 @@ const pilotCourtNames = {
   bitburg: "Amtsgericht Bitburg",
   bonn: "Amtsgericht Bonn",
   bremen: "Amtsgericht Bremen",
+  dortmund: "Amtsgericht Dortmund",
   duesseldorf: "Amtsgericht Düsseldorf",
   eilenburg: "Amtsgericht Eilenburg",
   erding: "Amtsgericht Erding",
