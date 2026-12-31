@@ -264,17 +264,17 @@ importers:
         specifier: 1.2.4
         version: 1.2.4
       html-entities:
-        specifier: ^2.6.2
-        version: 2.6.2
+        specifier: ^2.6.3
+        version: 2.6.3
       html-react-parser:
-        specifier: ^6.1.14
-        version: 6.1.14(@types/react@19.3.4)(react@19.3.1)
+        specifier: ^6.1.15
+        version: 6.1.15(@types/react@19.3.4)(react@19.3.1)
       ioredis:
         specifier: ^6.2.0
         version: 6.2.0
       isbot:
-        specifier: ^5.2.8
-        version: 5.2.8
+        specifier: ^5.2.10
+        version: 5.2.10
       lodash:
         specifier: ^4.18.1
         version: 4.18.1
@@ -282,8 +282,8 @@ importers:
         specifier: ^18.4.4
         version: 18.4.4
       match-sorter:
-        specifier: ^8.4.3
-        version: 8.4.3
+        specifier: ^8.4.6
+        version: 8.4.6
       mustache:
         specifier: ^4.2.0
         version: 4.2.0
@@ -3148,11 +3148,11 @@ packages:
     resolution: {integrity: sha512-UikN5yr7xsCDAq87Or5or0PAlD3HJJOKVzM05az588WnpDJ4Ux7a2A53Qi6gofGg2/EtvF/H4hCi/TXfCW4Y6w==}
     engines: {node: ^22.13.0 || >=24.0.0}
 
-  html-entities@2.6.2:
-    resolution: {integrity: sha512-1SrFITco95W+v2/sYvJB771+oz4RkKbLBP3AMXV/V/dTVXXop8IzNlB3H//N/4vKIuiFlvTwdfsn5QZMlhmrfQ==}
+  html-entities@2.6.3:
+    resolution: {integrity: sha512-48AzGsAcrhfx/6AUGaUYo80i3LGMIJdKobWL1A2LUv7jA+aFy/bL+9cMppN0ovSWDuqqZkKp43p1elFE68EH9g==}
 
-  html-react-parser@6.1.14:
-    resolution: {integrity: sha512-eJjfnkk/c/UWUH4umPAjUOE/luTnqR9rU4LhKQqfPEmLfZtp7twPGD5VUv6lUG79NH9Iigz8Qe/AQUtT9xjxWw==}
+  html-react-parser@6.1.15:
+    resolution: {integrity: sha512-TUXr0ViEfRZM+MZPgu+ELFC21AC7Ji7bdJ7SxcBFLBqoI7e89Xc/wuZO8hGW7jtNAB+ZA1+UX2s9GE/ef2zu0A==}
     peerDependencies:
       '@types/react': 0.14 || 15 || 16 || 17 || 18 || 19
       react: 0.14 || 15 || 16 || 17 || 18 || 19
@@ -3239,8 +3239,8 @@ packages:
   is-promise@4.0.0:
     resolution: {integrity: sha512-hvpoI6korhJMnej285dSg6nu1+e6uxs7zG3BYAm5byqDsgJNWwxzM6z6iZiAgQR4TJ30JmBTOwqZUw3WlyH3AQ==}
 
-  isbot@5.2.8:
-    resolution: {integrity: sha512-OxkunC2Zmya5ekzp7kfIw+R33Nr7FZYkOrflPJpstgqUoW4ASZzN8fZnaWlEoW08w0rVq31NApzVugmEsZjVpA==}
+  isbot@5.2.10:
+    resolution: {integrity: sha512-G18wm+mqNVou0gJWI3C0pZpQgthPB76+kD/JufOnM6HuZQztf89su8ntHxEFEAaWspw0YEhZy4kdv6VPWgYvnQ==}
     engines: {node: '>=18'}
 
   jiti@2.7.0:
@@ -3456,8 +3456,8 @@ packages:
     engines: {node: '>= 20'}
     hasBin: true
 
-  match-sorter@8.4.3:
-    resolution: {integrity: sha512-tszOtpAkt7m5SXHJ5qpZUvjRSKyM1rIw3H6u2qjqF3/37cR1J5mZXLky3LImn1S0G0f6YauUhoFKYzYNk0+rAQ==}
+  match-sorter@8.4.6:
+    resolution: {integrity: sha512-kYKh2+40FeDIU+dlx7u1gHwEfWF8oVbld+DEbjPw2VV8Xkd6QzpERNJmL6l7GwQ7C2g+eSu/moeVFFsea763mg==}
 
   math-intrinsics@1.1.0:
     resolution: {integrity: sha512-/IXtbwEk5HTPyEwyKX6hGkYXxM9nbj64B+ilVJnC/R6B0pH5G4V3b0pVbL7DBj4tkhBAppbQUlf6F6Xl9LHu1g==}
@@ -3812,8 +3812,8 @@ packages:
   react-is@17.0.2:
     resolution: {integrity: sha512-w2GsyukL62IJnlaff/nRegPQR94C/XXamvMWmSHRJ4y7Ts/4ocGRmTHvOs8PSE6pB3dWOrD/nueuU5sduBsQ4w==}
 
-  react-property@2.1.1:
-    resolution: {integrity: sha512-6jKFM5DItIkDillqRUb9Re9sTrOtQ6Qx/lRwI6fY3oYvlhWr2jvzluHY4Kc7/KOeThHTIfZZ25XCmMrz8VgzmQ==}
+  react-property@2.1.2:
+    resolution: {integrity: sha512-ZBoWFgz6K0Jc56+2YuAj9JMFGfbqxP4APRfqRUYIRPNDg0EMRybrxpCkAvbZiEZV3qcTvLjesAvVbzBOjShcOA==}
 
   react-refresh@0.18.0:
     resolution: {integrity: sha512-QgT5//D3jfjJb6Gsjxv0Slpj23ip+HtOpnNgnb2S5zU3CB26G/IDPGoy4RJB42wzFE46DRsstbW6tKHoKbhAxw==}
@@ -5391,7 +5391,7 @@ snapshots:
       dedent: 1.7.2(babel-plugin-macros@3.1.0)
       es-module-lexer: 2.3.2
       exit-hook: 5.1.0
-      isbot: 5.2.8
+      isbot: 5.2.10
       jsesc: 3.1.0
       lodash: 4.18.1
       p-map: 7.1.2
@@ -6682,14 +6682,14 @@ snapshots:
     transitivePeerDependencies:
       - '@noble/hashes'
 
-  html-entities@2.6.2: {}
+  html-entities@2.6.3: {}
 
-  html-react-parser@6.1.14(@types/react@19.3.4)(react@19.3.1):
+  html-react-parser@6.1.15(@types/react@19.3.4)(react@19.3.1):
     dependencies:
       domhandler: 6.0.1
       html-dom-parser: 8.1.0
       react: 19.3.1
-      react-property: 2.1.1
+      react-property: 2.1.2
       style-to-js: 2.0.2
     optionalDependencies:
       '@types/react': 19.3.4
@@ -6776,7 +6776,7 @@ snapshots:
 
   is-promise@4.0.0: {}
 
-  isbot@5.2.8: {}
+  isbot@5.2.10: {}
 
   jiti@2.7.0: {}
 
@@ -6960,7 +6960,7 @@ snapshots:
 
   marked@18.4.4: {}
 
-  match-sorter@8.4.3:
+  match-sorter@8.4.6:
     dependencies:
       '@babel/runtime': 7.29.7
       remove-accents: 0.5.0
@@ -7402,7 +7402,7 @@ snapshots:
 
   react-is@17.0.2: {}
 
-  react-property@2.1.1: {}
+  react-property@2.1.2: {}
 
   react-refresh@0.18.0: {}
 
