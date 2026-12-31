@@ -55,6 +55,73 @@ describe("Button Component", () => {
     expect(container.querySelector(".icon-right")).toBeInTheDocument();
   });
 
+  test.each([
+    { iconPosition: undefined, expectedFirst: true },
+    { iconPosition: "left", expectedFirst: true },
+    { iconPosition: "right", expectedFirst: false },
+  ] as const)(
+    "renders the CMS icon with iconPosition $iconPosition",
+    ({ iconPosition, expectedFirst }) => {
+      render(
+        <Button
+          text="Download"
+          icon={{ url: "/icon.png", alternativeText: "icon" }}
+          iconPosition={iconPosition}
+        />,
+      );
+      const icon = screen.getByAltText("icon");
+      const button = screen.getByRole("button");
+      expect(icon).toHaveAttribute("width", "24");
+      expect(
+        expectedFirst ? button.firstElementChild : button.lastElementChild,
+      ).toBe(icon);
+      expect(button.children).toHaveLength(2);
+    },
+  );
+
+  test.each([undefined, "primary", "secondary", "tertiary"] as const)(
+    "renders an svg CMS icon as kern-icon, colored by KERN, when look is %s",
+    (look) => {
+      render(
+        <Button
+          text="Download"
+          look={look}
+          icon={{ svgString: "<svg><path /></svg>", alternativeText: "icon" }}
+        />,
+      );
+      const icon = screen.getByRole("img", { name: "icon" });
+      expect(icon).toHaveClass("kern-icon");
+      expect(icon).not.toHaveClass("bg-current");
+      expect(icon.parentElement).toHaveClass(`kern-btn--${look ?? "primary"}`);
+    },
+  );
+
+  test("hides an svg CMS icon without alternative text from screen readers", () => {
+    render(<Button text="Download" icon={{ svgString: "<svg></svg>" }} />);
+    expect(screen.getByRole("button").firstElementChild).toHaveAttribute(
+      "aria-hidden",
+      "true",
+    );
+  });
+
+  test.each([
+    { look: "primary", isWhite: true },
+    { look: "secondary", isWhite: false },
+  ] as const)(
+    "non-svg CMS icon is white: $isWhite when look is $look",
+    ({ look, isWhite }) => {
+      render(
+        <Button
+          look={look}
+          icon={{ url: "/icon.png", alternativeText: "icon" }}
+        />,
+      );
+      expect(screen.getByAltText("icon").classList.contains("invert")).toBe(
+        isWhite,
+      );
+    },
+  );
+
   test("Full URL renders link with blank target", () => {
     render(<Button href="https://www.test.com">Download</Button>);
     const buttonElem = screen.getByText("Download");

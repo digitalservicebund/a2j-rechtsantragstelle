@@ -1,5 +1,6 @@
 import classNames from "classnames";
 import { cloneElement, type ReactElement } from "react";
+import Image, { type ImageProps } from "~/components/common/Image";
 import { isExternalUrl, isFileDownloadUrl } from "~/util/url";
 
 type ReactElementWithClassname = ReactElement<{ className: string }>;
@@ -10,12 +11,16 @@ export type ButtonProps = {
   href?: string;
   iconLeft?: ReactElementWithClassname;
   iconRight?: ReactElementWithClassname;
+  icon?: ImageProps; // CMS image, rendered as iconLeft or iconRight depending on iconPosition
+  iconPosition?: "left" | "right";
   fullWidth?: boolean;
   textClassName?: string;
   type?: HTMLButtonElement["type"];
 };
 
 type LinkProps = React.ComponentPropsWithoutRef<"a">;
+
+const ICON_SIZE = 24;
 
 function formatIcon(icon?: ReactElementWithClassname) {
   if (!icon) return undefined;
@@ -33,11 +38,48 @@ const onKeyDown = (event: React.KeyboardEvent<HTMLAnchorElement>) => {
   }
 };
 
+type ButtonIconProps = {
+  icon: ImageProps;
+  look: NonNullable<ButtonProps["look"]>;
+};
+
+function renderCmsIcon({ icon, look }: ButtonIconProps) {
+  if (icon.svgString) {
+    // Used as a mask, so that KERN sets the color matching the button (".kern-btn--* > .kern-icon")
+    const svg = icon.svgString.slice(icon.svgString.search("<svg"));
+    const { alternativeText } = icon;
+    return (
+      <span
+        className={classNames("kern-icon", { "bg-current": look === "ghost" })}
+        style={{
+          mask: `url("data:image/svg+xml,${encodeURIComponent(svg)}") center / contain no-repeat`,
+        }}
+        {...(alternativeText
+          ? { role: "img", "aria-label": alternativeText }
+          : { "aria-hidden": true })}
+      />
+    );
+  }
+
+  return (
+    <Image
+      {...icon}
+      width={ICON_SIZE}
+      height={ICON_SIZE}
+      className={classNames("shrink-0", {
+        "brightness-0 invert forced-colors:filter-none": look === "primary",
+      })}
+    />
+  );
+}
+
 function Button({
   children,
   text,
   iconLeft,
   iconRight,
+  icon,
+  iconPosition = "left",
   fullWidth,
   look,
   href,
@@ -65,8 +107,13 @@ function Button({
   const childrenSpan = (
     <span className={classNames("kern-label", textClassName)}>{children}</span>
   );
-  iconLeft = formatIcon(iconLeft);
-  iconRight = formatIcon(iconRight);
+  const cmsIcon = icon && renderCmsIcon({ icon, look: look ?? "primary" });
+  iconLeft = formatIcon(
+    iconLeft ?? (iconPosition === "left" ? cmsIcon : undefined),
+  );
+  iconRight = formatIcon(
+    iconRight ?? (iconPosition === "right" ? cmsIcon : undefined),
+  );
 
   if (href) {
     const isExternal = isExternalUrl(href);

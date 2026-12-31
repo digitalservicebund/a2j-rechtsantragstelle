@@ -50,6 +50,16 @@
     "zipCodePilotCourt": ""
   },
   {
+    "iata": "WSI",
+    "country_code": "AU",
+    "country": "Australien",
+    "airport": "Western Sydney International (Nancy-Bird Walton) Flughafen",
+    "latitude": -33.883461,
+    "longitude": 150.712981,
+    "city": "Sydney",
+    "zipCodePilotCourt": ""
+  },
+  {
     "iata": "AXF",
     "country_code": "CN",
     "country": "China",
@@ -304,8 +314,8 @@
     "country_code": "GL",
     "country": "Grönland",
     "airport": "Ilulissat Flughafen",
-    "latitude": 69.243202,
-    "longitude": -51.057098,
+    "latitude": 69.245641,
+    "longitude": -51.052243,
     "city": "Ilulissat",
     "zipCodePilotCourt": ""
   },
@@ -607,6 +617,16 @@
     "latitude": 29.438627,
     "longitude": 103.749218,
     "city": "Leshan (Wutongqiao)",
+    "zipCodePilotCourt": ""
+  },
+  {
+    "iata": "HET",
+    "country_code": "CN",
+    "country": "China",
+    "airport": "Hohhot Shengle International Flughafen",
+    "latitude": 40.479722,
+    "longitude": 111.573056,
+    "city": "Hohhot",
     "zipCodePilotCourt": ""
   },
   {
@@ -1420,16 +1440,6 @@
     "zipCodePilotCourt": ""
   },
   {
-    "iata": "YRO",
-    "country_code": "CA",
-    "country": "Kanada",
-    "airport": "Ottawa / Rockcliffe Flughafen",
-    "latitude": 45.460496,
-    "longitude": -75.644001,
-    "city": "Ottawa",
-    "zipCodePilotCourt": ""
-  },
-  {
     "iata": "YRT",
     "country_code": "CA",
     "country": "Kanada",
@@ -1793,9 +1803,9 @@
     "iata": "YYF",
     "country_code": "CA",
     "country": "Kanada",
-    "airport": "Penticton Flughafen",
-    "latitude": 49.46310043334961,
-    "longitude": -119.60199737548828,
+    "airport": "Penticton Regional Flughafen",
+    "latitude": 49.4631,
+    "longitude": -119.601997,
     "city": "Penticton",
     "zipCodePilotCourt": ""
   },
@@ -2684,8 +2694,8 @@
     "country_code": "TN",
     "country": "Tunesien",
     "airport": "Djerba Zarzis International Flughafen",
-    "latitude": 33.873719,
-    "longitude": 10.7773,
+    "latitude": 33.875495,
+    "longitude": 10.777084,
     "city": "Djerba",
     "zipCodePilotCourt": ""
   },
@@ -2997,7 +3007,7 @@
     "latitude": 51.518299,
     "longitude": 7.61224,
     "city": "Dortmund",
-    "zipCodePilotCourt": ""
+    "zipCodePilotCourt": "44319"
   },
   {
     "iata": "FDH",
@@ -4093,7 +4103,7 @@
     "iata": "OSL",
     "country_code": "NO",
     "country": "Norwegen",
-    "airport": "Oslo-Gardermoen International Flughafen",
+    "airport": "Oslo Flughafen",
     "latitude": 60.193901,
     "longitude": 11.1004,
     "city": "Oslo",
@@ -5004,8 +5014,8 @@
     "country_code": "ZA",
     "country": "Südafrika",
     "airport": "King Shaka International Flughafen",
-    "latitude": -29.6144444444,
-    "longitude": 31.1197222222,
+    "latitude": -29.613381,
+    "longitude": 31.117942,
     "city": "Durban",
     "zipCodePilotCourt": ""
   },
@@ -5023,9 +5033,9 @@
     "iata": "MBD",
     "country_code": "ZA",
     "country": "Südafrika",
-    "airport": "Mmabatho International Flughafen",
-    "latitude": -25.798400878900004,
-    "longitude": 25.548000335699996,
+    "airport": "George Dick Montshioa Flughafen",
+    "latitude": -25.798401,
+    "longitude": 25.548,
     "city": "Mmabatho/Mafikeng",
     "zipCodePilotCourt": ""
   },
@@ -5284,8 +5294,8 @@
     "country_code": "MU",
     "country": "Mauritius",
     "airport": "Sir Charles Gaetan Duval Flughafen",
-    "latitude": -19.756696,
-    "longitude": 63.359326,
+    "latitude": -19.757668,
+    "longitude": 63.36103,
     "city": "Insel Rodrigues",
     "zipCodePilotCourt": ""
   },
@@ -5627,16 +5637,6 @@
     "latitude": -12.8089,
     "longitude": 15.7605,
     "city": "Huambo",
-    "zipCodePilotCourt": ""
-  },
-  {
-    "iata": "LAD",
-    "country_code": "AO",
-    "country": "Angola",
-    "airport": "Quatro de Fevereiro International Flughafen",
-    "latitude": -8.85837,
-    "longitude": 13.2312,
-    "city": "Luanda",
     "zipCodePilotCourt": ""
   },
   {
@@ -7840,6 +7840,16 @@
     "zipCodePilotCourt": ""
   },
   {
+    "iata": "APF",
+    "country_code": "US",
+    "country": "Vereinigte Staaten von Amerika",
+    "airport": "Naples Municipal Flughafen",
+    "latitude": 26.152599,
+    "longitude": -81.775299,
+    "city": "Naples",
+    "zipCodePilotCourt": ""
+  },
+  {
     "iata": "APN",
     "country_code": "US",
     "country": "Vereinigte Staaten von Amerika",
@@ -8087,16 +8097,6 @@
     "latitude": 46.772734,
     "longitude": -100.746874,
     "city": "Bismarck",
-    "zipCodePilotCourt": ""
-  },
-  {
-    "iata": "BJC",
-    "country_code": "US",
-    "country": "Vereinigte Staaten von Amerika",
-    "airport": "Rocky Mountain Metropolitan Flughafen",
-    "latitude": 39.908798,
-    "longitude": -105.116997,
-    "city": "Denver",
     "zipCodePilotCourt": ""
   },
   {
@@ -8523,7 +8523,7 @@
     "iata": "COS",
     "country_code": "US",
     "country": "Vereinigte Staaten von Amerika",
-    "airport": "City of Colorado Springs Municipal Flughafen",
+    "airport": "Colorado Springs Flughafen",
     "latitude": 38.805801,
     "longitude": -104.700996,
     "city": "Colorado Springs",
@@ -12314,8 +12314,8 @@
     "country_code": "ES",
     "country": "Spanien",
     "airport": "Málaga-Costa del Sol Flughafen",
-    "latitude": 36.6749,
-    "longitude": -4.49911,
+    "latitude": 36.678234,
+    "longitude": -4.500208,
     "city": "Malaga",
     "zipCodePilotCourt": ""
   },
@@ -13013,9 +13013,9 @@
     "iata": "EFL",
     "country_code": "GR",
     "country": "Griechenland",
-    "airport": "Kefallinia Flughafen",
-    "latitude": 38.12009811401367,
-    "longitude": 20.500499725341797,
+    "airport": "Kefalonia International Flughafen",
+    "latitude": 38.120098,
+    "longitude": 20.5005,
     "city": "Kefallinia",
     "zipCodePilotCourt": ""
   },
@@ -13664,8 +13664,8 @@
     "country_code": "SI",
     "country": "Slowenien",
     "airport": "Maribor Edvard Rusjan Flughafen",
-    "latitude": 46.4799,
-    "longitude": 15.6861,
+    "latitude": 46.479861,
+    "longitude": 15.686131,
     "city": "Maribor",
     "zipCodePilotCourt": ""
   },
@@ -13784,8 +13784,8 @@
     "country_code": "AT",
     "country": "Österreich",
     "airport": "Innsbruck Flughafen",
-    "latitude": 47.260201,
-    "longitude": 11.344,
+    "latitude": 47.260278,
+    "longitude": 11.343889,
     "city": "Innsbruck",
     "zipCodePilotCourt": ""
   },
@@ -15840,6 +15840,16 @@
     "zipCodePilotCourt": ""
   },
   {
+    "iata": "BLB",
+    "country_code": "PA",
+    "country": "Panama",
+    "airport": "Panamá Pacífico International Flughafen",
+    "latitude": 8.91479,
+    "longitude": -79.599602,
+    "city": "Panamá City",
+    "zipCodePilotCourt": ""
+  },
+  {
     "iata": "PAC",
     "country_code": "PA",
     "country": "Panama",
@@ -16234,8 +16244,8 @@
     "country_code": "BS",
     "country": "Bahamas",
     "airport": "Treasure Cay Flughafen",
-    "latitude": 26.745300293,
-    "longitude": -77.3912963867,
+    "latitude": 26.7453,
+    "longitude": -77.391296,
     "city": "Treasure Cay",
     "zipCodePilotCourt": ""
   },
@@ -16364,8 +16374,8 @@
     "country_code": "BS",
     "country": "Bahamas",
     "airport": "Stella Maris Flughafen",
-    "latitude": 23.582317,
-    "longitude": -75.268621,
+    "latitude": 23.58303,
+    "longitude": -75.268873,
     "city": "Stella Maris",
     "zipCodePilotCourt": ""
   },
@@ -16594,8 +16604,8 @@
     "country_code": "PF",
     "country": "Französisch-Polynesien",
     "airport": "Rurutu Flughafen",
-    "latitude": -22.434099197387695,
-    "longitude": -151.36099243164062,
+    "latitude": -22.433593,
+    "longitude": -151.36073,
     "city": "Rurutu",
     "zipCodePilotCourt": ""
   },
@@ -16604,8 +16614,8 @@
     "country_code": "PF",
     "country": "Französisch-Polynesien",
     "airport": "Tubuai Flughafen",
-    "latitude": -23.365400314331055,
-    "longitude": -149.5240020751953,
+    "latitude": -23.3654,
+    "longitude": -149.524002,
     "city": "Tubuai",
     "zipCodePilotCourt": ""
   },
@@ -16644,8 +16654,8 @@
     "country_code": "PF",
     "country": "Französisch-Polynesien",
     "airport": "Fakarava Flughafen",
-    "latitude": -16.054100036621094,
-    "longitude": -145.65699768066406,
+    "latitude": -16.054697,
+    "longitude": -145.657934,
     "city": "Fakarava",
     "zipCodePilotCourt": ""
   },
@@ -16654,8 +16664,8 @@
     "country_code": "PF",
     "country": "Französisch-Polynesien",
     "airport": "Manihi Flughafen",
-    "latitude": -14.436800003051758,
-    "longitude": -146.07000732421875,
+    "latitude": -14.43536,
+    "longitude": -146.068433,
     "city": "Manihi",
     "zipCodePilotCourt": ""
   },
@@ -16664,8 +16674,8 @@
     "country_code": "PF",
     "country": "Französisch-Polynesien",
     "airport": "Totegegie Flughafen",
-    "latitude": -23.07990074157715,
-    "longitude": -134.88999938964844,
+    "latitude": -23.079901,
+    "longitude": -134.889999,
     "city": "Gambier",
     "zipCodePilotCourt": ""
   },
@@ -16694,8 +16704,8 @@
     "country_code": "PF",
     "country": "Französisch-Polynesien",
     "airport": "Takapoto Flughafen",
-    "latitude": -14.709500312805176,
-    "longitude": -145.24600219726562,
+    "latitude": -14.7095,
+    "longitude": -145.246002,
     "city": "Takapoto",
     "zipCodePilotCourt": ""
   },
@@ -16704,8 +16714,8 @@
     "country_code": "PF",
     "country": "Französisch-Polynesien",
     "airport": "Arutua Flughafen",
-    "latitude": -15.248299598693848,
-    "longitude": -146.61700439453125,
+    "latitude": -15.2483,
+    "longitude": -146.617004,
     "city": "Arutua",
     "zipCodePilotCourt": ""
   },
@@ -16714,8 +16724,8 @@
     "country_code": "PF",
     "country": "Französisch-Polynesien",
     "airport": "Mataiva Flughafen",
-    "latitude": -14.8681001663208,
-    "longitude": -148.7169952392578,
+    "latitude": -14.872721,
+    "longitude": -148.713997,
     "city": "Mataiva",
     "zipCodePilotCourt": ""
   },
@@ -16724,8 +16734,8 @@
     "country_code": "PF",
     "country": "Französisch-Polynesien",
     "airport": "Ahe Flughafen",
-    "latitude": -14.428099632263184,
-    "longitude": -146.2570037841797,
+    "latitude": -14.4281,
+    "longitude": -146.257004,
     "city": "Ahe",
     "zipCodePilotCourt": ""
   },
@@ -16734,8 +16744,8 @@
     "country_code": "PF",
     "country": "Französisch-Polynesien",
     "airport": "Takaroa Flughafen",
-    "latitude": -14.45580005645752,
-    "longitude": -145.02499389648438,
+    "latitude": -14.4558,
+    "longitude": -145.024994,
     "city": "Takaroa",
     "zipCodePilotCourt": ""
   },
@@ -16754,8 +16764,8 @@
     "country_code": "PF",
     "country": "Französisch-Polynesien",
     "airport": "Hiva Oa-Atuona Flughafen",
-    "latitude": -9.76879024506,
-    "longitude": -139.011001587,
+    "latitude": -9.765939,
+    "longitude": -139.009715,
     "city": "Hiva Oa",
     "zipCodePilotCourt": ""
   },
@@ -16764,8 +16774,8 @@
     "country_code": "PF",
     "country": "Französisch-Polynesien",
     "airport": "Bora Bora Flughafen",
-    "latitude": -16.444400787353516,
-    "longitude": -151.75100708007812,
+    "latitude": -16.444401,
+    "longitude": -151.751007,
     "city": "Bora Bora",
     "zipCodePilotCourt": ""
   },
@@ -16774,8 +16784,8 @@
     "country_code": "PF",
     "country": "Französisch-Polynesien",
     "airport": "Rangiroa Flughafen",
-    "latitude": -14.954299926757812,
-    "longitude": -147.66099548339844,
+    "latitude": -14.9543,
+    "longitude": -147.660995,
     "city": "Rangiroa",
     "zipCodePilotCourt": ""
   },
@@ -16814,8 +16824,8 @@
     "country_code": "PF",
     "country": "Französisch-Polynesien",
     "airport": "Maupiti Flughafen",
-    "latitude": -16.42650032043457,
-    "longitude": -152.24400329589844,
+    "latitude": -16.4265,
+    "longitude": -152.244003,
     "city": "Maupiti",
     "zipCodePilotCourt": ""
   },
@@ -18427,26 +18437,6 @@
     "latitude": 37.020599,
     "longitude": 41.191399,
     "city": "Kamishly",
-    "zipCodePilotCourt": ""
-  },
-  {
-    "iata": "LTK",
-    "country_code": "SY",
-    "country": "Syrien, Arabische Republik",
-    "airport": "Latakia International Flughafen",
-    "latitude": 35.4011,
-    "longitude": 35.9487,
-    "city": "Latakia",
-    "zipCodePilotCourt": ""
-  },
-  {
-    "iata": "DIA",
-    "country_code": "QA",
-    "country": "Katar",
-    "airport": "Doha International Flughafen",
-    "latitude": 25.259431,
-    "longitude": 51.565528,
-    "city": "Doha",
     "zipCodePilotCourt": ""
   },
   {
@@ -21544,8 +21534,8 @@
     "country_code": "BR",
     "country": "Brasilien",
     "airport": "Pinto Martins International Flughafen",
-    "latitude": -3.775833,
-    "longitude": -38.532222,
+    "latitude": -3.776177,
+    "longitude": -38.533197,
     "city": "Fortaleza",
     "zipCodePilotCourt": ""
   },
@@ -22244,8 +22234,8 @@
     "country_code": "CL",
     "country": "Chile",
     "airport": "Comodoro Arturo Merino Benítez International Flughafen",
-    "latitude": -33.393001556396484,
-    "longitude": -70.78579711914062,
+    "latitude": -33.390252,
+    "longitude": -70.794697,
     "city": "Santiago",
     "zipCodePilotCourt": ""
   },
@@ -22353,9 +22343,9 @@
     "iata": "OCC",
     "country_code": "EC",
     "country": "Ecuador",
-    "airport": "Francisco De Orellana Flughafen",
-    "latitude": -0.462886,
-    "longitude": -76.986801,
+    "airport": "Francisco de Orellana Flughafen",
+    "latitude": -0.457206,
+    "longitude": -76.989893,
     "city": "Coca",
     "zipCodePilotCourt": ""
   },
@@ -22494,8 +22484,8 @@
     "country_code": "PY",
     "country": "Paraguay",
     "airport": "Guaraní International Flughafen",
-    "latitude": -25.457186,
-    "longitude": -54.839544,
+    "latitude": -25.4555,
+    "longitude": -54.843601,
     "city": "Ciudad del Este",
     "zipCodePilotCourt": ""
   },
@@ -23330,6 +23320,16 @@
     "zipCodePilotCourt": ""
   },
   {
+    "iata": "EAX",
+    "country_code": "SR",
+    "country": "Suriname",
+    "airport": "Eduard Alexander Gummels Flughafen",
+    "latitude": 5.863807,
+    "longitude": -55.189504,
+    "city": "Kwatta",
+    "zipCodePilotCourt": ""
+  },
+  {
     "iata": "PDP",
     "country_code": "UY",
     "country": "Uruguay",
@@ -23714,8 +23714,8 @@
     "country_code": "VI",
     "country": "Amerikanische Jungferninseln",
     "airport": "Cyril E. King Flughafen",
-    "latitude": 18.337091,
-    "longitude": -64.977251,
+    "latitude": 18.337243,
+    "longitude": -64.973349,
     "city": "Charlotte Amalie",
     "zipCodePilotCourt": ""
   },
@@ -24694,8 +24694,8 @@
     "country_code": "RU",
     "country": "Russische Föderation",
     "airport": "Chita-Kadala International Flughafen",
-    "latitude": 52.024841,
-    "longitude": 113.305839,
+    "latitude": 52.026193,
+    "longitude": 113.305056,
     "city": "Tschita",
     "zipCodePilotCourt": ""
   },
@@ -25570,6 +25570,16 @@
     "zipCodePilotCourt": ""
   },
   {
+    "iata": "KSQ",
+    "country_code": "UZ",
+    "country": "Usbekistan",
+    "airport": "Karshi Flughafen",
+    "latitude": 38.802246,
+    "longitude": 65.773068,
+    "city": "Karshi",
+    "zipCodePilotCourt": ""
+  },
+  {
     "iata": "SKD",
     "country_code": "UZ",
     "country": "Usbekistan",
@@ -25587,16 +25597,6 @@
     "latitude": 37.287261,
     "longitude": 67.311869,
     "city": "Termez",
-    "zipCodePilotCourt": ""
-  },
-  {
-    "iata": "TVT",
-    "country_code": "UZ",
-    "country": "Usbekistan",
-    "airport": "Tashkent-Khumo International Flughafen",
-    "latitude": 41.312889,
-    "longitude": 69.395535,
-    "city": "Tashkent",
     "zipCodePilotCourt": ""
   },
   {
@@ -25674,8 +25674,8 @@
     "country_code": "RU",
     "country": "Russische Föderation",
     "airport": "Sheremetyevo International Flughafen",
-    "latitude": 55.976858,
-    "longitude": 37.41121,
+    "latitude": 55.977486,
+    "longitude": 37.386677,
     "city": "Moskau",
     "zipCodePilotCourt": ""
   },
@@ -30260,16 +30260,6 @@
     "zipCodePilotCourt": ""
   },
   {
-    "iata": "HET",
-    "country_code": "CN",
-    "country": "China",
-    "airport": "Hohhot Baita International Flughafen",
-    "latitude": 40.849658,
-    "longitude": 111.824598,
-    "city": "Hohhot",
-    "zipCodePilotCourt": ""
-  },
-  {
     "iata": "HUO",
     "country_code": "CN",
     "country": "China",
@@ -30547,6 +30537,16 @@
     "latitude": 24.804344,
     "longitude": 107.710819,
     "city": "Hechi",
+    "zipCodePilotCourt": ""
+  },
+  {
+    "iata": "HNY",
+    "country_code": "CN",
+    "country": "China",
+    "airport": "Hengyang Nanyue Flughafen",
+    "latitude": 26.72208,
+    "longitude": 112.617958,
+    "city": "Hengyang",
     "zipCodePilotCourt": ""
   },
   {
