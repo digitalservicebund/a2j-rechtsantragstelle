@@ -2,6 +2,23 @@ import { useRef } from "react";
 import type { SummaryItem } from "~/services/summary/types";
 import { Icon } from "../../common/Icon";
 
+const SummarySectionRow = ({
+  id,
+  question,
+  answer,
+}: {
+  readonly id?: string;
+  readonly question: string;
+  readonly answer: string;
+}) => (
+  <dl className="flex flex-wrap items-start gap-kern-space-small md:gap-kern-space-x-large">
+    <dt className="kern-label text-kern-medium-static md:w-1/2!" id={id}>
+      {question}
+    </dt>
+    <dd className="kern-body text-kern-medium-static md:flex-1">{answer}</dd>
+  </dl>
+);
+
 const SummarySection = ({
   item,
   itemId,
@@ -36,37 +53,23 @@ const SummarySection = ({
           {item.fields.map((field, index) => (
             <div
               key={field.id}
-              className={`bg-white p-kern-space-default flex flex-col gap-kern-space-x-large mb-kern-space-small ${index === 0 && !item.arrayGroups ? "mt-kern-space-small" : ""}`}
+              className={`bg-white p-kern-space-default flex flex-col gap-kern-space-small mb-kern-space-small ${index === 0 && !item.arrayGroups ? "mt-kern-space-small" : ""}`}
             >
               {field.multipleQuestions ? (
                 field.multipleQuestions.map((qa) => (
-                  <dl
+                  <SummarySectionRow
                     key={qa.id}
-                    className="flex items-start gap-kern-space-x-large"
-                  >
-                    <dt
-                      className="kern-label text-kern-medium-static flex-1"
-                      id={`${field.id}-${qa.id}`}
-                    >
-                      {qa.question}
-                    </dt>
-                    <dd className="kern-body text-kern-medium-static  flex-1">
-                      {qa.answer}
-                    </dd>
-                  </dl>
+                    id={`${field.id}-${qa.id}`}
+                    question={qa.question}
+                    answer={qa.answer}
+                  />
                 ))
               ) : (
-                <dl className="flex items-start gap-kern-space-x-large">
-                  <dt
-                    className="kern-label text-kern-medium-static flex-1"
-                    id={field.id}
-                  >
-                    {field.question}
-                  </dt>
-                  <dd className="kern-body text-kern-medium-static  flex-1">
-                    {field.answer}
-                  </dd>
-                </dl>
+                <SummarySectionRow
+                  id={field.id}
+                  question={field.question}
+                  answer={field.answer}
+                />
               )}
 
               {field.editUrl && (
@@ -98,7 +101,7 @@ const SummarySection = ({
                 <div
                   // oxlint-disable-next-line react/no-array-index-key
                   key={`array-item-${arrayGroup.id}-${itemIndex}`}
-                  className="bg-white p-kern-space-default flex flex-col gap-kern-space-x-large mb-kern-space-small "
+                  className="bg-white p-kern-space-default flex flex-col gap-kern-space-small mb-kern-space-small "
                 >
                   {arrayItem.title && (
                     <h4 className="mb-8" id={arrayItem.id}>
@@ -108,33 +111,19 @@ const SummarySection = ({
 
                   {arrayItem.multipleQuestions ? (
                     arrayItem.multipleQuestions.map((qa) => (
-                      <dl
+                      <SummarySectionRow
                         key={qa.id}
-                        className="flex items-start gap-kern-space-x-large"
-                      >
-                        <dt
-                          className="kern-label text-kern-medium-static flex-1"
-                          id={`${arrayItem.id}-${qa.id}`}
-                        >
-                          {qa.question}
-                        </dt>
-                        <dd className="kern-body text-kern-medium-static  flex-1">
-                          {qa.answer}
-                        </dd>
-                      </dl>
+                        id={`${arrayItem.id}-${qa.id}`}
+                        question={qa.question}
+                        answer={qa.answer}
+                      />
                     ))
                   ) : (
-                    <dl className="flex items-start  gap-kern-space-x-large">
-                      <dt
-                        className="kern-label text-kern-medium-static flex-1"
-                        id={arrayItem.title ? undefined : arrayItem.id}
-                      >
-                        {arrayItem.question}
-                      </dt>
-                      <dd className="kern-body text-kern-medium-static  flex-1">
-                        {arrayItem.answer}
-                      </dd>
-                    </dl>
+                    <SummarySectionRow
+                      id={arrayItem.title ? undefined : arrayItem.id}
+                      question={arrayItem.question}
+                      answer={arrayItem.answer}
+                    />
                   )}
 
                   {arrayItem.editUrl && (
